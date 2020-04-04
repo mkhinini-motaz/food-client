@@ -1,14 +1,20 @@
 import React from 'react';
-import Card from '../components/Card';
+
+import CategoryCard from '../components/Category/CategoryCard';
 
 class Home extends React.Component {
     loop() {
         let a = [];
-        let actions = [ {text: 'action1'}, {text: 'action2'} ];
-        actions = [];
+        const category = {
+            id: 1,
+            name: "nemo",
+            description: "Quaerat tenetur delectus omnis autem esse praesentium excepturi quisquam dolorem enim incidunt.",
+            photo: "https://www.napolike.it/wp-content/uploads/2019/05/pizza-napoli.jpg",
+            shop_id: 1,
+        };
         for (let i = 0; i < 100; i++) 
             a.push((
-                <Card title={'title ' + i} image="https://www.napolike.it/wp-content/uploads/2019/05/pizza-napoli.jpg" text="Hallo, ich bin category, ich habe viele essen, Hallo, ich bin category, ich habe viele essen, Hallo, ich bin category, ich habe viele essen, Hallo, ich bin category, ich habe viele essen, Hallo, ich bin category, ich habe viele essen, Hallo, ich bin category, ich habe viele essen, Hallo, ich bin category, ich habe viele essen, Hallo, ich bin category, ich habe viele essen, Hallo, ich bin category, ich habe viele essen" actions={actions} />
+                <CategoryCard title={'title ' + i} image="https://www.napolike.it/wp-content/uploads/2019/05/pizza-napoli.jpg" category={category} />
             ));
         return a;
     }
