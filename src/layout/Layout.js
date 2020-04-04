@@ -14,7 +14,6 @@ class Layout extends React.Component {
             <div>
                 <AppBar appbarBackgroundColor="#25b9e6" appbarLinkColor="#ffffff" />
                 <div style={this.styles.mainDiv}>
-                    <p>This is the layout</p>
                     <div className="container-fluid">
                         { this.props.children }
                     </div>
