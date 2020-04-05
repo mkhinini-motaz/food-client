@@ -1,8 +1,9 @@
 import React from 'react';
-import { connect } from  'react-redux'
+import { connect } from 'react-redux'
 
 import { fetchProducts } from '../../actions'
 import ProductCardList from '../../components/product/ProductCardList';
+import Loader from '../../components/Loader';
 
 class CategoryShow extends React.Component {
     componentDidMount() {
@@ -12,17 +13,15 @@ class CategoryShow extends React.Component {
     render() {
         let render = [];
         if (this.props.productsAreLoading) {
-render = 'loader'; // TODO: implement
+            render = <Loader />;
         } else if (!this.props.productsAreLoading && this.props.products.length === 0) {
 render = 'no data'; // TODO: implement
         } else {
             render.push(<ProductCardList key={'category-show-product-card-list'} products={this.props.products} />);
         }
         return (
-            <div className={'row'}>
-                <div className={'col-12'}>
-                    {render}
-                </div>
+            <div className={'text-center'}>
+                {render}
             </div>
         );
     }

@@ -32,41 +32,17 @@ export default function Card(props) {
                 />
   
               <CardContent>
-                  <Typography gutterBottom variant="h5" component="h2">
-                      {props.title}
-                  </Typography>
+                    <Typography gutterBottom variant="h5" component="h2">
+                        {props.title}
+                    </Typography>
 
-                  {props.children}
-              </CardContent>
-  
+                    {props.children}
+                </CardContent>
             </CardActionArea>
 
-            <FilledCardActions actions={props.actions} />
+            <CardActions>
+                {props.actions}
+            </CardActions>
       </MuiCard>
     );
   }
-  
-/**
- * 
- */
-function FilledCardActions(props) {
-    let actions = [];
-    if (!props.actions || props.actions.length <= 0) {
-        return actions;
-    }
-      
-    for (let action of props.actions) {
-        actions.push((
-            <Button size={action.size || 'small'} color={action.color || 'primary'}>
-                {action.text}
-            </Button>
-        ));
-    }
-
-    return (
-        <CardActions>
-            {actions}
-        </CardActions>
-    );
-}
-
