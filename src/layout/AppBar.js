@@ -20,9 +20,6 @@ class AppBar extends React.Component {
                 <MenuItem className="mx-1">
                     <Link to="/" style={styles.menuItem}>Home</Link>                    
                 </MenuItem>
-                <MenuItem className="mx-1">
-                    <Link to="/about" style={styles.menuItem}>About</Link>
-                </MenuItem>
             </BackToTop>
         );
     }

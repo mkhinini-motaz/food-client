@@ -11,7 +11,7 @@ export default function CategoryCardList(props) {
     }
 
     return (
-        <div>
+        <div className="text-center">
             {categoryCards}
         </div>
     );

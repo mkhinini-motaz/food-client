@@ -5,7 +5,6 @@ class Footer extends React.Component {
         return (
             <div>
                 <div>
-                    This is the Footer
                 </div>
             </div>
         );

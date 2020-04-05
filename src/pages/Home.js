@@ -2,10 +2,11 @@ import React from 'react';
 import { connect } from  'react-redux'
 
 import { fetchCategories } from '../actions'
-import CategoryCardList from '../components/Category/CategoryCardList';
+import CategoryCardList from '../components/category/CategoryCardList';
 
 class Home extends React.Component {
     componentDidMount() {
+        console.log('home props', this.props)
         this.props.fetchCategories();
     }
 
