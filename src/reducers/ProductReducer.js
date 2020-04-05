@@ -1,7 +1,4 @@
-import { SET_PRODUCTS, SET_PRODUCTS_ARE_LOADING } from '../actions';
-import { initialProductReducerState } from '../actions';
-
-
+import { initialProductReducerState, SET_PRODUCTS, SET_PRODUCTS_ARE_LOADING } from '../actions';
 
 export default (state = initialProductReducerState, action) => {
    if (action.type === SET_PRODUCTS) {

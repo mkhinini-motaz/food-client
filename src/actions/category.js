@@ -1,7 +1,12 @@
 import axios from 'axios';
 
-import { SET_CATEGORIES } from './types';
+import { SET_CATEGORIES, SET_CATEGORIES_ARE_LOADING } from './types';
 import { baseApiUrl } from '../constants'
+
+export const initialCategoryReducerState = {
+    categories: { data: [] },
+    categoriesAreLoading: false,
+};
 
 export function setCategories(categories) {
     return {
@@ -10,15 +15,25 @@ export function setCategories(categories) {
     }
 }
 
-export function fetchCategories() {
+export function setCategoriesAreLoading(status) {
+    return {
+        type: SET_CATEGORIES_ARE_LOADING,
+        payload: status
+    }
+}
+
+export function fetchCategories(categoryId, page = 1, perPage = 20, orderBy = 'created_at', orderDirection = 'desc')  {
     return function(dispatch) {
-        axios.get(baseApiUrl + '/shop/1/category')
+        dispatch(setCategoriesAreLoading(true));
+        dispatch(setCategories(initialCategoryReducerState.categories));
+
+        axios.get(baseApiUrl + '/shop/1/category') // TODO: dynamic shops
             .then(response => {
                 dispatch(setCategories(response.data.data));
-console.log('response  : ', response)
+                dispatch(setCategoriesAreLoading(false));
             })
             .catch(error => {
-console.log('error  : ', error)
+                dispatch(setCategoriesAreLoading(false));
             })
     }
 }

@@ -3,19 +3,26 @@ import { connect } from  'react-redux'
 
 import { fetchCategories } from '../actions'
 import CategoryCardList from '../components/category/CategoryCardList';
+import Loader from '../components/Loader';
 
 class Home extends React.Component {
     componentDidMount() {
-        console.log('home props', this.props)
         this.props.fetchCategories();
     }
 
     render() {
+        let render = [];
+        if (this.props.categoriesAreLoading) {
+            render = <Loader />;
+        } else if (!this.props.categoriesAreLoading && this.props.categories.length === 0) {
+render = 'no data'; // TODO: implement
+        } else {
+            render = <CategoryCardList categories={this.props.categories} />;
+        }
+
         return (
-            <div className={'row'}>
-                <div className={'col-12'}>
-                    <CategoryCardList categories={this.props.categories} />
-                </div>
+            <div className="text-center">
+                {render}
             </div>
         );
     }
@@ -23,7 +30,8 @@ class Home extends React.Component {
 
 const mapStateToProps = state => {
     return {
-        categories: state.CategoryReducer.categories.data
+        categories: state.CategoryReducer.categories.data,
+        categoriesAreLoading: state.CategoryReducer.categoriesAreLoading,
     };
 };
 const mapDispatchToProps = dispatch => {

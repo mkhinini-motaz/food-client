@@ -6,7 +6,7 @@ import { baseApiUrl } from '../constants'
 export const initialProductReducerState = {
     products: { data: [] },
     productsAreLoading: false,
- };
+};
 
 export function setProducts(products) {
     return {
@@ -29,8 +29,8 @@ export function fetchProducts(categoryId, page = 1, perPage = 20, orderBy = 'cre
 
         axios.get(baseApiUrl + '/category/' + categoryId + '/product/')
             .then(response => {
-                dispatch(setProducts(response.data.data));
                 dispatch(setProductsAreLoading(false));
+                dispatch(setProducts(response.data.data));
             })
             .catch(error => {
                 dispatch(setProductsAreLoading(false));
