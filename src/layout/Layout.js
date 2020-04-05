@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { menuColor } from '../constants';
+import { MENU_COLOR } from '../constants';
 import AppBar from './AppBar'
 import Footer from './Footer'
 
@@ -14,7 +14,7 @@ class Layout extends React.Component {
     render () {
         return (
             <div>
-                <AppBar appbarBackgroundColor={menuColor} appbarLinkColor="#ffffff" />
+                <AppBar appbarBackgroundColor={MENU_COLOR} appbarLinkColor="#ffffff" />
                 <div style={this.styles.mainDiv}>
                     <div className="container-fluid">
                         { this.props.children }

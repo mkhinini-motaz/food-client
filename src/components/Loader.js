@@ -2,12 +2,12 @@ import React from 'react';
 import { CircularProgress } from '@material-ui/core';
 import { makeStyles } from '@material-ui/core/styles';
 
-import { menuColor } from '../constants';
+import { MENU_COLOR } from '../constants';
 
 export default function Card(props) {
     const styles = makeStyles((theme) => ({
         loader: {
-          color: menuColor,
+          color: MENU_COLOR,
         },
       }))();
 

@@ -1,6 +1,17 @@
-import { initialProductReducerState, SET_PRODUCTS, SET_PRODUCTS_ARE_LOADING } from '../actions';
+import { APPEND_PRODUCTS, SET_PRODUCTS, SET_PRODUCTS_ARE_LOADING } from '../actions';
+
+export const initialProductReducerState = {
+   products: { data: [] },
+   productsAreLoading: false,
+};
 
 export default (state = initialProductReducerState, action) => {
+   if (action.type === APPEND_PRODUCTS) {
+      let stateProducts = state.products;
+      stateProducts.push(...action.payload);
+      return { ...state, products: stateProducts };
+   }
+
    if (action.type === SET_PRODUCTS) {
       return { ...state, products: action.payload };
    }

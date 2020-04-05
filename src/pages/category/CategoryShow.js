@@ -7,7 +7,11 @@ import Loader from '../../components/Loader';
 
 class CategoryShow extends React.Component {
     componentDidMount() {
-        this.props.fetchproducts(this.props.categoryId);
+        this.props.fetchproducts({ categoryId: this.props.categoryId });
+    }
+
+    nextPage() {
+
     }
 
     render() {
@@ -35,7 +39,7 @@ const mapStateToProps = state => {
 };
 const mapDispatchToProps = (dispatch, ownProps) => {
     return {
-        fetchproducts: (categoryId, page, perPage, orderBy, orderDirection) => dispatch(fetchProducts(categoryId, page, perPage, orderBy, orderDirection))
+        fetchproducts: ({ categoryId, page, perPage, orderBy, orderDirection }) => dispatch(fetchProducts({ categoryId, page, perPage, orderBy, orderDirection }))
     }; 
 };
 export default connect(mapStateToProps, mapDispatchToProps)(CategoryShow);

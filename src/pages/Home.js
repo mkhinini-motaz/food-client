@@ -7,7 +7,7 @@ import Loader from '../components/Loader';
 
 class Home extends React.Component {
     componentDidMount() {
-        this.props.fetchCategories();
+        this.props.fetchCategories({});
     }
 
     render() {
@@ -36,7 +36,7 @@ const mapStateToProps = state => {
 };
 const mapDispatchToProps = dispatch => {
     return {
-        fetchCategories: () => dispatch(fetchCategories())
+        fetchCategories: ({ shopId, page, perPage, orderBy, orderDirection }) => dispatch(fetchCategories({ shopId, page, perPage, orderBy, orderDirection }))
     }; 
 };
 export default connect(mapStateToProps, mapDispatchToProps)(Home);
