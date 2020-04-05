@@ -10,6 +10,42 @@ import {
     Typography
 } from '@material-ui/core';
 
+const useStyles = makeStyles({
+    root: {
+      maxWidth: 275,
+      margin: 10,
+      display: 'inline-flex',
+    },
+    media: {
+      height: 180,
+    },
+  });
+
+export default function Card(props) {
+    const classes = useStyles();
+
+    return (
+      <MuiCard className={classes.root}>
+          <CardActionArea>
+              <CardMedia
+                  className={classes.media}
+                  image={props.image}
+                  title={props.title}
+              />
+  
+              <CardContent>
+                  <Typography gutterBottom variant="h5" component="h2">
+                      {props.title}
+                  </Typography>
+                  {props.children}
+              </CardContent>
+  
+              <FilledCardActions actions={props.actions} />
+          </CardActionArea>
+      </MuiCard>
+    );
+  }
+  
 /**
  * 
  */
@@ -20,11 +56,11 @@ function FilledCardActions(props) {
     }
       
     for (let action of props.actions) {
-    actions.push((
-        <Button size={action.size || 'small'} color={action.color || 'primary'}>
-            {action.text}
-        </Button>
-    ));
+        actions.push((
+            <Button size={action.size || 'small'} color={action.color || 'primary'}>
+                {action.text}
+            </Button>
+        ));
     }
     return (
         <CardActions>
@@ -33,39 +69,3 @@ function FilledCardActions(props) {
     );
 }
 
-const useStyles = makeStyles({
-  root: {
-    maxWidth: 275,
-    margin: 10,
-    display: 'inline-block'
-  },
-  media: {
-    height: 180,
-  },
-});
-
-export default function Card(props) {
-  const classes = useStyles();
-
-
-  return (
-    <MuiCard className={classes.root}>
-        <CardActionArea>
-            <CardMedia
-                className={classes.media}
-                image={props.image}
-                title={props.title}
-            />
-
-            <CardContent>
-                <Typography gutterBottom variant="h5" component="h2">
-                    {props.title}
-                </Typography>
-                {props.children}
-            </CardContent>
-
-            <FilledCardActions actions={props.actions} />
-        </CardActionArea>
-    </MuiCard>
-  );
-}

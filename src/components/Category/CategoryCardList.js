@@ -9,7 +9,6 @@ export default function CategoryCardList(props) {
             <CategoryCard key={'category-card-' + category.id} category={category} />
         ));
     }
-    console.log(props);
 
     return (
         <div>
