@@ -7,8 +7,9 @@ export const initialCategoryReducerState = {
 
 export default (state = initialCategoryReducerState, action) => {
    if (action.type === APPEND_CATEGORIES) {
-      let stateCategories = state.categroies;
-      stateCategories.push(...action.payload);
+      let stateCategoriesData = state.categroies.data;
+      stateCategoriesData.push(...action.payload.data);
+      action.payload.data = stateCategoriesData;
       return { ...state, categroies: stateCategories };
    }
 
