@@ -14,7 +14,7 @@ export default function Card(props) {
     
     return (
         <div className="h-100 pt-5">
-            <CircularProgress size={350} className={'mt-5' + styles.loader} />
+            <CircularProgress size={350} className={'mt-5 ' + styles.loader} />
         </div>
     );
   }

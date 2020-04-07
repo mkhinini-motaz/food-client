@@ -35,7 +35,6 @@ export function fetchProducts({ categoryId, page = 1, perPage = 20, orderBy = 'c
         }
 
         const params = { page, perPage, orderBy, orderDirection };
-
         axios.get(BASE_API_URL + '/category/' + categoryId + '/product', { params })
             .then(response => {
                 dispatch(fetchProductsAction(response.data.data, fetchType));
