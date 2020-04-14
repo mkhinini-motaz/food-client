@@ -1,18 +1,31 @@
 import React from 'react';
+import { useSelector, useDispatch } from 'react-redux'
 import { Typography } from '@material-ui/core';
 
+import { setCartProduct } from '../../actions'
 import Card from '../common/Card';
+import QuantityActionButton from '../common/QuantityActionButton';
 import { BASE_BACKEND_URL } from '../../constants'
 
 export default function ProductCard(props) {
-// TODO: + and - actions
+    const dispatch = useDispatch();
+    const { product } = props;
+    const productInCart = useSelector(state => {
+        return state.CartReducer.products.find(productInfo => productInfo.product_id === product.id)
+    }) || { count: 0 };
+
     const actions = [
-        { text: 'aa', color: 'primary', size: 'small' }
+        <QuantityActionButton
+            count={productInCart.count}
+            className="ml-auto mr-0"
+            textAlign="right"
+            onClick={newValue => dispatch(setCartProduct({ product_id: product.id, count: newValue }))}
+        />
     ];
     return (
-        <Card title={props.product.name} image={BASE_BACKEND_URL + props.product.photo} disabled >
+        <Card title={product.name} image={BASE_BACKEND_URL + product.photo} actions={actions} disabled >
             <Typography variant="body2" color="textSecondary" component="p">
-                {props.product.description}
+                {product.description}
             </Typography>
         </Card>
     );
