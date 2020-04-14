@@ -7,7 +7,7 @@ export const initialProductReducerState = {
 
 export default (state = initialProductReducerState, action) => {
    if (action.type === APPEND_PRODUCTS) {
-      let stateProductsDate = state.products.data;
+      let stateProductsData = state.products.data;
       stateProductsData.push(...action.payload.data);
       action.payload.data = stateProductsData;
       return { ...state, products: action.payload };

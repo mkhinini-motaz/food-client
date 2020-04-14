@@ -10,7 +10,7 @@ export default (state = initialCategoryReducerState, action) => {
       let stateCategoriesData = state.categroies.data;
       stateCategoriesData.push(...action.payload.data);
       action.payload.data = stateCategoriesData;
-      return { ...state, categroies: stateCategories };
+      return { ...state, categroies: action.payload };
    }
 
    if (action.type === SET_CATEGORIES) {

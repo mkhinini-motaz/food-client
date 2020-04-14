@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { MenuItem } from '@material-ui/core';
 
-import BackToTop from '../components/BackToTop'
+import BackToTop from '../components/common/BackToTop'
 
 class AppBar extends React.Component {
     styles() {
@@ -18,7 +18,7 @@ class AppBar extends React.Component {
         return (
             <BackToTop appbarBackgroundColor={this.props.appbarBackgroundColor}>
                 <MenuItem className="mx-1">
-                    <Link to="/" style={styles.menuItem}>Home</Link>                    
+                    <Link to="/" style={styles.menuItem}>Home</Link>
                 </MenuItem>
             </BackToTop>
         );

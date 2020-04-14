@@ -1,7 +1,7 @@
 import React from 'react';
 import { Typography } from '@material-ui/core';
 
-import Card from '../Card';
+import Card from '../common/Card';
 import { BASE_BACKEND_URL } from '../../constants'
 
 export default function ProductCard(props) {

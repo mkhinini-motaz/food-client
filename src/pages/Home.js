@@ -2,8 +2,8 @@ import React from 'react';
 import { connect } from  'react-redux'
 
 import { fetchCategories } from '../actions'
+import Loader from '../components/common/Loader';
 import CategoryCardList from '../components/category/CategoryCardList';
-import Loader from '../components/Loader';
 
 class Home extends React.Component {
     componentDidMount() {
@@ -37,6 +37,6 @@ const mapStateToProps = state => {
 const mapDispatchToProps = dispatch => {
     return {
         fetchCategories: ({ shopId, page, perPage, orderBy, orderDirection }) => dispatch(fetchCategories({ shopId, page, perPage, orderBy, orderDirection }))
-    }; 
+    };
 };
 export default connect(mapStateToProps, mapDispatchToProps)(Home);

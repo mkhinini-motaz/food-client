@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pagination as MuiPagination, PaginationItem as MuiPaginationItem } from '@material-ui/lab';
 
-import { MENU_COLOR } from '../constants';
+import { COLOR_MAIN } from '../../constants';
 
 export default function Pagination(props) {
     return (
@@ -53,7 +53,7 @@ function PaginationItem(props) {
     let buttonStyle = { };
     if (props.selected) {
         classNames += 'Mui-selected';
-        buttonStyle.backgroundColor = MENU_COLOR;
+        buttonStyle.backgroundColor = COLOR_MAIN;
         buttonStyle.color = 'white';
     }
     return (

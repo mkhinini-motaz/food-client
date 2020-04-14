@@ -9,6 +9,8 @@ import Fab from '@material-ui/core/Fab';
 import KeyboardArrowUpIcon from '@material-ui/icons/KeyboardArrowUp';
 import Zoom from '@material-ui/core/Zoom';
 
+import { COLOR_MAIN } from '../../constants';
+
 const useStyles = makeStyles((theme) => ({
   root: {
     position: 'fixed',
@@ -60,13 +62,13 @@ export default function BackToTop(props) {
             <CssBaseline />
             <AppBar style={styles.appbar}>
                 <Toolbar>
-                {props.children}
+                    {props.children}
                 </Toolbar>
             </AppBar>
             <Toolbar id="back-to-top-anchor" />
             <ScrollTop {...props}>
                 <Fab color="secondary" size="small" aria-label="scroll back to top">
-                <KeyboardArrowUpIcon />
+                    <KeyboardArrowUpIcon />
                 </Fab>
             </ScrollTop>
         </React.Fragment>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { makeStyles } from '@material-ui/core/styles';
-import { Card as MuiCard, CardActionArea, CardActions, CardContent, CardMedia, Button, Typography } from '@material-ui/core';
+import { Card as MuiCard, CardActionArea, CardActions, CardContent, CardMedia, Typography } from '@material-ui/core';
 
 const useStyles = makeStyles({
     root: {
@@ -30,7 +30,7 @@ export default function Card(props) {
                     image={props.image}
                     title={props.title}
                 />
-  
+
               <CardContent>
                     <Typography gutterBottom variant="h5" component="h2">
                         {props.title}
