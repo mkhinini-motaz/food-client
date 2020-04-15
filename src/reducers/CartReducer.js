@@ -1,10 +1,14 @@
-import { SET_CART_PRODUCT } from '../actions';
+import { SET_CART_PRODUCT, PERSIST_REHYDRATE } from '../actions';
 
 export const initialCartReducerState = {
     products: [ ],
 };
 
 export default (state = initialCartReducerState, action) => {
+    if (action.type === PERSIST_REHYDRATE) {
+        return action.payload.CartReducer;
+    }
+
     if (action.type === SET_CART_PRODUCT) {
         let productDoesntExist = true;
         const cartProducts = state.products.map(cartProduct => {
@@ -22,7 +26,7 @@ export default (state = initialCartReducerState, action) => {
         }
 
         return { ...state, products: cartProducts };
-   }
+    }
 
-    return state;
+    return state;
 };
