@@ -11,21 +11,25 @@ class CategoryShow extends React.Component {
         this.props.fetchProducts({ categoryId: this.props.categoryId });
     }
 
-//
-
-    render() {
-        let render = [];
+    renderContent() {
         if (this.props.productsAreLoading) {
-            render = <Loader />;
-        } else if (!this.props.productsAreLoading && this.props.products.length === 0) {
-render = 'no data'; // TODO: implement
-        } else {
-            render.push(<ProductCardList products={this.props.products}  key={'category-show-product-card-list'} />);
-            render.push(<Pagination currentPage={this.props.currentPage} lastPage={this.props.lastPage} onChange={(event, page) => this.props.fetchProducts({ categoryId: this.props.categoryId, page })} />); // TODO: pagination
+            return <Loader />;
+        }
+        if (!this.props.productsAreLoading && this.props.products.length === 0) {
+return 'no data'; // TODO: implement
         }
         return (
+            <div>
+                <ProductCardList products={this.props.products}  key={'category-show-product-card-list'} />
+                <Pagination currentPage={this.props.currentPage} lastPage={this.props.lastPage} onChange={(event, page) => this.props.fetchProducts({ categoryId: this.props.categoryId, page })} />
+            </div>
+        );
+    }
+
+    render() {
+        return (
             <div className={'text-center my-5'}>
-                {render}
+                {this.renderContent()}
             </div>
         );
     }

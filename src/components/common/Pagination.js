@@ -41,11 +41,11 @@ function PaginationItem(props) {
 
     if (['previous', 'next'].indexOf(props.type) !== -1) {
         return (
-            <button className={classNames} tabindex="0" type="button" aria-label={props['aria-label']} onClick={props.onClick}>
-                <svg class="MuiSvgIcon-root MuiPaginationItem-icon" focusable="false" viewBox="0 0 24 24" aria-hidden="true">
+            <button className={classNames} tabIndex="0" type="button" aria-label={props['aria-label']} onClick={props.onClick}>
+                <svg className="MuiSvgIcon-root MuiPaginationItem-icon" focusable="false" viewBox="0 0 24 24" aria-hidden="true">
                     {props.type === 'previous' ? <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"></path> : <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path>}
                 </svg>
-                <span class="MuiTouchRipple-root"></span>
+                <span className="MuiTouchRipple-root"></span>
             </button>
         );
     }
@@ -57,9 +57,9 @@ function PaginationItem(props) {
         buttonStyle.color = 'white';
     }
     return (
-        <button className={classNames} style={buttonStyle} tabindex="0" type="button" aria-current={props.selected} aria-label={props['aria-label']} onClick={props.onClick}>
+        <button className={classNames} style={buttonStyle} tabIndex="0" type="button" aria-current={props.selected} aria-label={props['aria-label']} onClick={props.onClick}>
             {props.page}
-            <span class="MuiTouchRipple-root"></span>
+            <span className="MuiTouchRipple-root"></span>
         </button>
     );
 }

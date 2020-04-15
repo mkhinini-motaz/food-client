@@ -1,11 +1,12 @@
 import React from 'react';
-import { Button, IconButton, Icon } from '@material-ui/core';
+import { IconButton, Icon } from '@material-ui/core';
 
 export default function QuantityActionButton(props) {
     let icons = [];
     if (props.count > 0) {
         icons.push((
             <IconButton
+                key="quantity-action-button-minus"
                 variant="contained"
                 color="secondary"
                 className="no_focus_frame"
@@ -15,7 +16,7 @@ export default function QuantityActionButton(props) {
             </IconButton>
         ));
         icons.push((
-            <span variant="outlined" disabled>
+            <span key="quantity-action-button-count" variant="outlined" disabled>
                 {props.count}
             </span>
         ));
@@ -25,6 +26,7 @@ export default function QuantityActionButton(props) {
         <div className={'w-100 ' + textAlign}>
             {icons}
             <IconButton
+                key="quantity-action-button-plus"
                 variant="contained"
                 color="primary"
                 className="no_focus_frame"

@@ -9,8 +9,6 @@ import Fab from '@material-ui/core/Fab';
 import KeyboardArrowUpIcon from '@material-ui/icons/KeyboardArrowUp';
 import Zoom from '@material-ui/core/Zoom';
 
-import { COLOR_MAIN } from '../../constants';
-
 const useStyles = makeStyles((theme) => ({
   root: {
     position: 'fixed',

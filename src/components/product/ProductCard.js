@@ -16,6 +16,7 @@ export default function ProductCard(props) {
 
     const actions = [
         <QuantityActionButton
+            key={'product-card-' + product.id + '-quantity-action-button'}
             count={productInCart.count}
             className="ml-auto mr-0"
             textAlign="right"
