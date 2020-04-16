@@ -1,10 +1,10 @@
 import React from 'react';
 import { connect } from 'react-redux'
-import Pagination from '../../components/common/Pagination';
 
 import { fetchProducts } from '../../actions'
 import ProductCardList from '../../components/product/ProductCardList';
 import Loader from '../../components/common/Loader';
+import Pagination from '../../components/common/Pagination';
 
 class CategoryShow extends React.Component {
     componentDidMount() {
@@ -45,7 +45,7 @@ const mapStateToProps = state => {
 };
 const mapDispatchToProps = (dispatch, ownProps) => {
     return {
-        fetchProducts: ({ categoryId, page, perPage, orderBy, orderDirection }) => dispatch(fetchProducts({ categoryId, page, perPage, orderBy, orderDirection }))
+        fetchProducts: (payload) => dispatch(fetchProducts(payload))
     };
 };
 export default connect(mapStateToProps, mapDispatchToProps)(CategoryShow);

@@ -17,9 +17,8 @@ export default (state = initialCartReducerState, action) => {
                 return { product_id: action.payload.product_id, count: action.payload.count }
             }
             return cartProduct;
-        });
-
-        // TODO: filter empty products and those with 0 count
+        })
+        .filter(productInfo => productInfo.count > 0);
 
         if (productDoesntExist) {
             cartProducts.push({ product_id: action.payload.product_id, count: action.payload.count });

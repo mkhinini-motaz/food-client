@@ -4,3 +4,4 @@ export const COLOR_MAIN = '#25b9e6';
 export const COLOR_RED = '#d32f2f';
 export const FETCH_TYPE_OVERRIDE = 'FETCH_TYPE_OVERRIDE';
 export const FETCH_TYPE_APPEND = 'FETCH_TYPE_APPEND';
+export const SHOP_ID = 1;

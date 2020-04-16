@@ -15,6 +15,7 @@ import { COLOR_MAIN } from './constants'
 import reducers from './reducers'
 import Layout from "./layout/Layout";
 import Home from "./pages/Home";
+import Cart from "./pages/Cart";
 import CategoryShow from "./pages/category/CategoryShow";
 
 const theme = createMuiTheme({
@@ -45,6 +46,7 @@ function App(props) {
                 <BrowserRouter>
                     <Route exact path="/" component={(props) => <Layout><Home /></Layout>} />
                     <Route exact path="/category/:categoryId/product" component={(props) => <Layout><CategoryShow categoryId={props.match.params.categoryId} /></Layout>} />
+                    <Route exact path="/cart" component={(props) => <Layout><Cart /></Layout>} />
                 </BrowserRouter>
             </Provider>
         </PersistGate>
