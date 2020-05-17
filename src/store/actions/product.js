@@ -2,7 +2,7 @@ import axios from 'axios';
 
 import { initialProductReducerState } from '../reducers/ProductReducer';
 import { APPEND_PRODUCTS, SET_PRODUCTS, SET_PRODUCTS_ARE_LOADING } from './types';
-import { BASE_API_URL, FETCH_TYPE_APPEND, FETCH_TYPE_OVERRIDE } from '../constants'
+import { BASE_API_URL, FETCH_TYPE_APPEND, FETCH_TYPE_OVERRIDE } from '../../constants'
 
 export function appendProducts(products) {
     return { type: APPEND_PRODUCTS, payload: products };

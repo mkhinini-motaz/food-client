@@ -1,4 +1,4 @@
-import { SET_CART_PRODUCT, PERSIST_REHYDRATE } from '../actions';
+import { SET_CART_PRODUCT, SET_CART_PRODUCTS, PERSIST_REHYDRATE } from '../actions';
 
 export const initialCartReducerState = {
     products: [ ],
@@ -6,7 +6,12 @@ export const initialCartReducerState = {
 
 export default (state = initialCartReducerState, action) => {
     if (action.type === PERSIST_REHYDRATE) {
-        return action.payload.CartReducer;
+        console.log('PERSIST_REHYDRATE', action);
+        return action.payload ? action.payload.CartReducer : state;
+    }
+
+    if (action.type === SET_CART_PRODUCTS) {
+        return { ...state, products: action.payload };
     }
 
     if (action.type === SET_CART_PRODUCT) {

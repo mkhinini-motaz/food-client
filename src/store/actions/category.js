@@ -2,7 +2,7 @@ import axios from 'axios';
 
 import { initialCategoryReducerState } from '../reducers/CategoryReducer';
 import { APPEND_CATEGORIES, SET_CATEGORIES, SET_CATEGORIES_ARE_LOADING } from './types';
-import { BASE_API_URL, FETCH_TYPE_APPEND, FETCH_TYPE_OVERRIDE } from '../constants'
+import { BASE_API_URL, FETCH_TYPE_APPEND, FETCH_TYPE_OVERRIDE } from '../../constants'
 
 export function appendCategories(categories) {
     return { type: APPEND_CATEGORIES, payload: categories };
