@@ -1,15 +1,15 @@
 import React from 'react';
 import { connect } from  'react-redux'
 
-import { fetchProducts } from '../actions';
-import { SHOP_ID } from '../constants'; // TODO: take shop_id from elsewhere
-import ProductCardList from '../components/product/ProductCardList';
+import { fetchProducts } from '../store/actions';
+import { SHOP_ID, COLOR_MAIN } from '../constants';
+import { formatMoneyDisplay } from '../utils'; // TODO: get shop_id from elsewhere
 import Loader from '../components/common/Loader';
-import Pagination from '../components/common/Pagination';
+import DataTable from '../components/common/DataTable';
 
 class Cart extends React.Component {
     componentDidMount() {
-        this.props.fetchProducts({ shopId: SHOP_ID, productIds: this.props.productsInfo.map(productInfo => productInfo.product_id) });
+        this.props.fetchProducts({ shopId: SHOP_ID, productIds: this.props.productsInfo.map(productInfo => productInfo.product_id), perPage: this.props.productsInfo.length });
     }
 
     renderContent() {
@@ -19,20 +19,35 @@ class Cart extends React.Component {
         if (!this.props.productsAreLoading && this.props.products.length === 0) {
 return 'no data'; // TODO: implement
         }
-        return (
-            <div>
-                <ProductCardList products={this.props.products}  key={'category-show-product-card-list'} />
-                <Pagination
-                    currentPage={this.props.currentPage}
-                    lastPage={this.props.lastPage}
-                    onChange={(event, page) => this.props.fetchProducts({
-                        shopId: SHOP_ID,
-                        productIds: this.props.productsInfo.map(productInfo => productInfo.product_id),
-                        page
-                    })}
-                />
-            </div>
-        );
+
+        let headers = [ 'name', 'count', 'price', 'total', 'actions' ];
+        let elements = [];
+        let totalPrice = 0;
+        let product;
+        for (let productInfo of this.props.productsInfo) {
+            product = this.props.products.filter(product => product.id === productInfo.product_id).shift();
+
+            if (!product) {
+                continue;
+            }
+
+            totalPrice += product.price * productInfo.count
+            elements.push({
+                id: product.id,
+                name: product.name,
+                count: productInfo.count,
+                price: formatMoneyDisplay(product.price),
+                total: formatMoneyDisplay(product.price * productInfo.count),
+            });
+        }
+
+        elements.push({
+            id: 'no-id',
+            name: 'Total', // TODO: translate
+            total: formatMoneyDisplay(totalPrice),
+        });
+
+        return <DataTable headers={headers} items={elements} headersColor={COLOR_MAIN} />;
     }
 
     render() {

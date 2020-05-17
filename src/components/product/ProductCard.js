@@ -2,7 +2,7 @@ import React from 'react';
 import { useSelector, useDispatch } from 'react-redux'
 import { Typography } from '@material-ui/core';
 
-import { setCartProduct } from '../../actions'
+import { setCartProduct } from '../../store/actions'
 import Card from '../common/Card';
 import QuantityActionButton from '../common/QuantityActionButton';
 import { BASE_BACKEND_URL } from '../../constants'
