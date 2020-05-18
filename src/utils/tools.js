@@ -6,5 +6,5 @@ export function formatMoneyDisplay(amount) {
         currency: CURRENCY,
     });
 
-    return formatter.format(amount / 1000);
+    return formatter.format(amount / 1000).replace(CURRENCY, '') + ' ' + CURRENCY;
 }
