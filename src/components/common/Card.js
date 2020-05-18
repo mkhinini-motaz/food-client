@@ -10,6 +10,7 @@ const useStyles = makeStyles({
     },
     media: {
       height: 180,
+      backgroundSize: 'contain'
     },
     cardActionArea: {
         height: 400,

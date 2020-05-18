@@ -1,11 +1,13 @@
 import React from 'react';
 import { connect } from  'react-redux'
+import { List } from '@material-ui/core';
 
 import { fetchProducts } from '../store/actions';
-import { SHOP_ID, COLOR_MAIN } from '../constants';
+import { SHOP_ID, COLOR_MAIN, BASE_BACKEND_URL } from '../constants';
 import { formatMoneyDisplay } from '../utils'; // TODO: get shop_id from elsewhere
 import Loader from '../components/common/Loader';
 import DataTable from '../components/common/DataTable';
+import ProductCartItem from '../components/product/ProductCartItem'
 
 class Cart extends React.Component {
     componentDidMount() {
@@ -20,7 +22,6 @@ class Cart extends React.Component {
 return 'no data'; // TODO: implement
         }
 
-        let headers = [ 'name', 'count', 'price', 'total', 'actions' ];
         let elements = [];
         let totalPrice = 0;
         let product;
@@ -31,28 +32,34 @@ return 'no data'; // TODO: implement
                 continue;
             }
 
-            totalPrice += product.price * productInfo.count
-            elements.push({
+            elements.push(<ProductCartItem product={{
                 id: product.id,
-                name: product.name,
+                name: product.name + ' ' + product.brand,
                 count: productInfo.count,
+                photo: BASE_BACKEND_URL + product.photo,
                 price: formatMoneyDisplay(product.price),
                 total: formatMoneyDisplay(product.price * productInfo.count),
-            });
+            }} />);
+
+            totalPrice += product.price * productInfo.count
         }
 
-        elements.push({
+        elements.push(<ProductCartItem product={{
             id: 'no-id',
             name: 'Total', // TODO: translate
             total: formatMoneyDisplay(totalPrice),
-        });
+        }} />);
 
-        return <DataTable headers={headers} items={elements} headersColor={COLOR_MAIN} />;
+        return (
+            <List className="bg-white">
+                {elements}
+            </List>
+        );
     }
 
     render() {
         return (
-            <div className={'text-center my-5'}>
+            <div className={'text-center my-5 mx-auto w-100 w-md-75'}>
                 {this.renderContent()}
             </div>
         );

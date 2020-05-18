@@ -10,7 +10,6 @@ import Paper from '@material-ui/core/Paper';
 
 const useStyles = makeStyles({
   table: {
-    minWidth: 650,
   },
 });
 
@@ -18,7 +17,7 @@ function createHeaders(headers, headersColor) {
     let headersOutput = [];
     for (let index in headers) {
         headersOutput.push((
-            <TableCell key={'datatable-header-cell-' + index} align="center">
+            <TableCell key={'datatable-header-cell-' + index} align="center" style={{ padding: '10px' }}>
                 <span style={{ color: headersColor }}>
                     {headers[index]}
                 </span>
@@ -49,13 +48,13 @@ function createData(headers, items) {
 
             if (! item[header]) {
                 tableCells.push((
-                    <TableCell key={cellKey} align="center"></TableCell>
+                    <TableCell key={cellKey} align="center" style={{ padding: '10px' }}></TableCell>
                 ));
                 continue;
             }
 
             tableCells.push((
-                <TableCell key={cellKey} align="center">{item[header]}</TableCell>
+                <TableCell key={cellKey} align="center" style={{ padding: '10px' }}>{item[header]}</TableCell>
             ));
         }
 
