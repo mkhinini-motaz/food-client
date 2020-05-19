@@ -1,6 +1,7 @@
 import React from 'react';
 import { makeStyles } from '@material-ui/core/styles';
 import { Card as MuiCard, CardActionArea, CardActions, CardContent, CardMedia, Typography } from '@material-ui/core';
+import Grow from '@material-ui/core/Grow';
 
 const useStyles = makeStyles({
     root: {
@@ -18,32 +19,37 @@ const useStyles = makeStyles({
   });
 
 export default function Card(props) {
+    console.log('card props.showDelay  : ', props)
     const classes = useStyles();
+    const [ isShown, setIsShown ] = React.useState(false);
+    setTimeout(() => { setIsShown((previousIsShown) => true); }, 500 + props.showDelay);
 
     return (
-      <MuiCard className={classes.root}>
-            <CardActionArea className={classes.cardActionArea}
-                onClick={props.onClick}
-                disabled={props.disabled}
-            >
-                <CardMedia
-                    className={classes.media}
-                    image={props.image}
-                    title={props.title}
-                />
+        <Grow in={isShown}>
+            <MuiCard className={classes.root}>
+                <CardActionArea className={classes.cardActionArea}
+                    onClick={props.onClick}
+                    disabled={props.disabled}
+                >
+                    <CardMedia
+                        className={classes.media}
+                        image={props.image}
+                        title={props.title}
+                    />
 
-              <CardContent>
-                    <Typography gutterBottom variant="h5" component="h2">
-                        {props.title}
-                    </Typography>
+                    <CardContent>
+                        <Typography gutterBottom variant="h5" component="h2">
+                            {props.title}
+                        </Typography>
 
-                    {props.children}
-                </CardContent>
-            </CardActionArea>
+                        {props.children}
+                    </CardContent>
+                </CardActionArea>
 
-            <CardActions>
-                {props.actions}
-            </CardActions>
-      </MuiCard>
+                <CardActions>
+                    {props.actions}
+                </CardActions>
+            </MuiCard>
+        </Grow>
     );
   }

@@ -24,7 +24,13 @@ export default function ProductCard(props) {
         />
     ];
     return (
-        <Card title={product.name} image={BASE_BACKEND_URL + product.photo} actions={actions} disabled >
+        <Card
+            title={product.name}
+            image={BASE_BACKEND_URL + product.photo}
+            actions={actions}
+            showDelay={props.showDelay}
+            disabled
+        >
             <Typography variant="body2" color="textSecondary" component="p">
                 {product.description}
             </Typography>

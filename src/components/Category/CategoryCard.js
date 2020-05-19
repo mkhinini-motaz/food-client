@@ -9,8 +9,11 @@ export default function CategoryCard(props) {
     const history = useHistory();
 
     return (
-        <Card title={props.category.name} image={BASE_BACKEND_URL + props.category.photo}
+        <Card
+            title={props.category.name}
+            image={BASE_BACKEND_URL + props.category.photo}
             onClick={() => history.push('/category/' + props.category.id + '/product') }
+            showDelay={props.showDelay}
         >
             <Typography variant="body2" color="textSecondary" component="p">
                 {props.category.description}
