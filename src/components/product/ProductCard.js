@@ -6,6 +6,7 @@ import { setCartProduct } from '../../store/actions'
 import Card from '../common/Card';
 import QuantityActionButton from '../common/QuantityActionButton';
 import { BASE_BACKEND_URL } from '../../constants'
+import { formatMoneyDisplay } from '../../utils';
 
 export default function ProductCard(props) {
     const dispatch = useDispatch();
@@ -18,17 +19,18 @@ export default function ProductCard(props) {
         <QuantityActionButton
             key={'product-card-' + product.id + '-quantity-action-button'}
             count={productInCart.count}
-            className="ml-auto mr-0"
+            className="ml-auto mr-0 w-50"
             textAlign="right"
             onClick={newValue => dispatch(setCartProduct({ product_id: product.id, count: newValue }))}
         />
     ];
     return (
         <Card
-            title={product.name}
+            title={product.name + ' ' + product.brand}
             image={BASE_BACKEND_URL + product.photo}
             actions={actions}
             showDelay={props.showDelay}
+            bottomText={formatMoneyDisplay(product.price)}
             disabled
         >
             <Typography variant="body2" color="textSecondary" component="p">

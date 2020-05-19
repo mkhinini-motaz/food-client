@@ -46,6 +46,11 @@ export default function Card(props) {
                 </CardActionArea>
 
                 <CardActions>
+                    {!props.bottomText ? '' :
+                        <Typography className="w-100 text-break" color="primary" variant="h6" component="h6">
+                            {props.bottomText}
+                        </Typography>
+                    }
                     {props.actions}
                 </CardActions>
             </MuiCard>
