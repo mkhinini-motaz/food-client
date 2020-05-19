@@ -3,10 +3,9 @@ import { connect } from  'react-redux'
 import { List } from '@material-ui/core';
 
 import { fetchProducts } from '../store/actions';
-import { SHOP_ID, COLOR_MAIN, BASE_BACKEND_URL } from '../constants';
+import { SHOP_ID, BASE_BACKEND_URL } from '../constants';
 import { formatMoneyDisplay } from '../utils'; // TODO: get shop_id from elsewhere
 import Loader from '../components/common/Loader';
-import DataTable from '../components/common/DataTable';
 import ProductCartItem from '../components/product/ProductCartItem'
 
 class Cart extends React.Component {
@@ -32,23 +31,29 @@ return 'no data'; // TODO: implement
                 continue;
             }
 
-            elements.push(<ProductCartItem product={{
-                id: product.id,
-                name: product.name + ' ' + product.brand,
-                count: productInfo.count,
-                photo: BASE_BACKEND_URL + product.photo,
-                price: formatMoneyDisplay(product.price),
-                total: formatMoneyDisplay(product.price * productInfo.count),
-            }} />);
+            elements.push(<ProductCartItem
+                key={'cart-product-cart-item-' + product.id}
+                product={{
+                    id: product.id,
+                    name: product.name + ' ' + product.brand,
+                    count: productInfo.count,
+                    photo: BASE_BACKEND_URL + product.photo,
+                    price: formatMoneyDisplay(product.price),
+                    total: formatMoneyDisplay(product.price * productInfo.count),
+                }}
+            />);
 
             totalPrice += product.price * productInfo.count
         }
 
-        elements.push(<ProductCartItem product={{
-            id: 'no-id',
-            name: 'Total', // TODO: translate
-            total: formatMoneyDisplay(totalPrice),
-        }} />);
+        elements.push(<ProductCartItem
+            key={'cart-product-cart-item-total'}
+            hideDivider
+            product={{
+                name: 'Total', // TODO: translate
+                total: formatMoneyDisplay(totalPrice),
+            }}
+        />);
 
         return (
             <List className="bg-white">

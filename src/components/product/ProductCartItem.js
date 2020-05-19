@@ -20,42 +20,52 @@ const useStyles = makeStyles((theme) => ({
 export default function ProductCartItem(props) {
     const dispatch = useDispatch();
     const classes = useStyles();
-    const { product } = props;
+    const { product, hideDivider } = props;
+
 
     return (
         <React.Fragment>
             <ListItem alignItems="flex-start">
             <ListItemAvatar>
-                <Avatar alt="Remy Sharp" src={product.photo} />
+                {!product.photo ? <span></span> : <Avatar alt="Remy Sharp" src={product.photo} />}
             </ListItemAvatar>
             <ListItemText
             primary={product.name}
             secondary={
                 <React.Fragment>
-                    {product.count + ' - '}
                     <Typography
                         component="span"
                         variant="body2"
                         className={classes.inline}
                         color="textPrimary"
                     >
-
+                        {!product.count ? '' : product.count + ' - '}
+                        {product.total}
                     </Typography>
-                    {product.total}
                 </React.Fragment>
             }
             />
-            <ListItemText
-                primary={<QuantityActionButton
-                    key={'product-cart-item-' + product.id + '-quantity-action-button'}
-                    count={product.count}
-                    className="ml-auto mr-0"
-                    textAlign="right"
-                    onClick={newValue => dispatch(setCartProduct({ product_id: product.id, count: newValue }))}
-                />}
-            />
+
+            {!product.photo ? '' :
+                <ListItemText
+                    primary={<QuantityActionButton
+                        key={'product-cart-item-' + product.id + '-quantity-action-button'}
+                        count={product.count}
+                        hideCount
+                        className="ml-auto mr-0"
+                        textAlign="right"
+                        onClick={newValue => {
+                            if (newValue === 0) {
+                                console.error('Confirm before removing product from cart not implemented, counter will not take the value 0')
+                                return true;
+                            }
+                            return dispatch(setCartProduct({ product_id: product.id, count: newValue }))
+                        }}
+                    />}
+                />
+            }
         </ListItem>
-        <Divider variant="inset" component="li" />
+        {hideDivider ? '' : <Divider variant="inset" component="li" />}
       </React.Fragment>
     );
 }
