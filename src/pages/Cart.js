@@ -1,12 +1,10 @@
 import React from 'react';
 import { connect } from  'react-redux'
-import { List } from '@material-ui/core';
 
 import { fetchProducts } from '../store/actions';
-import { SHOP_ID, BASE_BACKEND_URL } from '../constants';
-import { formatMoneyDisplay } from '../utils'; // TODO: get shop_id from elsewhere
+import { SHOP_ID } from '../constants';
 import Loader from '../components/common/Loader';
-import ProductCartItem from '../components/product/ProductCartItem'
+import ProductCartItemsList from '../components/product/ProductCartItemsList'
 
 class Cart extends React.Component {
     componentDidMount() {
@@ -21,45 +19,7 @@ class Cart extends React.Component {
 return 'no data'; // TODO: implement
         }
 
-        let elements = [];
-        let totalPrice = 0;
-        let product;
-        for (let productInfo of this.props.productsInfo) {
-            product = this.props.products.filter(product => product.id === productInfo.product_id).shift();
-
-            if (!product) {
-                continue;
-            }
-
-            elements.push(<ProductCartItem
-                key={'cart-product-cart-item-' + product.id}
-                product={{
-                    id: product.id,
-                    name: product.name + ' ' + product.brand,
-                    count: productInfo.count,
-                    photo: BASE_BACKEND_URL + product.photo,
-                    price: formatMoneyDisplay(product.price),
-                    total: formatMoneyDisplay(product.price * productInfo.count),
-                }}
-            />);
-
-            totalPrice += product.price * productInfo.count
-        }
-
-        elements.push(<ProductCartItem
-            key={'cart-product-cart-item-total'}
-            hideDivider
-            product={{
-                name: 'Total', // TODO: translate
-                total: formatMoneyDisplay(totalPrice),
-            }}
-        />);
-
-        return (
-            <List className="bg-white">
-                {elements}
-            </List>
-        );
+        return <ProductCartItemsList products={this.props.products} productsInfo={this.props.productsInfo} />
     }
 
     render() {
