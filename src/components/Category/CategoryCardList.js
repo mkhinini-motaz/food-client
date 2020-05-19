@@ -1,7 +1,7 @@
 import React from 'react';
 
 import CategoryCard from './CategoryCard';
-import { CARD_SHOW_DELAY_INTERVAL } from '../../constants';
+import { COMPONENT_SHOW_DELAY } from '../../constants';
 
 export default function CategoryCardList(props) {
     let categoryCards = [];
@@ -10,7 +10,7 @@ export default function CategoryCardList(props) {
         categoryCards.push((
             <CategoryCard key={'category-card-' + category.id} category={category} showDelay={showDelay} />
         ));
-        showDelay += CARD_SHOW_DELAY_INTERVAL;
+        showDelay += COMPONENT_SHOW_DELAY;
     }
 
     return (

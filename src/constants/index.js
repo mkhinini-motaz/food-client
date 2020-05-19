@@ -7,4 +7,4 @@ export const FETCH_TYPE_APPEND = 'FETCH_TYPE_APPEND';
 export const SHOP_ID = 1;
 export const LOCAL = 'tn-TN';
 export const CURRENCY = 'TND';
-export const CARD_SHOW_DELAY_INTERVAL = 250;
+export const COMPONENT_SHOW_DELAY = 150;

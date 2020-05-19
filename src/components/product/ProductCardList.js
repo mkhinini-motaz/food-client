@@ -1,7 +1,7 @@
 import React from 'react';
 
 import ProductCard from './ProductCard';
-import { CARD_SHOW_DELAY_INTERVAL } from '../../constants';
+import { COMPONENT_SHOW_DELAY } from '../../constants';
 
 export default function ProductCardList(props) {
     let productCards = [];
@@ -10,7 +10,7 @@ export default function ProductCardList(props) {
         productCards.push((
             <ProductCard key={'product-card-' + product.id} product={product} showDelay={showDelay} />
         ));
-        showDelay += CARD_SHOW_DELAY_INTERVAL;
+        showDelay += COMPONENT_SHOW_DELAY;
     }
 
     return (
