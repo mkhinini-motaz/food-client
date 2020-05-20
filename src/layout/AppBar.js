@@ -21,7 +21,7 @@ export default function AppBar(props) {
                 <Link to="/cart">
                     <IconButton aria-label="cart">
                         <ShoppingCartOutlinedIcon style={{ color: 'white' }} />
-                        <Badge badgeContent={4} color="secondary" style={{ left: '3px' }} />
+                        {!props.cartCount ? '' : <Badge badgeContent={props.cartCount} color="secondary" style={{ left: '3px' }} />}
                     </IconButton>
                 </Link>
             </MenuItem>
