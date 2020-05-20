@@ -4,6 +4,7 @@ import { connect } from  'react-redux'
 import { COLOR_MAIN } from '../constants';
 import AppBar from './AppBar'
 import Footer from './Footer'
+import ConfirmDialog from '../components/common/ConfirmDialog'
 
 class Layout extends React.Component {
     styles = {
@@ -13,7 +14,7 @@ class Layout extends React.Component {
     }
 
     render () {
-        const { cartProps } = this.props;
+        const { confirmDialogProps, cartProps } = this.props;
 
         return (
             <div>
@@ -24,12 +25,22 @@ class Layout extends React.Component {
                     </div>
                 </div>
                 <Footer />
+
+                <ConfirmDialog
+                    isVisible={confirmDialogProps.isVisible}
+                    title={confirmDialogProps.title}
+                    content={confirmDialogProps.content}
+                    onConfirm={confirmDialogProps.onConfirm}
+                    onCancel={confirmDialogProps.onCancel}
+                />
             </div>
         );
     }
 }
 
-export default Layoutexport default connect(mapStateToProps)(Layout);const mapStateToProps = state => {    let cartCount = state.CartReducer.products
+const mapStateToProps = state => {
+    const { isVisible, title, content, onConfirm, onCancel } = state.ConfirmDialogReducer;
+    let cartCount = state.CartReducer.products
 
     if (cartCount.length > 0) {
         cartCount = cartCount.map(productInfo => productInfo.count)
@@ -39,6 +50,7 @@ export default Layoutexport default connect(mapStateToProps)(Layout);const mapSt
     }
 
     return {
+        confirmDialogProps: { isVisible, title, content, onConfirm, onCancel },
         cartProps: { cartCount },
     };
 };

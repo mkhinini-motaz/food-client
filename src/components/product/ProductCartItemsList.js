@@ -17,7 +17,6 @@ function productInfoForCartItem(product, productCartInfo) {
 }
 
 export default function ProductCartItemsList(props) {
-    let productCartItems = [];
     let productCartItemComponents = [];
     let showDelay = 0;
     let totalPrice = 0;

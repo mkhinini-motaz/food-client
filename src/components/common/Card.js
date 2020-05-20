@@ -21,6 +21,7 @@ const useStyles = makeStyles({
 export default function Card(props) {
     const classes = useStyles();
     const [ isShown, setIsShown ] = React.useState(false);
+
     setTimeout(() => { setIsShown((previousIsShown) => true); }, 500 + props.showDelay);
 
     return (

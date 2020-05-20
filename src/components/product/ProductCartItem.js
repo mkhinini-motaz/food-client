@@ -4,7 +4,7 @@ import { makeStyles } from '@material-ui/core/styles';
 import { Avatar, Collapse, Divider, ListItem, ListItemText, ListItemAvatar, Typography } from '@material-ui/core';
 
 import QuantityActionButton from '../common/QuantityActionButton';
-import { setCartProduct } from '../../store/actions';
+import { setCartProduct, showConfirmDialog } from '../../store/actions';
 
 const useStyles = makeStyles((theme) => ({
     inline: {
@@ -28,17 +28,15 @@ export default function ProductCartItem(props) {
                 <ListItemText
                 primary={product.name}
                 secondary={
-                    <React.Fragment>
-                        <Typography
-                            component="span"
-                            variant="body2"
-                            className={classes.inline}
-                            color="textPrimary"
-                        >
-                            {!product.count ? '' : product.count + ' - '}
-                            {product.total}
-                        </Typography>
-                    </React.Fragment>
+                    <Typography
+                        component="span"
+                        variant="body2"
+                        className={classes.inline}
+                        color="textPrimary"
+                    >
+                        {!product.count ? '' : product.count + ' - '}
+                        {product.total}
+                    </Typography>
                 }
                 />
 
@@ -52,8 +50,13 @@ export default function ProductCartItem(props) {
                             textAlign="right"
                             onClick={newValue => {
                                 if (newValue === 0) {
-                                    console.error('Confirm before removing product from cart not implemented, counter will not take the value 0')
-                                    return true;
+                                    return dispatch(showConfirmDialog({
+                                        title: 'Confirmation suppression produit', // TODO: translate
+                                        content: 'Ce produit sera supprimé de votre panier, continuer ?', // TODO: translate
+                                        onConfirm: () => {
+                                            dispatch(setCartProduct({ product_id: product.id, count: newValue }));
+                                        },
+                                    }));
                                 }
                                 return dispatch(setCartProduct({ product_id: product.id, count: newValue }))
                             }}
