@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Badge, IconButton, MenuItem } from '@material-ui/core';
+import { Badge, Button, IconButton, MenuItem } from '@material-ui/core';
+import PersonIcon from '@material-ui/icons/Person';
 import ShoppingCartOutlinedIcon from '@material-ui/icons/ShoppingCartOutlined';
 
 import BackToTop from '../components/common/BackToTop'
@@ -11,19 +12,29 @@ export default function AppBar(props) {
         styles.menuItem.color = props.appbarLinkColor;
     }
 
+    // TODO: translate
     // TODO: dynamic badge content from store, show if greater than 0
     return (
         <BackToTop appbarBackgroundColor={props.appbarBackgroundColor}>
             <MenuItem className="mx-1">
                 <Link to="/" style={styles.menuItem}>Home</Link>
             </MenuItem>
-            <MenuItem className="ml-auto mr-1" style={{ borderRadius: '50%' }}>
+            <MenuItem className="ml-auto mr-1">
+                <Link to="/login" style={styles.menuItem}>
+                <Button variant="contained" style={{ backgroundColor: '#4caf50', color: 'white' }}>
+                    <PersonIcon className="mr-2" />
+                    Login
+                </Button>
+                </Link>
+            </MenuItem>
+            <MenuItem className="mr-1" style={{ borderRadius: '50%' }}>
                 <Link to="/cart">
                     <IconButton aria-label="cart">
                         <ShoppingCartOutlinedIcon style={{ color: 'white' }} />
                         {!props.cartCount ? '' : <Badge badgeContent={props.cartCount} color="secondary" style={{ left: '3px' }} />}
                     </IconButton>
                 </Link>
+
             </MenuItem>
         </BackToTop>
     );
