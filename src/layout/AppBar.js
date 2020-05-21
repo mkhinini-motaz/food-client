@@ -4,6 +4,7 @@ import { Badge, Button, IconButton, MenuItem } from '@material-ui/core';
 import PersonIcon from '@material-ui/icons/Person';
 import ShoppingCartOutlinedIcon from '@material-ui/icons/ShoppingCartOutlined';
 
+import { APPBAR_LOGIN_BUTTON_BG_COLOR, APPBAR_LOGIN_BUTTON_COLOR } from '../constants';
 import BackToTop from '../components/common/BackToTop'
 
 export default function AppBar(props) {
@@ -12,7 +13,7 @@ export default function AppBar(props) {
         styles.menuItem.color = props.appbarLinkColor;
     }
 
-    // TODO: translate
+    // TODO: translate <Link>
     // TODO: dynamic badge content from store, show if greater than 0
     return (
         <BackToTop appbarBackgroundColor={props.appbarBackgroundColor}>
@@ -21,7 +22,7 @@ export default function AppBar(props) {
             </MenuItem>
             <MenuItem className="ml-auto mr-1">
                 <Link to="/login" style={styles.menuItem}>
-                <Button variant="contained" style={{ backgroundColor: '#4caf50', color: 'white' }}>
+                <Button variant="contained" style={{ backgroundColor: APPBAR_LOGIN_BUTTON_BG_COLOR, color: APPBAR_LOGIN_BUTTON_COLOR }}>
                     <PersonIcon className="mr-2" />
                     Login
                 </Button>

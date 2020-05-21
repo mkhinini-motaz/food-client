@@ -8,3 +8,5 @@ export const SHOP_ID = 1;
 export const LOCAL = 'tn-TN';
 export const CURRENCY = 'TND';
 export const COMPONENT_SHOW_DELAY = 150;
+export const APPBAR_LOGIN_BUTTON_BG_COLOR = '#4caf50';
+export const APPBAR_LOGIN_BUTTON_COLOR = 'white';
