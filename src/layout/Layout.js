@@ -19,7 +19,7 @@ class Layout extends React.Component {
         return (
             <div>
                 <AppBar appbarBackgroundColor={COLOR_MAIN} appbarLinkColor="#ffffff" cartCount={cartProps.cartCount} />
-                <div className="w-100 w-sm-75 w-md-50" style={this.styles.mainDiv}>
+                <div className="mx-auto w-md-75 w-sm-100" style={this.styles.mainDiv}>
                     <div className="container-fluid">
                         { this.props.children }
                     </div>

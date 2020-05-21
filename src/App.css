@@ -48,15 +48,17 @@
   width: 20% !important;
 }
 
-
-@media (max-width: 575.98px) {
-  w-sm-75 {
-      width: 75% !important;
+@media (max-width: 767.98px) {
+  .w-sm-100 {
+    width: 100% !important;
   }
 }
 
-@media (max-width: 767.98px) {
-  w-md-50 {
-      width: 50% !important;
+@media (min-width: 767.98px) {
+  .w-md-75 {
+    width: 75% !important;
+  }
+  .w-md-50 {
+    width: 50% !important;
   }
 }

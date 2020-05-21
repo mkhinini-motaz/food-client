@@ -1,6 +1,8 @@
 import React from 'react';
 import { connect } from  'react-redux'
 
+import '../App.css';
+
 import { fetchProducts } from '../store/actions';
 import { SHOP_ID } from '../constants';
 import Loader from '../components/common/Loader';
@@ -24,7 +26,7 @@ return 'no data'; // TODO: implement
 
     render() {
         return (
-            <div className={'text-center my-5 mx-auto w-100 w-md-75'}>
+            <div className={'text-center my-3 mx-auto w-md-75 w-sm-100'}>
                 {this.renderContent()}
             </div>
         );

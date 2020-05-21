@@ -10,6 +10,7 @@ import Layout from "./layout/Layout";
 import Home from "./pages/Home";
 import Cart from "./pages/Cart";
 import CategoryShow from "./pages/category/CategoryShow";
+import Login from "./pages/auth/Login";
 
 const theme = createMuiTheme({
     palette: {
@@ -30,6 +31,7 @@ function App(props) {
                 <Route exact path="/" component={(props) => <Layout><Home /></Layout>} />
                 <Route exact path="/category/:categoryId/product" component={(props) => <Layout><CategoryShow categoryId={props.match.params.categoryId} /></Layout>} />
                 <Route exact path="/cart" component={(props) => <Layout><Cart /></Layout>} />
+                <Route exact path="/login" component={(props) => <Layout><Login /></Layout>} />
             </BrowserRouter>
         </Store>
 
