@@ -1,6 +1,6 @@
 import React from 'react';
 import { connect } from  'react-redux'
-import { Button, TextField, FormControl } from '@material-ui/core';
+import { Button, FormControl, TextField, Typography } from '@material-ui/core';
 import InputMask from 'react-input-mask'
 
 import { fetchProducts } from '../../store/actions';
@@ -14,27 +14,32 @@ class Login extends React.Component {
     renderContent() {
 
 
-        return [
             // TODO: translate
+        return <div>
             <FormControl key="login-phone" error={true} className="w-100 pb-3">
                 <InputMask mask="+(216) 99 999 999" maskChar=" " >
                     {() => <TextField variant="outlined" name="phone" label="Numéro de téléphone" required ></TextField>}
                 </InputMask>
-            </FormControl>,
+            </FormControl>
             <FormControl key="login-password" error={true} className="w-100 pb-3">
-                <TextField variant="outlined" name="password" label="Mot de passe" type="password" required />,
-            </FormControl>,
-            <div className="">
+                <TextField variant="outlined" name="password" label="Mot de passe" type="password" required />
+            </FormControl>
+            <div key="login-submit-button" className="pb-3">
                 <Button variant="contained" className="w-100" style={{ backgroundColor: '#4caf50', color: 'white' }}>
                     Login
                 </Button>
             </div>
-        ];
+            <div key="login-forget-password" className="pt-2 pb-0">
+                <Typography color="textSecondary" variant="body2" component="body2">
+                    Mot de passe oublié ?
+                </Typography>
+            </div>
+        </div>;
     }
 
     render() {
         return (
-            <div className={'bg-white text-center my-5 p-5 mx-auto w-50 w-md-75'}>
+            <div className={'bg-white text-center my-5 p-5 mx-auto w-md-50 w-sm-100'}>
                 {this.renderContent()}
             </div>
         );
