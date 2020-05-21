@@ -6,6 +6,7 @@ import ShoppingCartOutlinedIcon from '@material-ui/icons/ShoppingCartOutlined';
 
 import { APPBAR_LOGIN_BUTTON_BG_COLOR, APPBAR_LOGIN_BUTTON_COLOR } from '../constants';
 import BackToTop from '../components/common/BackToTop'
+import I18nSelect from '../components/common/I18nSelect'
 
 export default function AppBar(props) {
     const styles = { menuItem : { textDecoration: 'none', fontWeight: 500, fontSize: '1.25rem' } };
@@ -27,6 +28,9 @@ export default function AppBar(props) {
                     Login
                 </Button>
                 </Link>
+            </MenuItem>
+            <MenuItem>
+                <I18nSelect />
             </MenuItem>
             <MenuItem className="mr-1" style={{ borderRadius: '50%' }}>
                 <Link to="/cart">
