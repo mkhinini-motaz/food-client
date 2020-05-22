@@ -13,7 +13,7 @@ export default function Store(props)
     const persistStoreConfig = {
         key: 'root',
         storage,
-        whitelist: [ 'CartReducer' ],
+        whitelist: [ 'CartReducer', 'I18nReducer' ],
     };
 
     const persistedReducer = persistReducer(persistStoreConfig, reducers)
