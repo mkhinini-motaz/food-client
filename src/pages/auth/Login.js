@@ -32,7 +32,7 @@ class Login extends React.Component {
                 </Button>
             </div>
             <div key="login-forget-password" className="pt-2 pb-0">
-                <Typography color="textSecondary" variant="body2" component="body2">
+                <Typography color="textSecondary" variant="span" component="span">
                     {this.translate('common:forgot-password?')}
                 </Typography>
             </div>

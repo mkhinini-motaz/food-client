@@ -33,7 +33,7 @@ export default function ProductCard(props) {
             bottomText={formatMoneyDisplay(product.price)}
             disabled
         >
-            <Typography variant="body2" color="textSecondary" component="p">
+            <Typography variant="p" color="textSecondary" component="p">
                 {product.description}
             </Typography>
         </Card>
