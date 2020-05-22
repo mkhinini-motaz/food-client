@@ -1,10 +1,11 @@
 import React from 'react';
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { makeStyles } from '@material-ui/core/styles';
 import { Avatar, Collapse, Divider, ListItem, ListItemText, ListItemAvatar, Typography } from '@material-ui/core';
 
 import QuantityActionButton from '../common/QuantityActionButton';
 import { setCartProduct, showConfirmDialog } from '../../store/actions';
+import { translate } from '../../i18n';
 
 const useStyles = makeStyles((theme) => ({
     inline: {
@@ -17,6 +18,7 @@ export default function ProductCartItem(props) {
     const classes = useStyles();
     const { product, hideDivider } = props;
     const [ isShown, setIsShown ] = React.useState(false);
+    const selectedLang = useSelector(state => state.I18nReducer.selectedLang);
     setTimeout(() => { setIsShown((previousIsShown) => true); }, 500 + props.showDelay);
 
     return (
@@ -51,8 +53,8 @@ export default function ProductCartItem(props) {
                             onClick={newValue => {
                                 if (newValue === 0) {
                                     return dispatch(showConfirmDialog({
-                                        title: 'Confirmation suppression produit', // TODO: translate
-                                        content: 'Ce produit sera supprimé de votre panier, continuer ?', // TODO: translate
+                                        title: translate('product:delete:confirm:title', selectedLang),
+                                        content: translate('product:delete:confirm:content', selectedLang),
                                         onConfirm: () => {
                                             dispatch(setCartProduct({ product_id: product.id, count: newValue }));
                                         },

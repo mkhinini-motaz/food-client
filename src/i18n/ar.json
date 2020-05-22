@@ -1,6 +1,11 @@
 {
+    "common:cancel": "إلغاء",
+    "common:confirm": "تأكيد",
     "common:login": "تسجيل الدخول",
     "common:forgot-password?": "نسيت كلمة المرور ؟",
+
+    "product:delete:confirm:title": "تأكيد حذف المنتج",
+    "product:delete:confirm:content": "ستتم إزالة هذا المنتج من سلة التسوق الخاصة بك ، هل تريد المتابعة ؟",
 
     "form:phone:label": "رقم الهاتف",
     "form:password:label": "كلمة السر",

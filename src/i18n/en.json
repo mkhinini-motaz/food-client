@@ -1,6 +1,11 @@
 {
+    "common:cancel": "Cancel",
+    "common:confirm": "Confirm",
     "common:login": "Login",
     "common:forgot-password?": "Forgot password ?",
+
+    "product:delete:confirm:title": "Product delete confirmation",
+    "product:delete:confirm:content": "This product will be deleted from your car, continue ?",
 
     "form:phone:label": "Phone number",
     "form:password:label": "Password",

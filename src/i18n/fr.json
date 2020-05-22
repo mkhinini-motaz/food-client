@@ -1,6 +1,11 @@
 {
+    "common:cancel": "Annuler",
+    "common:confirm": "Confirmer",
     "common:login": "S'authentifier",
     "common:forgot-password?": "Mot de passe oublié ?",
+
+    "product:delete:confirm:title": "Confirmation suppression produit",
+    "product:delete:confirm:content": "Ce produit sera supprimé de votre panier, continuer ?",
 
     "form:phone:label": "Numéro de téléphone",
     "form:password:label": "Mot de passe",
