@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { useSelector } from 'react-redux'
 import { Badge, Button, IconButton, MenuItem } from '@material-ui/core';
 import PersonIcon from '@material-ui/icons/Person';
 import ShoppingCartOutlinedIcon from '@material-ui/icons/ShoppingCartOutlined';
@@ -7,8 +8,10 @@ import ShoppingCartOutlinedIcon from '@material-ui/icons/ShoppingCartOutlined';
 import { APPBAR_LOGIN_BUTTON_BG_COLOR, APPBAR_LOGIN_BUTTON_COLOR } from '../constants';
 import BackToTop from '../components/common/BackToTop'
 import I18nSelect from '../components/common/I18nSelect'
+import { translate } from '../i18n';
 
 export default function AppBar(props) {
+    const selectedLang = useSelector(state => state.I18nReducer.selectedLang);
     const styles = { menuItem : { textDecoration: 'none', fontWeight: 500, fontSize: '1.25rem' } };
     if (props.appbarLinkColor) {
         styles.menuItem.color = props.appbarLinkColor;
@@ -25,7 +28,7 @@ export default function AppBar(props) {
                 <Link to="/login" style={styles.menuItem}>
                 <Button variant="contained" style={{ backgroundColor: APPBAR_LOGIN_BUTTON_BG_COLOR, color: APPBAR_LOGIN_BUTTON_COLOR }}>
                     <PersonIcon className="mr-2" />
-                    Login
+                    {translate('common:login', selectedLang)}
                 </Button>
                 </Link>
             </MenuItem>

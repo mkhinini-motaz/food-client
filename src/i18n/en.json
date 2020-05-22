@@ -1,3 +1,13 @@
 {
-    "common:login": "Login"
+    "common:login": "Login",
+    "common:forgot-password?": "Forgot password ?",
+
+    "form:phone:label": "Phone number",
+    "form:password:label": "Password",
+    "form:total:label": "Total",
+
+    "lang:fr": "French",
+    "lang:en": "English",
+    "lang:tn": "Tunisian",
+    "lang:ar": "Arabic"
 }

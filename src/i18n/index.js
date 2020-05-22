@@ -1,3 +1,5 @@
+import { SELECTED_LANG_NAME_IN_WINDOW } from '../constants';
+
 import fr from './fr.json'
 import en from './en.json'
 import tn from './tn.json'
@@ -13,3 +15,24 @@ export const availableLangs = {
     tn: { name: 'Tounsi',   code: 'tn', direction: 'left' },
     ar: { name: 'عربى',     code: 'ar', direction: 'right' },
 };
+
+/**
+ * @see {i18n folder} function requires a translations object,
+ *
+ * @param {string} translationKey
+ *
+ * @returns {string}
+ */
+export function translate(translationKey, languageCode) {
+    const translations = i18n[languageCode];
+    if (!translations || typeof translations !== 'object' || translations === null) {
+        return translationKey;
+    }
+
+    const translatedValue = translations[translationKey];
+    if (!translatedValue || typeof translatedValue !== 'string') {
+        return translationKey;
+    }
+
+    return translatedValue;
+}

@@ -1,3 +1,13 @@
 {
-    "common:login": "Connecti"
+    "common:login": "Connecti",
+    "common:forgot-password?": "Nsit mot de passe ?",
+
+    "form:phone:label": "Noumrou telifoun",
+    "form:password:label": "Mot de passe",
+    "form:total:label": "Total",
+
+    "lang:fr": "Français",
+    "lang:en": "Anglais",
+    "lang:tn": "Tounsi",
+    "lang:ar": "3arbi"
 }

@@ -1,3 +1,13 @@
 {
-    "common:login": "تسجيل الدخول"
+    "common:login": "تسجيل الدخول",
+    "common:forgot-password?": "نسيت كلمة المرور ؟",
+
+    "form:phone:label": "رقم الهاتف",
+    "form:password:label": "كلمة السر",
+    "form:total:label": "المجموع",
+
+    "lang:fr": "فرنسية",
+    "lang:en": "إنجليزية",
+    "lang:tn": "تونسي",
+    "lang:ar": "عربية"
 }

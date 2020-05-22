@@ -1,8 +1,10 @@
 import React from 'react';
+import { useSelector } from 'react-redux'
 import { List } from '@material-ui/core';
 
 import ProductCartItem from './ProductCartItem';
 import { BASE_BACKEND_URL, COMPONENT_SHOW_DELAY } from '../../constants';
+import { translate } from '../../i18n';
 import { formatMoneyDisplay } from '../../utils';
 
 function productInfoForCartItem(product, productCartInfo) {
@@ -17,6 +19,7 @@ function productInfoForCartItem(product, productCartInfo) {
 }
 
 export default function ProductCartItemsList(props) {
+    const selectedLang = useSelector(state => state.I18nReducer.selectedLang);
     let productCartItemComponents = [];
     let showDelay = 0;
     let totalPrice = 0;
@@ -42,7 +45,7 @@ export default function ProductCartItemsList(props) {
         showDelay={showDelay}
         hideDivider
         product={{
-            name: 'Total', // TODO: translate
+            name: translate('form:total:label', selectedLang), // TODO: translate
             total: formatMoneyDisplay(totalPrice),
         }}
     />);
