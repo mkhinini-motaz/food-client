@@ -6,8 +6,7 @@ import { COLOR_MAIN } from '../../constants';
 
 export default function Pagination(props) {
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
-    const flexRowClassName = 'flex-row' +
-        (selectedLangWriteFrom === 'right' ? '-reverse' : '');
+    const flexRowClassName = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
 
     return (
         <div>

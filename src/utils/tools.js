@@ -16,12 +16,12 @@ export function formatMoneyDisplay(amount, selectedLang = defaultLang.code, sele
 
     if (selectedLangWriteFrom === 'right') {
         return (
-            <span className="d-flex">
-                <span>
-                    {translate(CURRENCY, selectedLang, true)}
-                </span>
+            <span className="d-flex flex-row-reverse">
                 <span>
                     {formatter.format(amount / 1000).replace(CURRENCY, '')}
+                </span>
+                <span>
+                    {translate(CURRENCY, selectedLang, true)}
                 </span>
             </span>
         )

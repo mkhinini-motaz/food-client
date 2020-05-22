@@ -47,7 +47,7 @@ export default function Card(props) {
                 </CardActionArea>
 
                 {!props.actions || !props.bottomText ? '' :
-                    <CardActions>
+                    <CardActions className={props.classes && props.classes.cardActions}>
                         {!props.bottomText ? '' :
                             <Typography className="w-100 text-break" color="primary" variant="h6" component="h6">
                                 {props.bottomText}
