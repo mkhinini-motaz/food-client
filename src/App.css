@@ -32,6 +32,10 @@
     }
 }
 
+.mr_12px {
+    margin-right: 12px;
+}
+
 .w_fit {
     width: fit-content !important;
 }
