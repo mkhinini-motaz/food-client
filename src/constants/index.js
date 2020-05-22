@@ -10,3 +10,4 @@ export const CURRENCY = 'TND';
 export const COMPONENT_SHOW_DELAY = 150;
 export const APPBAR_LOGIN_BUTTON_BG_COLOR = '#4caf50';
 export const APPBAR_LOGIN_BUTTON_COLOR = 'white';
+export const SELECTED_LANG_NAME_IN_WINDOW = 'selected_lang';
