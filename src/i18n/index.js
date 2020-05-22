@@ -1,3 +1,4 @@
+import React from 'react';
 import { SELECTED_LANG_NAME_IN_WINDOW } from '../constants';
 
 import fr from './fr.json'
@@ -23,7 +24,7 @@ export const availableLangs = {
  *
  * @returns {string}
  */
-export function translate(translationKey, languageCode) {
+export function translate(translationKey, languageCode, withoutWrapperSpan = false) {
     const translations = i18n[languageCode];
     if (!translations || typeof translations !== 'object' || translations === null) {
         return translationKey;
@@ -34,5 +35,8 @@ export function translate(translationKey, languageCode) {
         return translationKey;
     }
 
-    return translatedValue;
+    if (withoutWrapperSpan) {
+        return translatedValue;
+    }
+    return <span className={'translated_' + languageCode}>{translatedValue}</span>;
 }

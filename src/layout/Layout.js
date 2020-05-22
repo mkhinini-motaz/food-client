@@ -17,7 +17,7 @@ class Layout extends React.Component {
         const { confirmDialogProps, cartProps } = this.props;
 
         return (
-            <div>
+            <div className={'main_layout_container main_layout_container_' + this.props.selectedLang} >
                 <AppBar appbarBackgroundColor={COLOR_MAIN} appbarLinkColor="#ffffff" cartCount={cartProps.cartCount} />
                 <div className="mx-auto w-md-75 w-sm-100" style={this.styles.mainDiv}>
                     <div className="container-fluid">
@@ -52,6 +52,7 @@ const mapStateToProps = state => {
     return {
         confirmDialogProps: { isVisible, title, content, onConfirm, onCancel },
         cartProps: { cartCount },
+        selectedLang: state.I18nReducer.selectedLang,
     };
 };
 export default connect(mapStateToProps)(Layout);
