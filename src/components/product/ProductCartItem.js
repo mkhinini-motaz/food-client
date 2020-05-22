@@ -19,25 +19,30 @@ export default function ProductCartItem(props) {
     const { product, hideDivider } = props;
     const [ isShown, setIsShown ] = React.useState(false);
     const selectedLang = useSelector(state => state.I18nReducer.selectedLang);
+    const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
     setTimeout(() => { setIsShown((previousIsShown) => true); }, 500 + props.showDelay);
+
+    const flexRowClassName = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
 
     return (
         <Collapse in={isShown}>
-            <ListItem alignItems="flex-start">
+            <ListItem className={flexRowClassName}>
                 <ListItemAvatar>
                     {!product.photo ? <span></span> : <Avatar alt="Remy Sharp" src={product.photo} />}
                 </ListItemAvatar>
                 <ListItemText
                 primary={product.name}
+                className={'d-inline text-' + selectedLangWriteFrom + ' ' + flexRowClassName}
                 secondary={
                     <Typography
                         component="span"
                         variant="body2"
-                        className={classes.inline}
                         color="textPrimary"
+                        className={'d-flex ' + flexRowClassName}
                     >
-                        {!product.count ? '' : product.count + ' - '}
-                        {product.total}
+                        {!product.count ? '' : <span>{product.count}</span>}
+                        {!product.count ? '' : <span className="mx-1">-</span>}
+                        <span>{product.total}</span>
                     </Typography>
                 }
                 />
@@ -48,8 +53,7 @@ export default function ProductCartItem(props) {
                             key={'product-cart-item-' + product.id + '-quantity-action-button'}
                             count={product.count}
                             hideCount
-                            className="ml-auto mr-0"
-                            textAlign="right"
+                            textAlign={selectedLangWriteFrom === 'left' ? 'right' : 'left'}
                             onClick={newValue => {
                                 if (newValue === 0) {
                                     return dispatch(showConfirmDialog({

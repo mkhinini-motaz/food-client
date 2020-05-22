@@ -69,4 +69,12 @@
     font-size: 18px;
     line-height: 1.5;
 }
+
+.main_layout_container_ar .MuiDivider-inset {
+    margin-left: 0px;
+    margin-right: 72px;
+}
+
+.main_layout_container_ar .MuiAvatar-root.MuiAvatar-circle {
+    margin-left: auto;
 }
