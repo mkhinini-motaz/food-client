@@ -1,9 +1,11 @@
 import React from 'react';
+import { useSelector } from 'react-redux';
 
 import ProductCard from './ProductCard';
 import { COMPONENT_SHOW_DELAY } from '../../constants';
 
 export default function ProductCardList(props) {
+    const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
     let productCards = [];
     let showDelay = 0;
     for (let product of props.products) {
@@ -13,8 +15,10 @@ export default function ProductCardList(props) {
         showDelay += COMPONENT_SHOW_DELAY;
     }
 
+    const flexRowClassName = 'd-flex flex-wrap justify-content-center flex-row' +
+        (selectedLangWriteFrom === 'right' ? '-reverse' : '');
     return (
-        <div>
+        <div className={flexRowClassName}>
             {productCards}
         </div>
     );
