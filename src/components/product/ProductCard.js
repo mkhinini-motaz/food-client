@@ -15,12 +15,18 @@ export default function ProductCard(props) {
         return state.CartReducer.products.find(productInfo => productInfo.product_id === product.id)
     }) || { count: 0 };
 
+    const selectedLang = useSelector(state => state.I18nReducer.selectedLang);
+    const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
+
+    const flexRowClassName = selectedLangWriteFrom === 'right' ? 'd-flex flex-row-reverse justify-content-end' : '';
+    const cardActionsClassName = selectedLangWriteFrom === 'right' ? 'flex-row-reverse mr_12px' : '';
+
     const actions = [
         <QuantityActionButton
             key={'product-card-' + product.id + '-quantity-action-button'}
             count={productInCart.count}
-            className="ml-auto mr-0 w-50"
-            textAlign="right"
+            classes={{ root: flexRowClassName }}
+            textAlign={selectedLangWriteFrom === 'right' ? 'left' : 'right' }
             onClick={newValue => dispatch(setCartProduct({ product_id: product.id, count: newValue }))}
         />
     ];
@@ -30,7 +36,8 @@ export default function ProductCard(props) {
             image={BASE_BACKEND_URL + product.photo}
             actions={actions}
             showDelay={props.showDelay}
-            bottomText={formatMoneyDisplay(product.price)}
+            bottomText={formatMoneyDisplay(product.price, selectedLang, selectedLangWriteFrom)}
+            classes={{ cardActions : cardActionsClassName }}
             disabled
         >
             <Typography variant="p" color="textSecondary" component="p">

@@ -23,6 +23,7 @@ export default function ProductCartItem(props) {
     setTimeout(() => { setIsShown((previousIsShown) => true); }, 500 + props.showDelay);
 
     const flexRowClassName = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
+    const quantityActionButtonFlexRowClassName = selectedLangWriteFrom === 'right' ? 'd-flex flex-row-reverse justify-content-end' : '';
 
     return (
         <Collapse in={isShown}>
@@ -51,6 +52,7 @@ export default function ProductCartItem(props) {
                     <ListItemText
                         primary={<QuantityActionButton
                             key={'product-cart-item-' + product.id + '-quantity-action-button'}
+                            classes={{ root: quantityActionButtonFlexRowClassName }}
                             count={product.count}
                             hideCount
                             textAlign={selectedLangWriteFrom === 'left' ? 'right' : 'left'}

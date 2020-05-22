@@ -18,16 +18,17 @@ export default function QuantityActionButton(props) {
 
         if (! props.hideCount) {
             icons.push((
-                <span key="quantity-action-button-count" variant="outlined" disabled>
+                <span key="quantity-action-button-count" variant="outlined" disabled style={{ paddingTop: '12px', paddingBottom: '12px' }}>
                     {props.count}
                 </span>
             ));
         }
     }
 
-    const textAlign = 'text-' + (props.textAlign || 'center');
+    let rootClasses = 'w-100 text-' + (props.textAlign || 'center') +
+        ' ' + (props.classes && props.classes.root ? props.classes.root : '');
     return (
-        <div className={'w-100 ' + textAlign}>
+        <div className={rootClasses}>
             {icons}
             <IconButton
                 key="quantity-action-button-plus"
