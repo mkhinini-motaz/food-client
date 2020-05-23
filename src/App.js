@@ -5,7 +5,7 @@ import { MuiThemeProvider, createMuiTheme } from '@material-ui/core/styles';
 import { Route, BrowserRouter } from 'react-router-dom';
 
 import Store from './store';
-import { COLOR_MAIN } from './constants';
+import { COLOR_MAIN, COLOR_RED } from './constants';
 import Layout from "./layout/Layout";
 import Home from "./pages/Home";
 import Cart from "./pages/Cart";
@@ -16,7 +16,11 @@ const theme = createMuiTheme({
     palette: {
         primary: {
             main: COLOR_MAIN,
-            text: 'white'
+            text: 'white',
+        },
+        secondary: {
+            main: COLOR_RED,
+            text: 'white',
         }
       }
     },
