@@ -1,0 +1,25 @@
+import React from 'react';
+
+import { FORM_FIELD_TYPE_TEXT, FORM_FIELD_TYPE_PHONE, FORM_FIELD_TYPE_PASSWORD, FORM_FIELD_TYPE_SUBMIT } from '../../../constants';
+
+import PhoneField from './PhoneField';
+import TextField from './TextField';
+import SubmitButton from './SubmitButton';
+
+export default function FormField(props) {
+    const commonClassName = 'w-100 pb-2';
+    switch (props.type) {
+        case FORM_FIELD_TYPE_PASSWORD:
+            return <TextField className={commonClassName} {...props} type="" isHidden />;
+
+        case FORM_FIELD_TYPE_PHONE:
+            return <PhoneField className={commonClassName} {...props} />;
+
+        case FORM_FIELD_TYPE_SUBMIT:
+            return <SubmitButton {...props} />
+
+        case FORM_FIELD_TYPE_TEXT:
+        default:
+            return <TextField className={commonClassName} {...props} />;
+    }
+}

@@ -1,21 +1,13 @@
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux'
-import { makeStyles } from '@material-ui/core/styles';
 import { Avatar, Collapse, Divider, ListItem, ListItemText, ListItemAvatar, Typography } from '@material-ui/core';
 
 import QuantityActionButton from '../common/QuantityActionButton';
 import { setCartProduct, showConfirmDialog } from '../../store/actions';
 import { translate } from '../../i18n';
 
-const useStyles = makeStyles((theme) => ({
-    inline: {
-      display: 'inline',
-    },
-}));
-
 export default function ProductCartItem(props) {
     const dispatch = useDispatch();
-    const classes = useStyles();
     const { product, hideDivider } = props;
     const [ isShown, setIsShown ] = React.useState(false);
     const selectedLang = useSelector(state => state.I18nReducer.selectedLang);

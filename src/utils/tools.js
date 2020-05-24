@@ -1,5 +1,5 @@
 import React from 'react';
-import { CURRENCY, LOCAL } from '../constants';
+import { LOCAL_CURRENCY, LOCAL } from '../constants';
 import { translate, defaultLang } from '../i18n';
 
 /**
@@ -11,17 +11,17 @@ import { translate, defaultLang } from '../i18n';
 export function formatMoneyDisplay(amount, selectedLang = defaultLang.code, selectedLangWriteFrom = defaultLang.writeFrom) {
     let formatter = new Intl.NumberFormat(LOCAL, {
         style: 'currency',
-        currency: CURRENCY,
+        currency: LOCAL_CURRENCY,
     });
 
     if (selectedLangWriteFrom === 'right') {
         return (
             <span className="d-flex flex-row-reverse">
                 <span>
-                    {formatter.format(amount / 1000).replace(CURRENCY, '')}
+                    {formatter.format(amount / 1000).replace(LOCAL_CURRENCY, '')}
                 </span>
                 <span>
-                    {translate(CURRENCY, selectedLang, true)}
+                    {translate(LOCAL_CURRENCY, selectedLang, true)}
                 </span>
             </span>
         )
@@ -29,7 +29,18 @@ export function formatMoneyDisplay(amount, selectedLang = defaultLang.code, sele
 
     return (
         <span>
-            {formatter.format(amount / 1000).replace(CURRENCY, '') + ' ' + translate(CURRENCY, selectedLang, true)}
+            {formatter.format(amount / 1000).replace(LOCAL_CURRENCY, '') + ' ' + translate(LOCAL_CURRENCY, selectedLang, true)}
         </span>
     );
+}
+
+/**
+ * @param {string} phone
+ *
+ * @returns {string} phone number without white spaces or parenthesis
+ */
+export function shortPhone(phone) {
+    return phone.replace('(', '')
+        .replace(')', '')
+        .replace(/\s*/g, '',);
 }

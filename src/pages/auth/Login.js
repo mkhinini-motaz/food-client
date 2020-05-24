@@ -1,38 +1,48 @@
 import React from 'react';
 import { connect } from  'react-redux'
-import { Button, FormControl, TextField, Typography } from '@material-ui/core';
-import InputMask from 'react-input-mask'
+import { Typography } from '@material-ui/core';
 
-import { fetchProducts } from '../../store/actions';
-import { SHOP_ID, APPBAR_LOGIN_BUTTON_BG_COLOR, APPBAR_LOGIN_BUTTON_COLOR } from '../../constants';
+import { APPBAR_LOGIN_BUTTON_BG_COLOR, APPBAR_LOGIN_BUTTON_COLOR, FORM_FIELD_TYPE_PHONE, FORM_FIELD_TYPE_PASSWORD, FORM_FIELD_TYPE_SUBMIT } from '../../constants';
+import Form from '../../components/common/form/Form';
 import { translate } from '../../i18n';
 
 class Login extends React.Component {
-    componentDidMount() {
-        this.props.fetchProducts({ shopId: SHOP_ID, productIds: this.props.productsInfo.map(productInfo => productInfo.product_id), perPage: this.props.productsInfo.length });
+    translate = (translationKey) => {
+        return translate(translationKey, this.props.selectedLang);
     }
 
-    translate(translationKey) {
-        return translate(translationKey, this.props.selectedLang);
+    formFieldDescriptions = () => {
+        const translateMethod = this.translate;
+        return [
+            {
+                name: 'phone',
+                type: FORM_FIELD_TYPE_PHONE,
+                label: translateMethod('form:phone:label'),
+            },
+            {
+                name: 'password',
+                type: FORM_FIELD_TYPE_PASSWORD,
+                label: translateMethod('form:password:label'),
+            },
+            {
+                type: FORM_FIELD_TYPE_SUBMIT,
+                label: translateMethod('common:login'),
+                width: 'fill',
+                color: APPBAR_LOGIN_BUTTON_COLOR,
+                backgroundColor: APPBAR_LOGIN_BUTTON_BG_COLOR,
+            },
+        ];
     }
 
     renderContent() {
         return <div>
-            <FormControl key="login-phone" error={true} className="w-100 pb-3">
-                <InputMask mask="+(216) 99 999 999" maskChar=" " >
-                    {() => <TextField variant="outlined" name="phone" label={this.translate('form:phone:label')} required ></TextField>}
-                </InputMask>
-            </FormControl>
-            <FormControl key="login-password" error={true} className="w-100 pb-3">
-                <TextField variant="outlined" name="password" label={this.translate('form:password:label')} type="password" required />
-            </FormControl>
-            <div key="login-submit-button" className="pb-3">
-                <Button variant="contained" className="w-100" style={{ backgroundColor: APPBAR_LOGIN_BUTTON_BG_COLOR, color: APPBAR_LOGIN_BUTTON_COLOR }}>
-                    {this.translate('common:login')}
-                </Button>
-            </div>
-            <div key="login-forget-password" className="pt-2 pb-0">
-                <Typography color="textSecondary" variant="span" component="span">
+            <Form
+                fieldDescriptions={this.formFieldDescriptions()}
+                onSubmit={(args) => {console.log('form submit ', args)}}
+            />
+
+            <div className="pt-2 pb-0">
+                <Typography color="textSecondary" variant="body2" component="span">
                     {this.translate('common:forgot-password?')}
                 </Typography>
             </div>
@@ -50,18 +60,10 @@ class Login extends React.Component {
 
 const mapStateToProps = state => {
     return {
-        productsInfo: state.CartReducer.products,
-        products: state.ProductReducer.products.data,
-        currentPage: state.ProductReducer.products.current_page,
-        lastPage: state.ProductReducer.products.last_page,
-        productsAreLoading: state.ProductReducer.productsAreLoading,
         selectedLang: state.I18nReducer.selectedLang,
-    };
-};
-const mapDispatchToProps = (dispatch, ownProps) => {
-    return {
-        fetchProducts: (payload) => dispatch(fetchProducts(payload))
+        selectedLangWriteFrom: state.I18nReducer.selectedLangWriteFrom,
     };
 };
 
-export default connect(mapStateToProps, mapDispatchToProps)(Login);
+
+export default connect(mapStateToProps)(Login);

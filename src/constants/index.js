@@ -1,13 +1,2 @@
-export const BASE_API_URL = 'http://food-api-test.com/api/client';
-export const BASE_BACKEND_URL = 'http://food-api-test.com/';
-export const COLOR_MAIN = '#2272e3';
-export const COLOR_RED = '#e53935';
-export const FETCH_TYPE_OVERRIDE = 'FETCH_TYPE_OVERRIDE';
-export const FETCH_TYPE_APPEND = 'FETCH_TYPE_APPEND';
-export const SHOP_ID = 1;
-export const LOCAL = 'tn-TN';
-export const CURRENCY = 'TND';
-export const COMPONENT_SHOW_DELAY = 150;
-export const APPBAR_LOGIN_BUTTON_BG_COLOR = '#4caf50';
-export const APPBAR_LOGIN_BUTTON_COLOR = 'white';
-export const SELECTED_LANG_NAME_IN_WINDOW = 'selected_lang';
+export * from './common';
+export * from './form';

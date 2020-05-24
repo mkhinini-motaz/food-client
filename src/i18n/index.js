@@ -1,5 +1,4 @@
 import React from 'react';
-import { SELECTED_LANG_NAME_IN_WINDOW } from '../constants';
 
 import fr from './fr.json'
 import en from './en.json'

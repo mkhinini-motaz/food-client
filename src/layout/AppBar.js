@@ -18,11 +18,12 @@ export default function AppBar(props) {
     }
 
     // TODO: translate <Link>
+    // TODO: Logo
     // TODO: dynamic badge content from store, show if greater than 0
     return (
         <BackToTop appbarBackgroundColor={props.appbarBackgroundColor}>
             <MenuItem className="mx-1">
-                <Link to="/" style={styles.menuItem}>Home</Link>
+                <Link to="/" style={styles.menuItem}>Logo</Link>
             </MenuItem>
             <MenuItem className="ml-auto mr-1">
                 <Link to="/login" style={styles.menuItem}>

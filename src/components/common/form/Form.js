@@ -1,0 +1,32 @@
+import React from 'react';
+import FormField from './FormField';
+
+export default function Form(props) {
+    const initialValue = props.initialValue || {};
+    let [value, setValue] = React.useState(initialValue)
+    let fieldComponents = [];
+    for (let fieldDescription of props.fieldDescriptions) {
+        fieldComponents.push(
+            <FormField
+                key={'form-field-' + fieldDescription.name + '-' + fieldDescription.type}
+                {...fieldDescription}
+                value={initialValue[fieldDescription.name]}
+                onChange={(event) => setValue({...value, [fieldDescription.name]: event.target.value}) }
+            />
+        );
+    }
+
+    return (
+        <form
+            className="w-100"
+            key={'form-' + props.fieldDescriptions.length}
+            onSubmit={(event) => {
+                event.preventDefault();
+                props.onSubmit(value);
+                return false;
+            }}
+        >
+            {fieldComponents}
+        </form>
+    );
+}

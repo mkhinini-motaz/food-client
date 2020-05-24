@@ -56,7 +56,7 @@ export default function BackToTop(props) {
     const styles = backToTopStyles(props);
 
     return (
-        <React.Fragment>
+        <div>
             <CssBaseline />
             <AppBar style={styles.appbar}>
                 <Toolbar>
@@ -69,6 +69,6 @@ export default function BackToTop(props) {
                     <KeyboardArrowUpIcon />
                 </Fab>
             </ScrollTop>
-        </React.Fragment>
+        </div>
     );
 }
