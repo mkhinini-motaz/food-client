@@ -82,3 +82,23 @@
 .main_layout_container_ar .MuiAvatar-root.MuiAvatar-circle {
     margin-left: auto;
 }
+
+.main_layout_container_ar .MuiInputLabel-shrink {
+    transform-origin: top right;
+}
+
+.main_layout_container_ar .MuiFormLabel-root.MuiInputLabel-root.MuiInputLabel-formControl.MuiInputLabel-animated.MuiInputLabel-outlined.Mui-required {
+    display: flex;
+    flex-direction: row-reverse;
+    right: 7%;
+}
+
+/*
+.main_layout_container_ar .MuiInputLabel-animated {
+    transition: color 200ms cubic-bezier(0.0, 0, 0.2, 1) 0ms,transform 200ms cubic-bezier(0.0, 0, 0.2, 1) 0ms;
+}
+*/
+
+.main_layout_container_ar legend {
+    text-align: right;
+}
