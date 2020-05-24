@@ -44,3 +44,10 @@ export function shortPhone(phone) {
         .replace(')', '')
         .replace(/\s*/g, '',);
 }
+
+/**
+ * @returns {string}
+ */
+export function clientAccessToken() {
+    return 'Bearer ' + (localStorage.getItem('client_access_token') || '');
+}

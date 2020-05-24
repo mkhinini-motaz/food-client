@@ -2,6 +2,7 @@ import React from 'react';
 import { connect } from  'react-redux'
 import { Typography } from '@material-ui/core';
 
+import { attempClientLogin } from '../../store/actions'
 import { APPBAR_LOGIN_BUTTON_BG_COLOR, APPBAR_LOGIN_BUTTON_COLOR, FORM_FIELD_TYPE_PHONE, FORM_FIELD_TYPE_PASSWORD, FORM_FIELD_TYPE_SUBMIT } from '../../constants';
 import Form from '../../components/common/form/Form';
 import { translate } from '../../i18n';
@@ -13,6 +14,7 @@ class Login extends React.Component {
 
     formFieldDescriptions = () => {
         const translateMethod = this.translate;
+        const clientLoginIsLoading = this.props.clientLoginIsLoading;
         return [
             {
                 name: 'phone',
@@ -30,15 +32,16 @@ class Login extends React.Component {
                 width: 'fill',
                 color: APPBAR_LOGIN_BUTTON_COLOR,
                 backgroundColor: APPBAR_LOGIN_BUTTON_BG_COLOR,
+                isLoading: clientLoginIsLoading,
             },
         ];
     }
 
-    renderContent() {
+    renderContent = () => {
         return <div>
             <Form
                 fieldDescriptions={this.formFieldDescriptions()}
-                onSubmit={(args) => {console.log('form submit ', args)}}
+                onSubmit={(formData) => this.props.attempClientLogin(formData)}
             />
 
             <div className="pt-2 pb-0">
@@ -62,8 +65,14 @@ const mapStateToProps = state => {
     return {
         selectedLang: state.I18nReducer.selectedLang,
         selectedLangWriteFrom: state.I18nReducer.selectedLangWriteFrom,
+        clientLoginIsLoading: state.AuthReducer.clientLoginIsLoading,
     };
 };
 
+const mapDispatchToProps = dispatch => {
+    return {
+        attempClientLogin: ({ phone, password }) => dispatch(attempClientLogin({ phone, password }))
+    };
+};
 
-export default connect(mapStateToProps)(Login);
+export default connect(mapStateToProps, mapDispatchToProps)(Login);
