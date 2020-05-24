@@ -12,6 +12,9 @@ import { translate } from '../i18n';
 
 export default function AppBar(props) {
     const selectedLang = useSelector(state => state.I18nReducer.selectedLang);
+    const authClient = useSelector(state => state.AuthReducer.authClient);
+    const clientIsAuthenticated = !!authClient.id;
+
     const styles = { menuItem : { textDecoration: 'none', fontWeight: 500, fontSize: '1.25rem' } };
     if (props.appbarLinkColor) {
         styles.menuItem.color = props.appbarLinkColor;
@@ -26,10 +29,13 @@ export default function AppBar(props) {
                 <Link to="/" style={styles.menuItem}>Logo</Link>
             </MenuItem>
             <MenuItem className="ml-auto mr-1">
-                <Link to="/login" style={styles.menuItem}>
-                <Button variant="contained" style={{ backgroundColor: APPBAR_LOGIN_BUTTON_BG_COLOR, color: APPBAR_LOGIN_BUTTON_COLOR }}>
+                <Link to={clientIsAuthenticated ? '/profile' : '/login'} style={styles.menuItem}>
+                <Button variant="outlined" style={{ backgroundColor: APPBAR_LOGIN_BUTTON_BG_COLOR, color: APPBAR_LOGIN_BUTTON_COLOR }}>
                     <PersonIcon className="mr-2" />
-                    {translate('common:login', selectedLang)}
+                    {clientIsAuthenticated ?
+                        translate('common:profile', selectedLang) :
+                        translate('common:login', selectedLang)
+                    }
                 </Button>
                 </Link>
             </MenuItem>

@@ -3,6 +3,7 @@
     "common:confirm": "تأكيد",
     "common:login": "تسجيل الدخول",
     "common:forgot-password?": "نسيت كلمة المرور ؟",
+    "common:profile": "الحساب الشخصي",
 
     "product:delete:confirm:title": "تأكيد حذف المنتج",
     "product:delete:confirm:content": "ستتم إزالة هذا المنتج من سلة التسوق الخاصة بك ، هل تريد المتابعة ؟",

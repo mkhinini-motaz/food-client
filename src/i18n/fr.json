@@ -3,6 +3,7 @@
     "common:confirm": "Confirmer",
     "common:login": "S'authentifier",
     "common:forgot-password?": "Mot de passe oublié ?",
+    "common:profile": "Profil",
 
     "product:delete:confirm:title": "Confirmation suppression produit",
     "product:delete:confirm:content": "Ce produit sera supprimé de votre panier, continuer ?",
