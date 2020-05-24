@@ -1,9 +1,9 @@
 import React from 'react';
 import { connect } from  'react-redux'
 
-import { fetchCategories } from '../store/actions'
-import Loader from '../components/common/Loader';
-import CategoryCardList from '../components/category/CategoryCardList';
+import { fetchCategories } from '../../store/actions'
+import Loader from '../../components/common/Loader';
+import CategoryCardList from '../../components/category/CategoryCardList';
 
 class Home extends React.Component {
     componentDidMount() {

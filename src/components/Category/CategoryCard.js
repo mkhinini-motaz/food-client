@@ -15,7 +15,7 @@ export default function CategoryCard(props) {
             onClick={() => history.push('/category/' + props.category.id + '/product') }
             showDelay={props.showDelay}
         >
-            <Typography variant="p" color="textSecondary" component="p">
+            <Typography variant="body1" color="textSecondary" component="p">
                 {props.category.description}
             </Typography>
         </Card>

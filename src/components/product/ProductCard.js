@@ -40,7 +40,7 @@ export default function ProductCard(props) {
             classes={{ cardActions : cardActionsClassName }}
             disabled
         >
-            <Typography variant="p" color="textSecondary" component="p">
+            <Typography variant="body1" color="textSecondary" component="p">
                 {product.description}
             </Typography>
         </Card>

@@ -1,12 +1,12 @@
 import React from 'react';
 import { connect } from  'react-redux'
 
-import '../App.css';
+import '../../App.css';
 
-import { fetchProducts } from '../store/actions';
-import { SHOP_ID } from '../constants';
-import Loader from '../components/common/Loader';
-import ProductCartItemsList from '../components/product/ProductCartItemsList'
+import { fetchProducts } from '../../store/actions';
+import { SHOP_ID } from '../../constants';
+import Loader from '../../components/common/Loader';
+import ProductCartItemsList from '../../components/product/ProductCartItemsList'
 
 class Cart extends React.Component {
     componentDidMount() {
