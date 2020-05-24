@@ -1,6 +1,8 @@
 import React from 'react';
 import { Button } from '@material-ui/core';
 
+import Loader from '../Loader';
+
 export default function SubmitButton(props) {
     let buttonStyle = {};
     if (props.color) {
@@ -14,9 +16,12 @@ export default function SubmitButton(props) {
 
     return (
         <div key="form-submit-button" className="pb-3">
-            <Button variant="contained" className={className} style={buttonStyle} type="submit">
-                {props.label}
-            </Button>
+                {props.isLoading ?
+                    <Loader size={40} /> :
+                    <Button variant="contained" className={className} style={buttonStyle} type="submit">
+                        {props.label}
+                    </Button>
+                }
         </div>
     );
 }

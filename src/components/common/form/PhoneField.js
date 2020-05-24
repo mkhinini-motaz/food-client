@@ -11,6 +11,7 @@ export default function PhoneField(props) {
             <InputMask
                 mask={LOCAL_PHONE_MASK}
                 maskChar=" "
+                value={props.value}
                 onChange={(event) => {
                     event.target.value = shortPhone(event.target.value);
                     props.onChange(event)
