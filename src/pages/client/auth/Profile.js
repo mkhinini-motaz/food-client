@@ -3,7 +3,7 @@ import { connect } from  'react-redux'
 import { Typography } from '@material-ui/core';
 
 import { attempClientLogin } from '../../../store/actions'
-import { APPBAR_LOGIN_BUTTON_BG_COLOR, APPBAR_LOGIN_BUTTON_COLOR, FORM_FIELD_TYPE_PHONE, FORM_FIELD_TYPE_PASSWORD, FORM_FIELD_TYPE_SUBMIT } from '../../../constants';
+import { COLOR_MAIN, FORM_FIELD_TYPE_PHONE, FORM_FIELD_TYPE_PASSWORD, FORM_FIELD_TYPE_SUBMIT } from '../../../constants';
 import Form from '../../../components/common/form/Form';
 import { translate } from '../../../i18n';
 
@@ -17,9 +17,27 @@ class Profile extends React.Component {
         const clientLoginIsLoading = this.props.clientLoginIsLoading;
         return [
             {
+                name: 'first_name',
+                label: translateMethod('form:first_name:label'),
+            },
+            {
+                name: 'last_name',
+                label: translateMethod('form:last_name:label'),
+            },
+            {
+                name: 'email',
+                label: translateMethod('form:email:label'),
+// TODO: type email
+            },
+            {
                 name: 'phone',
                 type: FORM_FIELD_TYPE_PHONE,
                 label: translateMethod('form:phone:label'),
+            },
+            {
+                name: 'address',
+// TODO: type address
+                label: translateMethod('form:address:label'),
             },
             {
                 name: 'password',
@@ -27,11 +45,15 @@ class Profile extends React.Component {
                 label: translateMethod('form:password:label'),
             },
             {
+                name: 'password_confirmation',
+                type: FORM_FIELD_TYPE_PASSWORD,
+                label: translateMethod('form:password_confirmation:label'),
+            },
+            {
                 type: FORM_FIELD_TYPE_SUBMIT,
-                label: translateMethod('common:login'),
-                width: 'fill',
-                color: APPBAR_LOGIN_BUTTON_COLOR,
-                backgroundColor: APPBAR_LOGIN_BUTTON_BG_COLOR,
+                label: translateMethod('common:save'),
+                color: 'white',
+                backgroundColor: COLOR_MAIN,
                 isLoading: clientLoginIsLoading,
             },
         ];
@@ -43,12 +65,6 @@ class Profile extends React.Component {
                 fieldDescriptions={this.formFieldDescriptions()}
                 onSubmit={(formData) => this.props.attempClientLogin(formData)}
             />
-
-            <div className="pt-2 pb-0">
-                <Typography color="textSecondary" variant="body2" component="span">
-                    {this.translate('common:forgot-password?')}
-                </Typography>
-            </div>
         </div>;
     }
 

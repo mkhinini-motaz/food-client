@@ -8,8 +8,13 @@
     "product:delete:confirm:title": "Product delete confirmation",
     "product:delete:confirm:content": "This product will be deleted from your car, continue ?",
 
+    "form:address:label": "Address",
+    "form:email:label": "Email",
+    "form:first_name:label": "First name",
+    "form:last_name:label": "Last name",
     "form:phone:label": "Phone number",
     "form:password:label": "Password",
+    "form:password_confirmation:label": "Password confirmation",
     "form:total:label": "Total",
 
     "lang:fr": "French",

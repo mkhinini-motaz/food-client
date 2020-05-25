@@ -8,8 +8,13 @@
     "product:delete:confirm:title": "Confirmation ten7it produit",
     "product:delete:confirm:content": "Produit hadha bech yetna7a mel panier mta3kom, tkamal ?",
 
+    "form:address:label": "Adress",
+    "form:email:label": "Email",
+    "form:first_name:label": "Esm",
+    "form:last_name:label": "La9ab",
     "form:phone:label": "Noumrou telifoun",
     "form:password:label": "Mot de passe",
+    "form:password_confirmation:label": "Confirmation mot de passe",
     "form:total:label": "Total",
 
     "lang:fr": "Français",

@@ -87,7 +87,9 @@
     transform-origin: top right;
 }
 
-.main_layout_container_ar .MuiFormLabel-root.MuiInputLabel-root.MuiInputLabel-formControl.MuiInputLabel-animated.MuiInputLabel-outlined.Mui-required {
+
+.main_layout_container_ar .MuiFormLabel-root.MuiInputLabel-root.MuiInputLabel-formControl.MuiInputLabel-animated.MuiInputLabel-outlined.Mui-required ,
+.main_layout_container_ar .MuiFormLabel-root.MuiInputLabel-root.MuiInputLabel-formControl.MuiInputLabel-animated.MuiInputLabel-shrink.Mui-required {
     display: flex;
     flex-direction: row-reverse;
     right: 7%;

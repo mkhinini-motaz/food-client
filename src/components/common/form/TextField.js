@@ -1,13 +1,19 @@
 import React from 'react';
-import { FormControl, TextField as MuiTextField } from '@material-ui/core';
+import { FormControl, InputLabel, Input } from '@material-ui/core';
 
 export default function TextField(props) {
     return (
-        <FormControl error={true} className="w-100 pb-3">
-            <MuiTextField
-                variant="outlined"
+        <FormControl className={'w-100 my-2'} >
+            <InputLabel
+                htmlFor={'form_input_' + props.name}
+                shrink={props.shrink === false ? undefined : true}
+                variant={props.variant || 'standard'}
+            >
+                {props.label}
+            </InputLabel>
+            <Input
+                id={'form_input_' + props.name}
                 name={props.name}
-                label={props.label}
                 value={props.value}
                 onChange={props.onChange ? props.onChange : ()=>{}}
                 type={props.isHidden ? 'password' : ''}

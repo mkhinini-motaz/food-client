@@ -8,8 +8,13 @@
     "product:delete:confirm:title": "تأكيد حذف المنتج",
     "product:delete:confirm:content": "ستتم إزالة هذا المنتج من سلة التسوق الخاصة بك ، هل تريد المتابعة ؟",
 
+    "form:address:label": "العنوان",
+    "form:email:label": "البريد الإلكتروني",
+    "form:first_name:label": "الاسم",
+    "form:last_name:label": "اسم العائلة",
     "form:phone:label": "رقم الهاتف",
     "form:password:label": "كلمة السر",
+    "form:password_confirmation:label": "تأكيد كلمة السر",
     "form:total:label": "المجموع",
 
     "lang:fr": "فرنسية",

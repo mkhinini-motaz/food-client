@@ -18,7 +18,8 @@ export default function PhoneField(props) {
                 }}
             >
                 {() => <TextField
-                    variant="outlined"
+                    InputLabelProps={{ shrink: props.shrink === false ? undefined : true }}
+                    variant={props.variant || 'standard'}
                     name={props.name}
                     label={props.label}
                     required={props.required || true}

@@ -20,11 +20,15 @@ class Login extends React.Component {
                 name: 'phone',
                 type: FORM_FIELD_TYPE_PHONE,
                 label: translateMethod('form:phone:label'),
+                variant: 'outlined',
+                shrink: false,
             },
             {
                 name: 'password',
                 type: FORM_FIELD_TYPE_PASSWORD,
                 label: translateMethod('form:password:label'),
+                variant: 'outlined',
+                shrink: false,
             },
             {
                 type: FORM_FIELD_TYPE_SUBMIT,
