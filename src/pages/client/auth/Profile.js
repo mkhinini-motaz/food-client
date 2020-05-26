@@ -14,7 +14,7 @@ class Profile extends React.Component {
 
     formFieldDescriptions = () => {
         const translateMethod = this.translate;
-        const clientLoginIsLoading = this.props.clientLoginIsLoading;
+        const clientProfileUpdateIsLoading = this.props.clientProfileUpdateIsLoading;
         return [
             {
                 name: 'first_name',
@@ -55,14 +55,18 @@ class Profile extends React.Component {
                 label: translateMethod('common:save'),
                 color: 'white',
                 backgroundColor: COLOR_MAIN,
-                isLoading: clientLoginIsLoading,
+                isLoading: clientProfileUpdateIsLoading,
             },
         ];
     }
 
     renderContent = () => {
         return <div>
+            <Typography variant="h2" component="h2" color="primary" align={this.props.selectedLangWriteFrom}>
+                {this.translate('common:profile')}
+            </Typography>
             <Form
+                initialValue={this.props.authClient}
                 fieldDescriptions={this.formFieldDescriptions()}
                 onSubmit={(formData) => this.props.attempClientLogin(formData)}
             />
@@ -82,7 +86,8 @@ const mapStateToProps = state => {
     return {
         selectedLang: state.I18nReducer.selectedLang,
         selectedLangWriteFrom: state.I18nReducer.selectedLangWriteFrom,
-        clientLoginIsLoading: state.AuthReducer.clientLoginIsLoading,
+        clientProfileUpdateIsLoading: state.AuthReducer.clientLoginIsLoading,
+        authClient: state.AuthReducer.authClient,
     };
 };
 

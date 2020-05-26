@@ -1,9 +1,10 @@
-import { CLIENT_LOGIN_SUCCESS, CLIENT_LOGOUT_SUCCESS, SET_CLIENT_LOGIN_IS_LOADING, SET_CLIENT_LOGOUT_IS_LOADING, PERSIST_REHYDRATE } from '../actions';
+import { CLIENT_LOGIN_SUCCESS, CLIENT_PROFILE_UPDATE_SUCCESS, SET_CLIENT_LOGIN_IS_LOADING, SET_CLIENT_PROFILE_UPDATE_IS_LOADING, PERSIST_REHYDRATE } from '../actions';
 
 export const initialAuthReducerState = {
     authClient: { },
     clientLoginIsLoading: false,
     clientLogoutIsLoading: false,
+    clientProfileUpdateIsLoading: false,
 };
 
 export default (state = initialAuthReducerState, action) => {
@@ -16,7 +17,7 @@ export default (state = initialAuthReducerState, action) => {
         return { ...state, authClient: action.payload }
     }
 
-    if (action.type === CLIENT_LOGOUT_SUCCESS) {
+    if (action.type === CLIENT_PROFILE_UPDATE_SUCCESS) {
         localStorage.setItem('client_access_token', '');
         return { ...state, authClient: initialAuthReducerState.authClient }
     }
@@ -25,7 +26,7 @@ export default (state = initialAuthReducerState, action) => {
         return { ...state, clientLoginIsLoading: action.payload };
     }
 
-    if (action.type === SET_CLIENT_LOGOUT_IS_LOADING) {
+    if (action.type === SET_CLIENT_PROFILE_UPDATE_IS_LOADING) {
         return { ...state, clientLogoutIsLoading: action.payload };
     }
 

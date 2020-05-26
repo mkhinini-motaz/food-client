@@ -2,18 +2,22 @@ import axios from 'axios';
 
 import { clientAccessToken } from '../../utils';
 import { BASE_CLIENT_API_URL } from '../../constants';
-import { CLIENT_LOGIN_SUCCESS, CLIENT_LOGOUT_SUCCESS, SET_CLIENT_LOGIN_IS_LOADING } from './types';
+import { CLIENT_LOGIN_SUCCESS, CLIENT_PROFILE_UPDATE_SUCCESS, SET_CLIENT_LOGIN_IS_LOADING, SET_CLIENT_PROFILE_UPDATE_IS_LOADING } from './types';
 
 export function clientLoginSuccess(client) {
     return { type: CLIENT_LOGIN_SUCCESS, payload: client };
 }
 
-export function clientLogoutSuccess() {
-    return { type: CLIENT_LOGOUT_SUCCESS };
+export function clientProfileUpdateSuccess() {
+    return { type: CLIENT_PROFILE_UPDATE_SUCCESS };
 }
 
 export function setClientLoginIsLoading(status) {
     return { type: SET_CLIENT_LOGIN_IS_LOADING, payload: status };
+}
+
+export function setClientProfileUpdateIsLoading(status) {
+    return { type: SET_CLIENT_PROFILE_UPDATE_IS_LOADING, payload: status };
 }
 
 export function attempClientLogin({ phone, password })  {
@@ -39,6 +43,26 @@ export function fetchProfile()  {
             })
             .catch(error => {
 // TODO: snackbar message
+            })
+    }
+}
+
+export function updateClientProfile({ first_name, last_name, email, phone, phone_confirmation, address: { latitude, longitude }, password = null })  {
+    return function(dispatch) {
+        let data = { first_name, last_name, email, phone, phone_confirmation, latitude, longitude };
+        if (password) {
+            data.password = password;
+        }
+
+        dispatch(clientProfileUpdateSuccess(true));
+        axios.post(BASE_CLIENT_API_URL + '/profile', data)
+            .then(response => {
+                dispatch(clientProfileUpdateSuccess(response.data.data));
+                dispatch(setClientProfileUpdateIsLoading(false));
+            })
+            .catch(error => {
+// TODO: snackbar message
+                dispatch(setClientProfileUpdateIsLoading(false));
             })
     }
 }
