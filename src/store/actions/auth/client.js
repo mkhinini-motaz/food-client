@@ -1,8 +1,8 @@
 import axios from 'axios';
 
-import { clientAccessToken } from '../../utils';
-import { BASE_CLIENT_API_URL } from '../../constants';
-import { CLIENT_LOGIN_SUCCESS, CLIENT_PROFILE_UPDATE_SUCCESS, SET_CLIENT_LOGIN_IS_LOADING, SET_CLIENT_PROFILE_UPDATE_IS_LOADING } from './types';
+import { clientAccessToken } from '../../../utils';
+import { BASE_CLIENT_API_URL } from '../../../constants';
+import { CLIENT_LOGIN_SUCCESS, CLIENT_PROFILE_UPDATE_SUCCESS, SET_CLIENT_LOGIN_IS_LOADING, SET_CLIENT_PROFILE_UPDATE_IS_LOADING } from '../types';
 
 export function clientLoginSuccess(client) {
     return { type: CLIENT_LOGIN_SUCCESS, payload: client };
@@ -35,7 +35,7 @@ export function attempClientLogin({ phone, password })  {
     }
 }
 
-export function fetchProfile()  {
+export function fetchClientProfile()  {
     return function(dispatch) {
         axios.get(BASE_CLIENT_API_URL + '/profile', { headers: { Authorization: clientAccessToken() } })
             .then(response => {

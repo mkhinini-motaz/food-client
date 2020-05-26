@@ -3,5 +3,5 @@ export * from './category';
 export * from './product';
 export * from './cart';
 export * from './confirmDialog';
-export * from './auth';
+export * from './auth/client';
 export * from './i18n';
