@@ -33,7 +33,7 @@ class Login extends React.Component {
             {
                 type: FORM_FIELD_TYPE_SUBMIT,
                 label: translateMethod('common:login'),
-                width: 'fill',
+                fullWidth: true,
                 color: APPBAR_LOGIN_BUTTON_COLOR,
                 backgroundColor: APPBAR_LOGIN_BUTTON_BG_COLOR,
                 isLoading: clientLoginIsLoading,

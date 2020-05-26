@@ -43,6 +43,7 @@ class Profile extends React.Component {
                 name: 'password',
                 type: FORM_FIELD_TYPE_PASSWORD,
                 label: translateMethod('form:password:label'),
+                confirmed: true, // TODO: implement and make confirmation internal in password
             },
             {
                 name: 'password_confirmation',
@@ -70,7 +71,7 @@ class Profile extends React.Component {
 
     render() {
         return (
-            <div className={'bg-white text-center my-5 p-5 mx-auto w-md-50 w-sm-100'}>
+            <div className={'bg-white text-center px-5 pb-5 pt-3 my-4 mx-auto w-md-75 w-sm-100'}>
                 {this.renderContent()}
             </div>
         );

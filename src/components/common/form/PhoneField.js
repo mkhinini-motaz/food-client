@@ -1,13 +1,16 @@
 import React from 'react';
-import { FormControl, TextField } from '@material-ui/core';
+import { FormControl, Input, InputLabel } from '@material-ui/core';
 import InputMask from 'react-input-mask'
 
 import { LOCAL_PHONE_MASK } from '../../../constants';
 import { shortPhone } from '../../../utils';
 
 export default function PhoneField(props) {
+    const shrinkIsFalse = props.shrink === false;
+    const labelStyle = shrinkIsFalse ? {} : { fontSize: '1.25rem' };
+
     return (
-        <FormControl error={true} className="w-100 pb-3">
+        <FormControl error={props.error} className="w-100 my-2">
             <InputMask
                 mask={LOCAL_PHONE_MASK}
                 maskChar=" "
@@ -17,13 +20,23 @@ export default function PhoneField(props) {
                     props.onChange(event)
                 }}
             >
-                {() => <TextField
-                    InputLabelProps={{ shrink: props.shrink === false ? undefined : true }}
-                    variant={props.variant || 'standard'}
-                    name={props.name}
-                    label={props.label}
-                    required={props.required || true}
-                />}
+                {() => <div >
+                    <InputLabel
+                        htmlFor={'form_input_' + props.name}
+                        shrink={shrinkIsFalse ? undefined : true}
+                        variant={props.variant || 'standard'}
+                        required={props.required || true}
+                        style={labelStyle}
+                    >
+                        {props.label}
+                    </InputLabel>
+                    <Input
+                        id={'form_input_' + props.name}
+                        className={'w-100'}
+                        name={props.name}
+                        required={props.required || true}
+                    />
+                </div>}
             </InputMask>
         </FormControl>
 

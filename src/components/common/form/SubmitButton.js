@@ -12,16 +12,16 @@ export default function SubmitButton(props) {
         buttonStyle.backgroundColor = props.backgroundColor;
     }
 
-    const className = (props.className ? props.className : '') + (props.width === 'fill' ? ' w-100' : '');
+    const className = (props.className ? props.className : '') + (props.fullWidth ? ' w-100' : '');
 
     return (
-        <div key="form-submit-button" className="pb-3">
-                {props.isLoading ?
-                    <Loader size={40} /> :
-                    <Button variant="contained" className={className} style={buttonStyle} type="submit">
-                        {props.label}
-                    </Button>
-                }
+        <div key="form-submit-button" className="w-100 mt-4">
+            {props.isLoading ?
+                <Loader size={40} /> :
+                <Button variant="contained" className={className} style={buttonStyle} type="submit">
+                    {props.label}
+                </Button>
+            }
         </div>
     );
 }

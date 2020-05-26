@@ -2,6 +2,7 @@ import React from 'react';
 import FormField from './FormField';
 
 export default function Form(props) {
+
     const initialValue = props.initialValue || {};
     let [value, setValue] = React.useState(initialValue)
     let fieldComponents = [];
@@ -10,7 +11,7 @@ export default function Form(props) {
             <FormField
                 key={'form-field-' + fieldDescription.name + '-' + fieldDescription.type}
                 {...fieldDescription}
-                value={initialValue[fieldDescription.name]}
+                value={value[fieldDescription.name]}
                 onChange={(event) => setValue({...value, [fieldDescription.name]: event.target.value}) }
             />
         );

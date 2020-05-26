@@ -88,11 +88,16 @@
 }
 
 
-.main_layout_container_ar .MuiFormLabel-root.MuiInputLabel-root.MuiInputLabel-formControl.MuiInputLabel-animated.MuiInputLabel-outlined.Mui-required ,
-.main_layout_container_ar .MuiFormLabel-root.MuiInputLabel-root.MuiInputLabel-formControl.MuiInputLabel-animated.MuiInputLabel-shrink.Mui-required {
+.main_layout_container_ar .MuiFormLabel-root.MuiInputLabel-root.MuiInputLabel-formControl.MuiInputLabel-animated.MuiInputLabel-outlined {
     display: flex;
     flex-direction: row-reverse;
     right: 7%;
+}
+
+.main_layout_container_ar .MuiFormLabel-root.MuiInputLabel-root.MuiInputLabel-formControl.MuiInputLabel-animated.MuiInputLabel-shrink {
+    display: flex;
+    flex-direction: row-reverse;
+    right: 0;
 }
 
 /*
