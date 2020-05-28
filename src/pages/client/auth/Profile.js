@@ -3,7 +3,7 @@ import { connect } from  'react-redux'
 import { Typography } from '@material-ui/core';
 
 import { attempClientLogin } from '../../../store/actions'
-import { COLOR_MAIN, FORM_FIELD_TYPE_PHONE, FORM_FIELD_TYPE_PASSWORD, FORM_FIELD_TYPE_SUBMIT } from '../../../constants';
+import { COLOR_MAIN, FORM_FIELD_TYPE_PHONE, FORM_FIELD_TYPE_PASSWORD, FORM_FIELD_TYPE_EMAIL,FORM_FIELD_TYPE_SUBMIT } from '../../../constants';
 import Form from '../../../components/common/form/Form';
 import { translate } from '../../../i18n';
 
@@ -27,6 +27,7 @@ class Profile extends React.Component {
             {
                 name: 'email',
                 label: translateMethod('form:email:label'),
+                type: FORM_FIELD_TYPE_EMAIL,
 // TODO: type email
             },
             {

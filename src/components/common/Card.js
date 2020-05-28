@@ -22,7 +22,7 @@ export default function Card(props) {
     const classes = useStyles();
     const [ isShown, setIsShown ] = React.useState(false);
 
-    setTimeout(() => { setIsShown((previousIsShown) => true); }, 500 + props.showDelay);
+    setTimeout(() => { setIsShown((previousIsShown) => true); }, 500 + props.showDelay); // TODO: delay causes warning of memory leaks
 
     return (
         <Grow in={isShown}>
