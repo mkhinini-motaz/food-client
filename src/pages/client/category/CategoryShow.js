@@ -1,5 +1,6 @@
 import React from 'react';
 import { connect } from 'react-redux'
+import { useParams } from 'react-router-dom';
 
 import { fetchProducts } from '../../../store/actions'
 import ProductCardList from '../../../components/product/ProductCardList';
@@ -8,10 +9,14 @@ import Pagination from '../../../components/common/Pagination';
 
 class CategoryShow extends React.Component {
     componentDidMount() {
-        this.props.fetchProducts({ categoryId: this.props.categoryId });
+        const { categoryId } = useParams();
+
+        this.props.fetchProducts({ categoryId });
     }
 
     renderContent() {
+        const { categoryId } = useParams();
+
         if (this.props.productsAreLoading) {
             return <Loader />;
         }
@@ -21,7 +26,7 @@ return 'no data'; // TODO: implement
         return (
             <div>
                 <ProductCardList products={this.props.products}  key={'category-show-product-card-list'} />
-                <Pagination currentPage={this.props.currentPage} lastPage={this.props.lastPage} onChange={(event, page) => this.props.fetchProducts({ categoryId: this.props.categoryId, page })} />
+                <Pagination currentPage={this.props.currentPage} lastPage={this.props.lastPage} onChange={(event, page) => this.props.fetchProducts({ categoryId, page })} />
             </div>
         );
     }
