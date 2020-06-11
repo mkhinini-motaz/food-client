@@ -1,6 +1,6 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
-import { Route, BrowserRouter, Redirect } from 'react-router-dom';
+import { Route, BrowserRouter, Redirect, useParams } from 'react-router-dom';
 
 import Layout from "./layout/Layout";
 import Home from "./pages/client/Home";
@@ -14,8 +14,11 @@ function clientRoutes(authClient, routeParams) {
         <Route key="client-route-home" exact path="/" >
             <Layout><Home /></Layout>
         </Route>,
-        <Route key="client-route-category-show" exact path="/category/:categoryId/product" >
-            <Layout><CategoryShow /></Layout>
+        <Route key="client-route-category-show" exact
+               path="/category/:categoryId/product"
+               component={(props) => <Layout><CategoryShow categoryId={props.match.params.categoryId} /></Layout>}
+        >
+
         </Route>,
         <Route key="client-route-cart" exact path="/cart" >
             <Layout><Cart /></Layout>

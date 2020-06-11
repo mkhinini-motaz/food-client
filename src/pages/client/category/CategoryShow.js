@@ -9,13 +9,13 @@ import Pagination from '../../../components/common/Pagination';
 
 class CategoryShow extends React.Component {
     componentDidMount() {
-        const { categoryId } = useParams();
+        const { categoryId } = this.props;
 
         this.props.fetchProducts({ categoryId });
     }
 
     renderContent() {
-        const { categoryId } = useParams();
+        const { categoryId } = this.props;
 
         if (this.props.productsAreLoading) {
             return <Loader />;

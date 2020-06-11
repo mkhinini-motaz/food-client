@@ -20,6 +20,8 @@ export const availableLangs = {
  * @see {i18n folder} function requires a translations object,
  *
  * @param {string} translationKey
+ * @param {string} languageCode
+ * @param {boolean} withoutWrapperSpan
  *
  * @returns {string}
  */

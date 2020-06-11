@@ -8,8 +8,8 @@ import Form from '../../../components/common/form/Form';
 import { translate } from '../../../i18n';
 
 class Profile extends React.Component {
-    translate = (translationKey) => {
-        return translate(translationKey, this.props.selectedLang);
+    translate = (translationKey, withoutWrapperSpan = false) => {
+        return translate(translationKey, this.props.selectedLang, withoutWrapperSpan);
     }
 
     formFieldDescriptions = () => {
@@ -28,7 +28,6 @@ class Profile extends React.Component {
                 name: 'email',
                 label: translateMethod('form:email:label'),
                 type: FORM_FIELD_TYPE_EMAIL,
-// TODO: type email
             },
             {
                 name: 'phone',
@@ -64,7 +63,7 @@ class Profile extends React.Component {
     renderContent = () => {
         return <div>
             <Typography variant="h2" component="h2" color="primary" align={this.props.selectedLangWriteFrom}>
-                {this.translate('common:profile')}
+                {this.translate('common:profile', true)}
             </Typography>
             <Form
                 initialValue={this.props.authClient}
