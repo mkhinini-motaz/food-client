@@ -16,7 +16,7 @@ export default function Store(props)
         whitelist: [ 'CartReducer', 'I18nReducer', 'AuthReducer' ],
     };
 
-    const persistedReducer = persistReducer(persistStoreConfig, reducers)
+    const persistedReducer = persistReducer(persistStoreConfig, reducers);
 
     const store = createStore(persistedReducer, applyMiddleware(ReduxThunk));
     const persistor = persistStore(store);

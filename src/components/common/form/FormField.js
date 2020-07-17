@@ -1,11 +1,12 @@
 import React from 'react';
 
-import { FORM_FIELD_TYPE_TEXT, FORM_FIELD_TYPE_PHONE, FORM_FIELD_TYPE_PASSWORD, FORM_FIELD_TYPE_EMAIL, FORM_FIELD_TYPE_SUBMIT } from '../../../constants';
+import { FORM_FIELD_TYPE_TEXT, FORM_FIELD_TYPE_PHONE, FORM_FIELD_TYPE_PASSWORD, FORM_FIELD_TYPE_EMAIL, FORM_FIELD_GOOGLE_MAP, FORM_FIELD_TYPE_SUBMIT } from '../../../constants';
 
 import PhoneField from './PhoneField';
 import TextField from './TextField';
 import PasswordField from './PasswordField';
 import EmailField from './EmailField';
+import GoogleMapField from './GoogleMapField';
 import SubmitButton from './SubmitButton';
 
 export default function FormField(props) {
@@ -19,6 +20,9 @@ export default function FormField(props) {
 
         case FORM_FIELD_TYPE_EMAIL:
             return <EmailField className={commonClassName} {...props} />;
+
+        case FORM_FIELD_GOOGLE_MAP:
+            return <GoogleMapField className={commonClassName} {...props} />;
 
         case FORM_FIELD_TYPE_SUBMIT:
             return <SubmitButton {...props} />

@@ -22,13 +22,11 @@ const theme = createMuiTheme({
 );
 
 function App(props) {
-
     return (
         <MuiThemeProvider theme={theme}>
             <Store>
                 <Router />
             </Store>
-
         </MuiThemeProvider>
     );
 }
