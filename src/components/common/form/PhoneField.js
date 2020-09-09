@@ -7,7 +7,8 @@ import { shortPhone } from '../../../utils';
 
 export default function PhoneField(props) {
     const shrinkIsFalse = props.shrink === false;
-    const labelStyle = shrinkIsFalse ? {} : { fontSize: '1.25rem' };
+    const labelStyle    = shrinkIsFalse ? {} : { fontSize: '1.25rem' };
+    const isRequired    = props.required === undefined ? true : props.required;
 
     return (
         <FormControl error={props.error} className="w-100 my-2">
@@ -25,7 +26,7 @@ export default function PhoneField(props) {
                         htmlFor={'form_input_' + props.name}
                         shrink={shrinkIsFalse ? undefined : true}
                         variant={props.variant || 'standard'}
-                        required={props.required || true}
+                        required={isRequired}
                         style={labelStyle}
                     >
                         {props.label}
@@ -34,7 +35,7 @@ export default function PhoneField(props) {
                         id={'form_input_' + props.name}
                         className={'w-100'}
                         name={props.name}
-                        required={props.required || true}
+                        required={isRequired}
                     />
                 </div>}
             </InputMask>
