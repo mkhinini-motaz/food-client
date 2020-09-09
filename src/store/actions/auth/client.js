@@ -8,8 +8,8 @@ export function clientLoginSuccess(client) {
     return { type: CLIENT_LOGIN_SUCCESS, payload: client };
 }
 
-export function clientProfileUpdateSuccess() {
-    return { type: CLIENT_PROFILE_UPDATE_SUCCESS };
+export function clientProfileUpdateSuccess(updatedClient) {
+    return { type: CLIENT_PROFILE_UPDATE_SUCCESS, payload: updatedClient };
 }
 
 export function setClientLoginIsLoading(status) {
@@ -47,14 +47,13 @@ export function fetchClientProfile()  {
     }
 }
 
-export function updateClientProfile({ first_name, last_name, email, phone, phone_confirmation, address: { latitude, longitude }, password = null })  {
+export function updateClientProfile({ first_name, last_name, email, phone, phone_confirmation, address: { lat, lng }, password = null })  {
     return function(dispatch) {
-        let data = { first_name, last_name, email, phone, phone_confirmation, latitude, longitude };
+        let data = { first_name, last_name, email, phone, phone_confirmation, lat, lng };
         if (password) {
             data.password = password;
         }
 
-        dispatch(clientProfileUpdateSuccess(true));
         axios.post(BASE_CLIENT_API_URL + '/profile', data)
             .then(response => {
                 dispatch(clientProfileUpdateSuccess(response.data.data));

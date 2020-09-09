@@ -9,6 +9,16 @@ import CategoryShow from "./pages/client/category/CategoryShow";
 import Login from "./pages/client/auth/Login";
 import Profile from "./pages/client/auth/Profile";
 
+function Router(props) {
+    let authClient = useSelector(state => state.AuthReducer.authClient);
+
+    return (
+        <BrowserRouter>
+            {clientRoutes(authClient)}
+        </BrowserRouter>
+    );
+}
+
 function clientRoutes(authClient, routeParams) {
     const routes = [
         <Route key="client-route-home" exact path="/" >
@@ -38,17 +48,6 @@ function clientRoutes(authClient, routeParams) {
     ];
 
     return routes;
-}
-
-function Router(props) {
-    console.log({props})
-    let authClient = useSelector(state => state.AuthReducer.authClient);
-
-    return (
-        <BrowserRouter>
-            {clientRoutes(authClient)}
-        </BrowserRouter>
-    );
 }
 
 export default Router;

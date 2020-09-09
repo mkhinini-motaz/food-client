@@ -18,8 +18,7 @@ export default (state = initialAuthReducerState, action) => {
     }
 
     if (action.type === CLIENT_PROFILE_UPDATE_SUCCESS) {
-        localStorage.setItem('client_access_token', '');
-        return { ...state, authClient: initialAuthReducerState.authClient }
+        return { ...state, authClient: action.payload }
     }
 
     if (action.type === SET_CLIENT_LOGIN_IS_LOADING) {
