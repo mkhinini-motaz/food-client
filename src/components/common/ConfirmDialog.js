@@ -2,10 +2,9 @@ import React from 'react';
 import { useSelector } from 'react-redux'
 import { Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle } from '@material-ui/core';
 
-import { translate } from '../../i18n';
+import Translate from './Translate';
 
 export default function ConfirmDialog(props) {
-    const selectedLang = useSelector(state => state.I18nReducer.selectedLang);
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
     const flexRowClassName = selectedLangWriteFrom === 'right' ? 'flex-row-reverse' : '';
     const textAlign = selectedLangWriteFrom === 'right' ? 'text-right' : '';
@@ -29,10 +28,10 @@ export default function ConfirmDialog(props) {
 
             <DialogActions className={flexRowClassName}>
                 <Button onClick={props.onCancel} color="primary">
-                    {translate('common:cancel', selectedLang)}
+                    <Translate value="common:cancel" />
                 </Button>
                 <Button variant="contained" onClick={props.onConfirm} color="primary">
-                    {translate('common:confirm', selectedLang)}
+                    <Translate value="common:confirm" />
                 </Button>
             </DialogActions>
         </Dialog>

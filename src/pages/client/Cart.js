@@ -10,7 +10,11 @@ import ProductCartItemsList from '../../components/product/ProductCartItemsList'
 
 class Cart extends React.Component {
     componentDidMount() {
-        this.props.fetchProducts({ shopId: SHOP_ID, productIds: this.props.productsInfo.map(productInfo => productInfo.product_id), perPage: this.props.productsInfo.length });
+        this.props.fetchProducts({
+            shopId: SHOP_ID,
+            productIds: this.props.productsInfo.map(productInfo => productInfo.product_id),
+            perPage: this.props.productsInfo.length
+        });
     }
 
     renderContent() {

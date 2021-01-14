@@ -1,26 +1,23 @@
 import React from 'react';
-import { useSelector } from 'react-redux'
 import { List } from '@material-ui/core';
 
-import ProductCartItem from './ProductCartItem';
 import { BASE_BACKEND_URL, COMPONENT_SHOW_DELAY } from '../../constants';
-import { translate } from '../../i18n';
-import { formatMoneyDisplay } from '../../utils';
+import ProductCartItem from './ProductCartItem';
+import Translate from '../common/Translate';
+import MoneyFormatter from '../common/MoneyFormatter';
 
-function productInfoForCartItem(product, productCartInfo, selectedLang, selectedLangWriteFrom) {
+function productInfoForCartItem(product, productCartInfo) {
     return {
         id: product.id,
         name: product.name + ' ' + product.brand,
         count: productCartInfo.count,
         photo: BASE_BACKEND_URL + product.photo,
-        price: formatMoneyDisplay(product.price, selectedLang, selectedLangWriteFrom),
-        total: formatMoneyDisplay(product.price * productCartInfo.count, selectedLang, selectedLangWriteFrom),
+        price: <MoneyFormatter value={product.price} />,
+        total: <MoneyFormatter value={product.price * productCartInfo.count} />,
     };
 }
 
 export default function ProductCartItemsList(props) {
-    const selectedLang = useSelector(state => state.I18nReducer.selectedLang);
-    const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
     let productCartItemComponents = [];
     let showDelay = 0;
     let totalPrice = 0;
@@ -34,7 +31,7 @@ export default function ProductCartItemsList(props) {
         productCartItemComponents.push(<ProductCartItem
             key={'product-cart-item-' + product.id}
             showDelay={showDelay}
-            product={productInfoForCartItem(product, productCartInfo, selectedLang, selectedLangWriteFrom)}
+            product={productInfoForCartItem(product, productCartInfo)}
         />);
 
         totalPrice += product.price * productCartInfo.count
@@ -46,8 +43,8 @@ export default function ProductCartItemsList(props) {
         showDelay={showDelay}
         hideDivider
         product={{
-            name: translate('form:total:label', selectedLang), // TODO: translate
-            total: formatMoneyDisplay(totalPrice, selectedLang, selectedLangWriteFrom),
+            name: <Translate value="form:total:label" />,
+            total: <MoneyFormatter value={totalPrice} />,
         }}
     />);
 

@@ -1,10 +1,11 @@
 import React from 'react';
 import { Button, MenuItem, Select } from '@material-ui/core';
 import { useSelector, useDispatch } from 'react-redux'
+import LanguageIcon from '@material-ui/icons/Language';
 
 import { setLang } from '../../store/actions';
 import { availableLangs } from '../../i18n';
-import { translate } from '../../i18n';
+import Translate from './Translate';
 
 export default function I18nSelect(props) {
     const dispatch = useDispatch();
@@ -13,13 +14,14 @@ export default function I18nSelect(props) {
 
     let menuItems = [];
     for (let lang in availableLangs) {
-        menuItems.push(<MenuItem key={'i18n-select-item-' + lang} value={lang}>{translate('lang:' + lang, lang)}</MenuItem>)
+        menuItems.push(<MenuItem key={'i18n-select-item-' + lang} value={lang}><Translate value={'lang:' + lang} /></MenuItem>)
     }
 
     return (
         <div className="">
             <Button variant="contained" color="secondary" onClick={() => setIsSelectOpen(true)}>
-                {translate('lang:' + selectedLang, selectedLang)}
+                <LanguageIcon className="mr-2" />
+                <Translate value={'lang:' + selectedLang}/>
             </Button>
             <Select
                 id="i18n-select-field"

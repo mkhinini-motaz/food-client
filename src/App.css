@@ -109,3 +109,7 @@
 .main_layout_container_ar legend {
     text-align: right;
 }
+
+.main_layout_container_ar input {
+    direction: rtl;
+}

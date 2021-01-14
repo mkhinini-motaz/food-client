@@ -7,6 +7,7 @@ import Card from '../common/Card';
 import QuantityActionButton from '../common/QuantityActionButton';
 import { BASE_BACKEND_URL } from '../../constants'
 import { formatMoneyDisplay } from '../../utils';
+import MoneyFormatter from "../common/MoneyFormatter";
 
 export default function ProductCard(props) {
     const dispatch = useDispatch();
@@ -36,7 +37,7 @@ export default function ProductCard(props) {
             image={BASE_BACKEND_URL + product.photo}
             actions={actions}
             showDelay={props.showDelay}
-            bottomText={formatMoneyDisplay(product.price, selectedLang, selectedLangWriteFrom)}
+            bottomText={<MoneyFormatter value={product.price} />}
             classes={{ cardActions : cardActionsClassName }}
             disabled
         >

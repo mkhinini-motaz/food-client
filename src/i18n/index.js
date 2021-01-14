@@ -25,18 +25,18 @@ export const availableLangs = {
  *
  * @returns {string}
  */
-export function translate(translationKey, languageCode, withoutWrapperSpan = false) {
+export function translate(translationKey, languageCode, textOnly = false) {
     const translations = i18n[languageCode];
-    if (!translations || typeof translations !== 'object' || translations === null) {
+    if (! translations || typeof translations !== 'object') {
         return translationKey;
     }
 
     const translatedValue = translations[translationKey];
-    if (!translatedValue || typeof translatedValue !== 'string') {
+    if (! translatedValue || typeof translatedValue !== 'string') {
         return translationKey;
     }
 
-    if (withoutWrapperSpan) {
+    if (textOnly) {
         return translatedValue;
     }
     return <span className={'translated_' + languageCode}>{translatedValue}</span>;
