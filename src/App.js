@@ -6,6 +6,9 @@ import { MuiThemeProvider, createMuiTheme } from '@material-ui/core/styles';
 import Store from './store';
 import { COLOR_MAIN, COLOR_RED } from './constants';
 import Router from "./Router";
+import middlewares from './middleware';
+
+middlewares();
 
 const theme = createMuiTheme({
     palette: {
