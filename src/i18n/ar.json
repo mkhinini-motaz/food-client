@@ -2,6 +2,7 @@
     "common:cancel": "إلغاء",
     "common:confirm": "تأكيد",
     "common:login": "تسجيل الدخول",
+    "common:logout": "تسجيل خروج",
     "common:forgot-password?": "نسيت كلمة المرور ؟",
     "common:profile": "الحساب الشخصي",
 

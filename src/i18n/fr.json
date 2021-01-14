@@ -2,6 +2,7 @@
     "common:cancel": "Annuler",
     "common:confirm": "Confirmer",
     "common:login": "S'authentifier",
+    "common:logout": "Se déconnecter",
     "common:forgot-password?": "Mot de passe oublié ?",
     "common:profile": "Profil",
 

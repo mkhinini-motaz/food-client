@@ -2,7 +2,7 @@ import React from 'react';
 import { connect } from  'react-redux'
 import { Typography } from '@material-ui/core';
 
-import { attempClientLogin } from '../../../store/actions'
+import { attemptClientLogin } from '../../../store/actions'
 import { APPBAR_LOGIN_BUTTON_BG_COLOR, APPBAR_LOGIN_BUTTON_COLOR, FORM_FIELD_TYPE_PHONE, FORM_FIELD_TYPE_PASSWORD, FORM_FIELD_TYPE_SUBMIT } from '../../../constants';
 import Form from '../../../components/common/form/Form';
 import { translate } from '../../../i18n';
@@ -75,7 +75,7 @@ const mapStateToProps = state => {
 
 const mapDispatchToProps = dispatch => {
     return {
-        attempClientLogin: ({ phone, password }) => dispatch(attempClientLogin({ phone, password }))
+        attemptClientLogin: ({ phone, password }) => dispatch(attemptClientLogin({ phone, password }))
     };
 };
 

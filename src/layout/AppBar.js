@@ -3,9 +3,11 @@ import { Link } from 'react-router-dom';
 import { useSelector } from 'react-redux'
 import { Badge, Button, IconButton, MenuItem } from '@material-ui/core';
 import PersonIcon from '@material-ui/icons/Person';
+import ExitToAppIcon from '@material-ui/icons/ExitToApp';
 import ShoppingCartOutlinedIcon from '@material-ui/icons/ShoppingCartOutlined';
 
 import { APPBAR_LOGIN_BUTTON_BG_COLOR, APPBAR_LOGIN_BUTTON_COLOR } from '../constants';
+import { attemptClientLogout } from '../store/actions'
 import BackToTop from '../components/common/BackToTop'
 import I18nSelect from '../components/common/I18nSelect'
 import { translate } from '../i18n';
@@ -20,6 +22,15 @@ export default function AppBar(props) {
         styles.menuItem.color = props.appbarLinkColor;
     }
 
+    let logoutButton = '';
+    if (clientIsAuthenticated) {
+        logoutButton = <MenuItem className="mr-1">
+            <Button variant="outlined" style={{ backgroundColor: APPBAR_LOGOUT_BUTTON_BG_COLOR, color: APPBAR_LOGOUT_BUTTON_COLOR }} onClick={() => dispatch(attemptClientLogout())}>
+                <ExitToAppIcon className="mr-2" />
+                <Translate value="common:logout" />
+            </Button>
+        </MenuItem>
+    }
     // TODO: translate <Link>
     // TODO: Logo
     // TODO: dynamic badge content from store, show if greater than 0

@@ -2,6 +2,7 @@
     "common:cancel": "Cancel",
     "common:confirm": "Confirm",
     "common:login": "Login",
+    "common:logout": "Logout",
     "common:forgot-password?": "Forgot password ?",
     "common:profile": "Profile",
 
