@@ -8,7 +8,6 @@ export const initialAuthReducerState = {
 };
 
 export default (state = initialAuthReducerState, action) => {
-console.log('AuthReducer : ', action)
     if (action.type === PERSIST_REHYDRATE) {
         return action.payload ? action.payload.AuthReducer : state;
     }

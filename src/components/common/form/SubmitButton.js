@@ -15,7 +15,7 @@ export default function SubmitButton(props) {
     const className = (props.className ? props.className : '') + (props.fullWidth ? ' w-100' : '');
 
     return (
-        <div key="form-submit-button" className="w-100 mt-4">
+        <div key="form-submit-button" className="w-100">
             {props.isLoading ?
                 <Loader size={40} /> :
                 <Button variant="contained" className={className} style={buttonStyle} type="submit">

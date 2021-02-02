@@ -52,6 +52,10 @@
     width: 20% !important;
 }
 
+.word_break_break_word {
+    word-break: break-word;
+}
+
 @media (max-width: 767.98px) {
     .w-sm-100 {
         width: 100% !important;
@@ -112,4 +116,16 @@
 
 .main_layout_container_ar input {
     direction: rtl;
+}
+
+.confirm_dialg .MuiDialogActions-root {
+    padding: 24px;
+}
+
+.MuiPaper-elevation1 {
+/*    border: 2px #d11111 solid; */
+    -webkit-box-shadow: 0 0 10px 5px rgba(209, 17, 17, 0.75);
+    -moz-box-shadow: 0 0 10px 5px rgba(209, 17, 17, 0.75);
+    box-shadow: 0 0 10px 5px rgba(209, 17, 17, 0.75);
+
 }

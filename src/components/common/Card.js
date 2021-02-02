@@ -3,11 +3,14 @@ import { makeStyles } from '@material-ui/core/styles';
 import { Card as MuiCard, CardActionArea, CardActions, CardContent, CardMedia, Typography } from '@material-ui/core';
 import Grow from '@material-ui/core/Grow';
 
+import { BOX_SHADOW_CSS_RULE } from "../../constants";
+
 const useStyles = makeStyles({
     root: {
         width: 275,
         margin: 10,
         display: 'inline-block',
+        boxShadow: BOX_SHADOW_CSS_RULE,
     },
     media: {
       height: 180,
@@ -22,11 +25,11 @@ export default function Card(props) {
     const classes = useStyles();
     const [ isShown, setIsShown ] = React.useState(false);
 
-    setTimeout(() => { setIsShown((previousIsShown) => true); }, 500 + props.showDelay); // TODO: delay causes warning of memory leaks
+    setTimeout(() => { setIsShown((previousIsShown) => true); }, 500 + props.showDelay);
 
     return (
         <Grow in={isShown}>
-            <MuiCard className={classes.root}>
+            <MuiCard className={classes.root} >
                 <CardActionArea className={classes.cardActionArea}
                     onClick={props.onClick}
                     disabled={props.disabled}

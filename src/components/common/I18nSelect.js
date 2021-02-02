@@ -20,8 +20,10 @@ export default function I18nSelect(props) {
     return (
         <div className="">
             <Button variant="contained" color="secondary" onClick={() => setIsSelectOpen(true)}>
-                <LanguageIcon className="mr-2" />
-                <Translate value={'lang:' + selectedLang}/>
+                <LanguageIcon className="mr-sm-2" />
+                <span className="d-none d-sm-inline">
+                    <Translate value={'lang:' + selectedLang}/>
+                </span>
             </Button>
             <Select
                 id="i18n-select-field"

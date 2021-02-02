@@ -1,6 +1,6 @@
 import React from 'react';
 import { useSelector } from 'react-redux'
-import { Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle } from '@material-ui/core';
+import { Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Collapse } from '@material-ui/core';
 
 import Translate from './Translate';
 
@@ -13,17 +13,13 @@ export default function ConfirmDialog(props) {
         <Dialog
             open={props.isVisible}
             onClose={props.onCancel}
-            aria-labelledby="alert-dialog-title"
-            aria-describedby="alert-dialog-description"
         >
-            <DialogTitle id="alert-dialog-title" className={textAlign}>
+            <DialogTitle className={textAlign}>
                 {props.title}
             </DialogTitle>
 
-            <DialogContent>
-                <DialogContentText id="alert-dialog-description" className={textAlign}>
-                    {props.content}
-                </DialogContentText>
+            <DialogContent className={textAlign + ' word_break_break_word'}>
+                {props.content}
             </DialogContent>
 
             <DialogActions className={flexRowClassName}>

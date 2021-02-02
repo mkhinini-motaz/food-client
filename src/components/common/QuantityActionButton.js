@@ -2,6 +2,7 @@ import React from 'react';
 import { IconButton, Icon } from '@material-ui/core';
 
 export default function QuantityActionButton(props) {
+console.log('QuantityActionButton  : ', props)
     let icons = [];
     if (props.count > 0) {
         icons.push((
@@ -9,8 +10,8 @@ export default function QuantityActionButton(props) {
                 key="quantity-action-button-minus"
                 variant="contained"
                 color="secondary"
-                className={'no_focus_frame' + (!props.hideCount ? '' : ' p-1' )}
-                onClick={event => props.onClick(props.count - 1)}
+                className={'no_focus_frame' + (! props.hideCount ? '' : ' p-1' )}
+                onClick={event => {props.onClick(props.count - 1, -1)}}
             >
                 <Icon className="m-0">remove_circle</Icon>
             </IconButton>
@@ -34,8 +35,8 @@ export default function QuantityActionButton(props) {
                 key="quantity-action-button-plus"
                 variant="contained"
                 color="primary"
-                className={'no_focus_frame' + (!props.hideCount ? '' : ' p-1' )}
-                onClick={event => props.onClick(props.count + 1)}
+                className={'no_focus_frame' + (! props.hideCount ? '' : ' p-1' )}
+                onClick={event => {props.onClick(props.count + 1, 1)}}
             >
                 <Icon className="m-0">add_circle</Icon>
             </IconButton>

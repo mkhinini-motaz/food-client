@@ -1,7 +1,11 @@
-import { SET_CART_PRODUCT, SET_CART_PRODUCTS } from './types';
+import { SET_CART_PRODUCT_TYPE_FIXED, SET_CART_PRODUCT_TYPE_WITH_OPTIONS, SET_CART_PRODUCTS } from './types';
 
-export function setCartProduct({ product_id, count }) {
-    return { type: SET_CART_PRODUCT, payload: { product_id, count } };
+export function setCartProductTypeFixed({ product_id, product_count }) {
+    return { type: SET_CART_PRODUCT_TYPE_FIXED, payload: { product_id, product_count } };
+}
+
+export function setCartProductTypeWithOptions({ product_id, product_count, productItems }) {
+    return { type: SET_CART_PRODUCT_TYPE_WITH_OPTIONS, payload: { product_id, product_count, productItems } };
 }
 
 export function setCartProducts(productInfos) {

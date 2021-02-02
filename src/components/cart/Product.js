@@ -3,14 +3,13 @@ import { useDispatch, useSelector } from 'react-redux'
 import { Avatar, Collapse, Divider, ListItem, ListItemText, ListItemAvatar, Typography } from '@material-ui/core';
 
 import QuantityActionButton from '../common/QuantityActionButton';
-import { setCartProduct, showConfirmDialog } from '../../store/actions';
-import { translate } from '../../i18n';
+import Translate from "../common/Translate";
+import { setCartProductTypeFixed, showConfirmDialog } from '../../store/actions';
 
-export default function ProductCartItem(props) {
+export default function Product(props) {
     const dispatch = useDispatch();
     const { product, hideDivider } = props;
     const [ isShown, setIsShown ] = React.useState(false);
-    const selectedLang = useSelector(state => state.I18nReducer.selectedLang);
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
     setTimeout(() => { setIsShown((previousIsShown) => true); }, 500 + props.showDelay);
 
@@ -19,9 +18,9 @@ export default function ProductCartItem(props) {
 
     return (
         <Collapse in={isShown}>
-            <ListItem className={flexRowClassName}>
+            <ListItem className={flexRowClassName + ' ' + props.className}>
                 <ListItemAvatar>
-                    {!product.photo ? <span></span> : <Avatar alt="Remy Sharp" src={product.photo} />}
+                    {!product.photo ? <span></span> : <Avatar alt="product" src={product.photo} />}
                 </ListItemAvatar>
                 <ListItemText
                 primary={product.name}
@@ -33,8 +32,8 @@ export default function ProductCartItem(props) {
                         color="textPrimary"
                         className={'d-flex ' + flexRowClassName}
                     >
-                        {!product.count ? '' : <span>{product.count}</span>}
-                        {!product.count ? '' : <span className="mx-1">-</span>}
+                        {! product.product_count ? '' : <span>{product.product_count}</span>}
+                        {! product.product_count ? '' : <span className="mx-1">-</span>}
                         <span>{product.total}</span>
                     </Typography>
                 }
@@ -45,20 +44,20 @@ export default function ProductCartItem(props) {
                         primary={<QuantityActionButton
                             key={'product-cart-item-' + product.id + '-quantity-action-button'}
                             classes={{ root: quantityActionButtonFlexRowClassName }}
-                            count={product.count}
+                            count={product.product_count}
                             hideCount
                             textAlign={selectedLangWriteFrom === 'left' ? 'right' : 'left'}
                             onClick={newValue => {
                                 if (newValue === 0) {
                                     return dispatch(showConfirmDialog({
-                                        title: translate('product:delete:confirm:title', selectedLang),
-                                        content: translate('product:delete:confirm:content', selectedLang),
+                                        title: <Translate value={"product:delete:confirm:title"}/>,
+                                        content: <Translate value={"product:delete:confirm:content"}/>,
                                         onConfirm: () => {
-                                            dispatch(setCartProduct({ product_id: product.id, count: newValue }));
+                                            return dispatch(setCartProductTypeFixed({ product_id: product.id, product_count: newValue }));
                                         },
                                     }));
                                 }
-                                return dispatch(setCartProduct({ product_id: product.id, count: newValue }))
+                                return dispatch(setCartProductTypeFixed({ product_id: product.id, product_count: newValue }))
                             }}
                         />}
                     />

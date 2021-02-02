@@ -6,6 +6,7 @@
     "common:forgot-password?": "نسيت كلمة المرور ؟",
     "common:profile": "الحساب الشخصي",
 
+    "product:choose:items": "إنشاء وجبة",
     "product:delete:confirm:title": "تأكيد حذف المنتج",
     "product:delete:confirm:content": "ستتم إزالة هذا المنتج من سلة التسوق الخاصة بك ، هل تريد المتابعة ؟",
 
@@ -17,6 +18,8 @@
     "form:password:label": "كلمة السر",
     "form:password_confirmation:label": "تأكيد كلمة السر",
     "form:total:label": "المجموع",
+
+    "cart:order:submit": "تأكيد الطلب",
 
     "lang:fr": "فرنسية",
     "lang:en": "إنجليزية",

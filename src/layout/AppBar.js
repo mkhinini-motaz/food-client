@@ -26,8 +26,10 @@ export default function AppBar(props) {
     if (clientIsAuthenticated) {
         logoutButton = <MenuItem className="mr-1">
             <Button variant="outlined" style={{ backgroundColor: APPBAR_LOGOUT_BUTTON_BG_COLOR, color: APPBAR_LOGOUT_BUTTON_COLOR }} onClick={() => dispatch(attemptClientLogout())}>
-                <ExitToAppIcon className="mr-2" />
-                <Translate value="common:logout" />
+                <ExitToAppIcon className="mr-sm-2" />
+                <span className="d-none d-sm-inline">
+                    <Translate value="common:logout" />
+                </span>
             </Button>
         </MenuItem>
     }
@@ -40,14 +42,18 @@ export default function AppBar(props) {
     return (
         <BackToTop appbarBackgroundColor={props.appbarBackgroundColor}>
             <MenuItem className="mx-1">
-                <Link to="/" style={styles.menuItem}>Logo</Link>
+                <Link to="/" style={styles.menuItem}>
+                    <img width={"35px"} height={"35px"} src={"/img/ghost.svg"} />
+                </Link>
             </MenuItem>
 
             <MenuItem className="ml-auto mr-1">
                 <Link to={clientIsAuthenticated ? '/profile' : '/login'} style={styles.menuItem}>
                     <Button variant="outlined" style={{ backgroundColor: APPBAR_LOGIN_BUTTON_BG_COLOR, color: APPBAR_LOGIN_BUTTON_COLOR }}>
-                        <PersonIcon className="mr-2" />
-                        <Translate value={clientIsAuthenticated ? 'common:profile' : 'common:login'} />
+                        <PersonIcon className="mr-sm-2" />
+                        <span className="d-none d-sm-inline">
+                            <Translate value={clientIsAuthenticated ? 'common:profile' : 'common:login'} />
+                        </span>
                     </Button>
                 </Link>
             </MenuItem>

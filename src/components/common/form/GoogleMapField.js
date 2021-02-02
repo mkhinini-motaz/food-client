@@ -3,7 +3,7 @@ import GoogleMapReact, { GoogleMapMarkers } from 'google-map-react';
 import Icon from '@material-ui/core/Icon';
 
 import { GOOGLE_MAP_API_KEY } from "../../../constants";
-import {FormControl, InputLabel} from "@material-ui/core";
+import { FormControl, InputLabel } from "@material-ui/core";
 
 const center = {
     lat: 35.729,
@@ -11,7 +11,11 @@ const center = {
 };
 const zoom = 14;
 
-function GoogleMapField(props) {
+// TODO: initial value
+// TODO: fix error messages
+
+export default function GoogleMapField(props) {
+    console.log('GoogleMapField : props : ', props)
     const [selectedCenter, setSelectedCenter] = useState({ lat: null, lng: null });
     const isRequired    = props.required === undefined ? true : props.required;
 
@@ -46,5 +50,3 @@ function GoogleMapField(props) {
         </FormControl>
     );
 }
-
-export default GoogleMapField;

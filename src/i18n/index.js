@@ -21,7 +21,7 @@ export const availableLangs = {
  *
  * @param {string} translationKey
  * @param {string} languageCode
- * @param {boolean} withoutWrapperSpan
+ * @param {boolean} textOnly
  *
  * @returns {string}
  */

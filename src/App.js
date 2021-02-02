@@ -19,7 +19,15 @@ const theme = createMuiTheme({
         secondary: {
             main: COLOR_RED,
             text: 'white',
-        }
+        },
+        shadows: [
+            '0px 2px 4px -1px rgba(209, 17, 17, 0.75)',
+            '0px 2px 4px -1px rgba(209, 17, 17, 0.75)',
+            '0px 2px 4px -1px rgba(209, 17, 17, 0.75)',
+            '0px 2px 4px -1px rgba(209, 17, 17, 0.75)',
+            '0px 2px 4px -1px rgba(209, 17, 17, 0.75)',
+            '0px 2px 4px -1px rgba(209, 17, 17, 0.75)',
+        ],
       }
     },
 );

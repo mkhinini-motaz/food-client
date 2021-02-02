@@ -1,4 +1,4 @@
-import { SHOW_CONFIRM_DIALOG, RESET_CONFIRM_DIALOG } from '../actions';
+import { SHOW_CONFIRM_DIALOG, HIDE_CONFIRM_DIALOG } from '../actions';
 
 export const initialConfirmDialogReducerState = {
     isVisible: false,
@@ -14,7 +14,7 @@ export default (state = initialConfirmDialogReducerState, action) => {
         return { isVisible: true, title, content, onConfirm, onCancel };
     }
 
-    if (action.type === RESET_CONFIRM_DIALOG) {
+    if (action.type === HIDE_CONFIRM_DIALOG) {
         return initialConfirmDialogReducerState;
     }
 

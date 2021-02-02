@@ -1,0 +1,60 @@
+import React from 'react';
+import { List } from '@material-ui/core';
+
+import {BASE_BACKEND_URL, BOX_SHADOW_CSS_RULE, COLOR_MAIN, COMPONENT_SHOW_DELAY} from '../../constants';
+import Product from './Product';
+import MoneyFormatter from '../common/MoneyFormatter';
+import PromoCode from "./PromoCode";
+import Total from "./Total";
+import DeliveryCost from "./DeliveryCost";
+import SubmitOrder from "./SubmitOrder";
+
+function productInfoForCartItem(product, productCartInfo) {
+    return {
+        id: product.id,
+        name: product.name,
+        product_count: productCartInfo.product_count,
+        photo: BASE_BACKEND_URL + product.photo,
+        price: <MoneyFormatter value={product.price} />,
+        total: <MoneyFormatter value={product.price * productCartInfo.product_count} />,
+    };
+}
+
+export default function ProductList(props) {
+    let productCartItemComponents = [];
+    let showDelay = 0;
+    let totalPrice = 0;
+    let product;
+    const lastProductInCartIndex = props.productsInfo.length - 1;
+    for (let [index, productCartInfo] of props.productsInfo.entries()) {
+        product = props.products.filter(product => product.id === productCartInfo.product_id).shift();
+        if (!product) {
+            continue;
+        }
+
+        productCartItemComponents.push(<Product
+            key={'product-cart-item-' + product.id}
+            showDelay={showDelay}
+            product={productInfoForCartItem(product, productCartInfo)}
+            hideDivider={index === lastProductInCartIndex}
+        />);
+
+        totalPrice += product.price * productCartInfo.product_count;
+        showDelay += COMPONENT_SHOW_DELAY;
+    }
+
+    return (
+        <div>
+            <List className="bg-white mb-2" style={{ boxShadow: BOX_SHADOW_CSS_RULE }}>
+                {productCartItemComponents}
+            </List>
+            <DeliveryCost showDelay={showDelay + COMPONENT_SHOW_DELAY} />
+            <PromoCode showDelay={showDelay + COMPONENT_SHOW_DELAY * 2} />
+            <Total value={totalPrice} showDelay={showDelay + COMPONENT_SHOW_DELAY * 3} />
+            <div className={'bg-white my-2 py-2'} style={{ boxShadow: BOX_SHADOW_CSS_RULE }}>
+                Google map with client position
+            </div>
+            <SubmitOrder showDelay={showDelay + COMPONENT_SHOW_DELAY * 4} />
+        </div>
+    );
+}

@@ -35,7 +35,6 @@ export function clientLogoutSuccess() {
 }
 
 export function attemptClientLogout() {
-console.log('Auth action logout ###');
     return function(dispatch) {
         dispatch(setClientLogoutIsLoading(true));
         dispatch(clientLogoutSuccess());
@@ -53,7 +52,6 @@ export function attemptClientLogin({ phone, password })  {
             })
             .catch(error => {
 // TODO: snackbar message
-console.log('Auth  Catch')
                 dispatch(setClientLoginIsLoading(false));
             })
     }

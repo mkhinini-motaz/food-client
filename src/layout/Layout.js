@@ -40,10 +40,10 @@ class Layout extends React.Component {
 
 const mapStateToProps = state => {
     const { isVisible, title, content, onConfirm, onCancel } = state.ConfirmDialogReducer;
-    let cartCount = state.CartReducer.products
+    let cartCount = state.CartReducer.products;
 
     if (cartCount.length > 0) {
-        cartCount = cartCount.map(productInfo => productInfo.count)
+        cartCount = cartCount.map(productInfo => productInfo.product_count)
             .reduce((value1, value2) => value1 + value2, 0);
     } else {
         cartCount = 0;
