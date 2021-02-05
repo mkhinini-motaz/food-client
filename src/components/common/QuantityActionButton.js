@@ -2,7 +2,6 @@ import React from 'react';
 import { IconButton, Icon } from '@material-ui/core';
 
 export default function QuantityActionButton(props) {
-console.log('QuantityActionButton  : ', props)
     let icons = [];
     if (props.count > 0) {
         icons.push((

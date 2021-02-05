@@ -5,6 +5,7 @@ import { Avatar, Collapse, Divider, ListItem, ListItemText, ListItemAvatar, Typo
 import QuantityActionButton from '../common/QuantityActionButton';
 import Translate from "../common/Translate";
 import { setCartProductTypeFixed, showConfirmDialog } from '../../store/actions';
+import {PRODUCT} from "../../constants";
 
 export default function Product(props) {
     const dispatch = useDispatch();
@@ -12,9 +13,25 @@ export default function Product(props) {
     const [ isShown, setIsShown ] = React.useState(false);
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
     setTimeout(() => { setIsShown((previousIsShown) => true); }, 500 + props.showDelay);
-
     const flexRowClassName = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
     const quantityActionButtonFlexRowClassName = selectedLangWriteFrom === 'right' ? 'd-flex flex-row-reverse justify-content-end' : '';
+
+    const quantityActionButtonOnClick = newValue => {
+        if (product.type !== PRODUCT.TYPE_FIXED) {
+            return;
+        }
+
+        if (newValue === 0) {
+            return dispatch(showConfirmDialog({
+                title: <Translate value="product:delete:confirm:title"/>,
+                content: <Translate value="product:delete:confirm:content"/>,
+                onConfirm: () => {
+                    return dispatch(setCartProductTypeFixed({ product_id: product.id, product_count: newValue }));
+                },
+            }));
+        }
+        return dispatch(setCartProductTypeFixed({ product_id: product.id, product_count: newValue }))
+    };
 
     return (
         <Collapse in={isShown}>
@@ -26,20 +43,32 @@ export default function Product(props) {
                 primary={product.name}
                 className={'d-inline text-' + selectedLangWriteFrom + ' ' + flexRowClassName}
                 secondary={
-                    <Typography
-                        component="span"
-                        variant="body2"
-                        color="textPrimary"
-                        className={'d-flex ' + flexRowClassName}
-                    >
-                        {! product.product_count ? '' : <span>{product.product_count}</span>}
-                        {! product.product_count ? '' : <span className="mx-1">-</span>}
-                        <span>{product.total}</span>
-                    </Typography>
+                    <div>
+                        <Typography
+                            component="span"
+                            variant="body2"
+                            color="textPrimary"
+                            className={'d-flex ' + flexRowClassName}
+                        >
+                            <span>{product.productItems.map(element => element.name).join(', ')}</span>
+                        </Typography>
+                        <Typography
+                            component="span"
+                            variant="body2"
+                            color="textPrimary"
+                            className={'d-flex ' + flexRowClassName}
+                        >
+                            {! product.product_count ? '' : <span>{product.product_count}</span>}
+                            {! product.product_count ? '' : <span className="mx-1">-</span>}
+
+                            <span>{product.total}</span>
+                        </Typography>
+                    </div>
                 }
                 />
 
-                {!product.photo ? '' :
+                {/* display trash for product with options instead of quantity button */}
+                {! product.photo ? '' :
                     <ListItemText
                         primary={<QuantityActionButton
                             key={'product-cart-item-' + product.id + '-quantity-action-button'}
@@ -47,18 +76,7 @@ export default function Product(props) {
                             count={product.product_count}
                             hideCount
                             textAlign={selectedLangWriteFrom === 'left' ? 'right' : 'left'}
-                            onClick={newValue => {
-                                if (newValue === 0) {
-                                    return dispatch(showConfirmDialog({
-                                        title: <Translate value={"product:delete:confirm:title"}/>,
-                                        content: <Translate value={"product:delete:confirm:content"}/>,
-                                        onConfirm: () => {
-                                            return dispatch(setCartProductTypeFixed({ product_id: product.id, product_count: newValue }));
-                                        },
-                                    }));
-                                }
-                                return dispatch(setCartProductTypeFixed({ product_id: product.id, product_count: newValue }))
-                            }}
+                            onClick={quantityActionButtonOnClick}
                         />}
                     />
                 }

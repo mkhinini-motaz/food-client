@@ -1,7 +1,6 @@
 import React from 'react';
 
 import { makeStyles } from "@material-ui/core/styles";
-import { Favorite, FavoriteBorder } from '@material-ui/icons';
 import { Typography, Checkbox } from '@material-ui/core';
 
 import {BASE_BACKEND_URL, COLOR_RED} from "../../constants";
@@ -32,9 +31,9 @@ export default function ProductItem(props) {
         <Grow in={isShown}>
             <div className="my-2 mx-2 row">
                 <div className="col-4 mb-2">
-                    <img className="w-100 rounded" style={{ height: '160px' }} src={BASE_BACKEND_URL + props.productItem.photo} alt={props.productItem.name} />
+                    <img className="w-100 rounded" style={{ height: '130px' }} src={BASE_BACKEND_URL + props.productItem.photo} alt={props.productItem.name} />
                 </div>
-                <div className="col-8 p-2">
+                <div className="col-7 p-2">
                     <div>
                         <Typography variant="h6" component="h4" color="primary">
                             {props.productItem.name}
@@ -43,15 +42,15 @@ export default function ProductItem(props) {
                     <div>
                         {props.productItem.description}
                     </div>
-                    <div className="ml-3">
-                        <Checkbox
-                            onChange={(event) => props.onChange(event.target.checked)}
-                            className={classes.root}
-                            checked={props.isSelected}
-                            icon={<FavoriteBorder className={classes.icon} />}
-                            checkedIcon={<Favorite className={classes.icon} />}
-                        />
-                    </div>
+                </div>
+                <div className="col-1 px-0">
+                    <Checkbox
+                        onChange={(event) => props.onChange(event.target.checked)}
+                        color="primary"
+                        style={{ transform: "scale(1.2)" }}
+                        className={classes.root}
+                        checked={props.isSelected}
+                    />
                 </div>
             </div>
         </Grow>

@@ -10,14 +10,14 @@ import {
 } from '@material-ui/core';
 
 import Translate from '../common/Translate';
-import ProductItemCategories from "../cart/ProductItemCategories";
-import { setCartProductTypeFixed } from "../../store/actions";
 
 export default function ProductDeleteDialog(props) {
-    const { product, productInCart, isVisible, onConfirm, onCancel } = props;
+    const { product, isVisible, onConfirm, onCancel } = props;
     const dispatch = useDispatch();
-    const [ productItemChoices, setProductItemChoices ] = React.useState(productInCart.productItems || []);
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
+    const productInCart = useSelector(state => {
+        return state.CartReducer.products.find(productInfo => productInfo.product_id === product.id)
+    }) || { count: 0 };
 
     const flexRowClassName = selectedLangWriteFrom === 'right' ? 'flex-row-reverse' : '';
     const textAlign = selectedLangWriteFrom === 'right' ? 'text-right' : '';

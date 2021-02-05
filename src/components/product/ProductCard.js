@@ -5,23 +5,38 @@ import { Typography } from '@material-ui/core';
 import Card from '../common/Card';
 import QuantityActionButton from '../common/QuantityActionButton';
 import MoneyFormatter from "../common/MoneyFormatter";
-import ProductCreateDialog from './ProductCreateDialog';
-import ProductDeleteDialog from './ProductDeleteDialog';
 import { setCartProductTypeFixed } from '../../store/actions'
 import { BASE_BACKEND_URL, PRODUCT } from '../../constants'
+import {showProductCreateDialog, showProductDeleteDialog} from "../../store/actions/productDialog";
 
 export default function ProductCard(props) {
     const dispatch = useDispatch();
     const { product } = props;
-    const productInCart = useSelector(state => {
-        return state.CartReducer.products.find(productInfo => productInfo.product_id === product.id)
-    }) || { count: 0 };
-    const [ productCreateModalIsVisible, setProductCreateModalIsVisible ] = React.useState(false);
-    const [ productDeleteModalIsVisible, setProductDeleteModalIsVisible ] = React.useState(false);
+    const productCountInCart = useSelector(state => {
+        if (product.type === PRODUCT.TYPE_FIXED) {
+            const fixedProduct = state.CartReducer.products
+                .find(productInfo => productInfo.product_id === product.id) ||
+                { product_count: 0 };
+            return fixedProduct.product_count;
+        }
+
+        if (product.type === PRODUCT.TYPE_WITH_OPTIONS) {
+            const products = state.CartReducer.products.filter(element => element.product_id === product.id);
+            if (0 === products.length) {
+                return 0;
+            }
+
+            let productCount = 0;
+            for (let cartProduct of products) {
+                productCount += cartProduct.product_count;
+            }
+            return productCount;
+        }
+    });
 
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
-    const flexRowClassName = selectedLangWriteFrom === 'right' ? 'd-flex flex-row-reverse justify-content-end' : '';
-    const cardActionsClassName = selectedLangWriteFrom === 'right' ? 'flex-row-reverse mr_12px' : '';
+    const cardActionsClassName  = selectedLangWriteFrom === 'right' ? 'flex-row-reverse mr_12px' : '';
+    const flexRowClassName      = selectedLangWriteFrom === 'right' ? 'd-flex flex-row-reverse justify-content-end' : '';
 
     const quantityButtonOnClick = (newValue, addedValue) => {
         if (product.type === PRODUCT.TYPE_FIXED) {
@@ -30,16 +45,16 @@ export default function ProductCard(props) {
 
         if (product.type === PRODUCT.TYPE_WITH_OPTIONS) {
             if (addedValue > 0) {
-                return setProductCreateModalIsVisible(true);
+                return dispatch(showProductCreateDialog(product));
             }
-            return setProductDeleteModalIsVisible(true);
+            return dispatch(showProductDeleteDialog(product));
         }
     };
 
     const actions = [
         <QuantityActionButton
             key={'product-card-' + product.id + '-quantity-action-button'}
-            count={productInCart.product_count}
+            count={productCountInCart}
             classes={{ root: flexRowClassName }}
             textAlign={selectedLangWriteFrom === 'right' ? 'left' : 'right' }
             onClick={quantityButtonOnClick}
@@ -59,22 +74,6 @@ export default function ProductCard(props) {
             <Typography variant="body1" color="textSecondary" component="p">
                 {product.description}
             </Typography>
-            {/* TODO: move to Layout */}
-            <ProductCreateDialog
-                product={product}
-                productInCart={productInCart}
-                isVisible={productCreateModalIsVisible}
-                onConfirm={() => setProductCreateModalIsVisible(false)}
-                onCancel={() => setProductCreateModalIsVisible(false)}
-            />
-            {/* TODO: move to Layout */}
-            <ProductDeleteDialog
-                product={product}
-                productInCart={productInCart}
-                isVisible={productDeleteModalIsVisible}
-                onConfirm={() => setProductDeleteModalIsVisible(false)}
-                onCancel={() => setProductDeleteModalIsVisible(false)}
-            />
         </Card>
     );
 }

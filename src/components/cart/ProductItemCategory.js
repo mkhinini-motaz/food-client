@@ -7,12 +7,11 @@ export default function ProductItemCategory(props) {
     const productItems = [];
     let showDelay = props.showDelay;
     for (let productItem of props.productItemCategory.product_items) {
-console.log('ProductItemCategory : ', props.defaultChoices.includes(productItem.id), ' : ', props.defaultChoices, productItem)
         productItems.push(<ProductItem
-            onChange={(isSelected) => props.onChange(productItem.id, isSelected)}
+            onChange={(isSelected) => props.onChange(productItem, isSelected)}
             showDelay={showDelay}
             productItem={productItem}
-            isSelected={props.defaultChoices.includes(productItem.id)}
+            isSelected={!! props.defaultChoices.filter(element => element.id === productItem.id).length}
             key={'product_item_' + productItem.id}
         />);
         showDelay += COMPONENT_SHOW_DELAY;

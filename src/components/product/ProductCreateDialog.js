@@ -11,12 +11,12 @@ import {
 
 import Translate from '../common/Translate';
 import ProductItemCategories from "../cart/ProductItemCategories";
-import { setCartProductTypeFixed } from "../../store/actions";
+import { setCartProductTypeWithOptions, hideProductCreateDialog } from "../../store/actions";
 
 export default function ProductCreateDialog(props) {
-    const { product, productInCart, isVisible, onConfirm, onCancel } = props;
     const dispatch = useDispatch();
-    const [ productItemChoices, setProductItemChoices ] = React.useState(productInCart.productItems || []);
+    const { product, isVisible, onConfirm, onCancel } = props;
+    const [ productItemChoices, setProductItemChoices ] = React.useState([]);
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
 
     const flexRowClassName = selectedLangWriteFrom === 'right' ? 'flex-row-reverse' : '';
@@ -25,7 +25,7 @@ export default function ProductCreateDialog(props) {
     return (
         <Dialog
             open={isVisible}
-            onClose={onCancel}
+            onClose={() => dispatch(hideProductCreateDialog())}
         >
             <DialogTitle className={textAlign}>
                 <Typography variant="h4" component="span" color="primary">
@@ -38,19 +38,18 @@ export default function ProductCreateDialog(props) {
                     productItemCategories={product.product_item_categories}
                     defaultChoices={productItemChoices}
                     onChange={(productItemChoicesNewValue) => {
-
                         setProductItemChoices([ ...productItemChoicesNewValue ]);
                     }}
                 />
             </DialogContent>
 
             <DialogActions className={flexRowClassName}>
-                <Button onClick={onCancel} color="primary">
+                <Button onClick={() => dispatch(hideProductCreateDialog())} color="primary">
                     <Translate value="common:cancel" />
                 </Button>
                 <Button variant="contained" onClick={() => {
-                    dispatch(setCartProductTypeFixed({ product_id: product.id, product_count: 1, productItems: productItemChoices }));
-                    onConfirm();
+                    dispatch(setCartProductTypeWithOptions({ product_id: product.id, product_count: 1, productItems: productItemChoices }));
+                    dispatch(hideProductCreateDialog());
                 }} color="primary">
                     <Translate value="common:confirm" />
                 </Button>

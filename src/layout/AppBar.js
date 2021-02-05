@@ -43,7 +43,7 @@ export default function AppBar(props) {
         <BackToTop appbarBackgroundColor={props.appbarBackgroundColor}>
             <MenuItem className="mx-1">
                 <Link to="/" style={styles.menuItem}>
-                    <img width={"35px"} height={"35px"} src={"/img/ghost.svg"} />
+                    <img width="35px" height="35px" src="/img/ghost.svg" />
                 </Link>
             </MenuItem>
 

@@ -1,20 +1,22 @@
 import React from 'react';
 import { connect } from  'react-redux'
 
-import { COLOR_MAIN } from '../constants';
 import AppBar from './AppBar'
 import Footer from './Footer'
 import ConfirmDialog from '../components/common/ConfirmDialog'
+import ProductCreateDialog from "../components/product/ProductCreateDialog";
+import ProductDeleteDialog from "../components/product/ProductDeleteDialog";
+import { COLOR_MAIN } from '../constants';
 
 class Layout extends React.Component {
     styles = {
         mainDiv: {
             paddingTop: '3vh'
         }
-    }
+    };
 
     render () {
-        const { confirmDialogProps, cartProps } = this.props;
+        const { confirmDialogProps, productCreateDialogProps, productDeleteDialogProps, cartProps } = this.props;
 
         return (
             <div className={'main_layout_container main_layout_container_' + this.props.selectedLang} >
@@ -33,15 +35,27 @@ class Layout extends React.Component {
                     onConfirm={confirmDialogProps.onConfirm}
                     onCancel={confirmDialogProps.onCancel}
                 />
+
+                <ProductCreateDialog
+                    product={productCreateDialogProps.product}
+                    isVisible={productCreateDialogProps.isVisible}
+                    onConfirm={productCreateDialogProps.onConfirm}
+                    onCancel={productCreateDialogProps.onCancel}
+                />
+
+                <ProductDeleteDialog
+                    product={productDeleteDialogProps.product}
+                    isVisible={productDeleteDialogProps.isVisible}
+                    onConfirm={productDeleteDialogProps.onConfirm}
+                    onCancel={productDeleteDialogProps.onCancel}
+                />
             </div>
         );
     }
 }
 
 const mapStateToProps = state => {
-    const { isVisible, title, content, onConfirm, onCancel } = state.ConfirmDialogReducer;
     let cartCount = state.CartReducer.products;
-
     if (cartCount.length > 0) {
         cartCount = cartCount.map(productInfo => productInfo.product_count)
             .reduce((value1, value2) => value1 + value2, 0);
@@ -49,8 +63,14 @@ const mapStateToProps = state => {
         cartCount = 0;
     }
 
+    const confirmDialogProps = state.ConfirmDialogReducer;
+    const productCreateDialogProps = state.ProductDialogReducer.create;
+    const productDeleteDialogProps = state.ProductDialogReducer.delete;
+
     return {
-        confirmDialogProps: { isVisible, title, content, onConfirm, onCancel },
+        confirmDialogProps,
+        productCreateDialogProps,
+        productDeleteDialogProps,
         cartProps: { cartCount },
         selectedLang: state.I18nReducer.selectedLang,
     };

@@ -6,7 +6,7 @@ import PhoneField from './PhoneField';
 import TextField from './TextField';
 import PasswordField from './PasswordField';
 import EmailField from './EmailField';
-import GoogleMapField from './GoogleMapField';
+import LeafletMapField from './LeafletMapField';
 import SubmitButton from './SubmitButton';
 
 export default function FormField(props) {
@@ -22,7 +22,7 @@ export default function FormField(props) {
             return <EmailField className={commonClassName} {...props} />;
 
         case FORM_FIELD_GOOGLE_MAP:
-            return <GoogleMapField className={commonClassName} {...props} />;
+            return <LeafletMapField className={commonClassName} {...props} />;
 
         case FORM_FIELD_TYPE_SUBMIT:
             return <SubmitButton {...props} />

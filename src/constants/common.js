@@ -21,3 +21,4 @@ export const APPBAR_LOGOUT_BUTTON_COLOR = 'white';
 
 export const SELECTED_LANG_NAME_IN_WINDOW = 'selected_lang';
 export const GOOGLE_MAP_API_KEY = 'REDACTED';
+export const MAP_BOX_API_KEY = 'REDACTED';
