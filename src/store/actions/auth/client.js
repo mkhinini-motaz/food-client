@@ -69,9 +69,9 @@ export function fetchClientProfile()  {
     }
 }
 
-export function updateClientProfile({ first_name, last_name, email, phone, phone_confirmation, address, password = null })  {
+export function updateClientProfile({ first_name, last_name, email, phone, phone_confirmation, password = null })  {
     return function(dispatch) {
-        let data = { first_name, last_name, email, phone, phone_confirmation, lat: address[0], lng: address[1] };
+        let data = { first_name, last_name, email, phone, phone_confirmation };
         if (password) {
             data.password = password;
         }

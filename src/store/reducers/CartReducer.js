@@ -1,12 +1,15 @@
 import {
     SET_CART_PRODUCT_TYPE_FIXED,
     SET_CART_PRODUCTS,
+    SET_CART_ADDRESS,
     PERSIST_REHYDRATE,
-    CREATE_CART_PRODUCT_WITH_ITEMS, DELETE_CART_PRODUCT_WITH_ITEMS
+    CREATE_CART_PRODUCT_WITH_ITEMS,
+    DELETE_CART_PRODUCT_WITH_ITEMS,
 } from '../actions';
 
 export const initialCartReducerState = {
     products: [ ],
+    address: {},
 };
 
 export default (state = initialCartReducerState, action) => {
@@ -45,7 +48,9 @@ export default (state = initialCartReducerState, action) => {
         return { ...state, products: cartProducts };
     }
 
-
+    if (action.type === SET_CART_ADDRESS) {
+        return { ...state, address: action.address };
+    }
 
     return state;
 };

@@ -3,7 +3,7 @@ import { connect } from  'react-redux'
 import { Typography } from '@material-ui/core';
 
 import { updateClientProfile } from '../../../store/actions'
-import { COLOR_MAIN, FORM_FIELD_TYPE_PHONE, FORM_FIELD_TYPE_PASSWORD, FORM_FIELD_TYPE_EMAIL, FORM_FIELD_GOOGLE_MAP, FORM_FIELD_TYPE_SUBMIT } from '../../../constants';
+import { COLOR_MAIN, FORM_FIELD_TYPE_PHONE, FORM_FIELD_TYPE_PASSWORD, FORM_FIELD_TYPE_EMAIL, FORM_FIELD_TYPE_SUBMIT } from '../../../constants';
 import Form from '../../../components/common/form/Form';
 import Translate from '../../../components/common/Translate';
 
@@ -30,11 +30,6 @@ class Profile extends React.Component {
                 label: <Translate value="form:phone:label" />,
             },
             {
-                name: 'address',
-                type: FORM_FIELD_GOOGLE_MAP,
-                label: <Translate value="form:address:label" />,
-            },
-            {
                 name: 'password',
                 type: FORM_FIELD_TYPE_PASSWORD,
                 label: <Translate value="form:password:label" />,
@@ -55,11 +50,11 @@ class Profile extends React.Component {
                 isLoading: clientProfileUpdateIsLoading,
             },
         ];
-    }
+    };
 
     render() {
         return (
-            <div className={'bg-white text-center px-5 pb-5 pt-3 my-4 mx-auto w-md-75 w-sm-100'}>
+            <div className={'bg-white text-center px-5 py-3 my-3 mx-auto w-md-75 w-sm-100'}>
                 <Typography variant="h2" component="h2" color="primary" align={this.props.selectedLangWriteFrom}>
                     <Translate value="common:profile" textOnly={true} />
                 </Typography>
