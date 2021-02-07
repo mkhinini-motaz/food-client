@@ -72,8 +72,8 @@ export default function Product(props) {
                 {/* display trash for product with options instead of quantity button */}
                 {! product.photo ? '' :
                     <ListItemText
-                        style={{ minWidth: '17%' }}
-                        primary={<QuantityActionButton
+                        style={{ minWidth: '22%' }}
+                        primary={product.type !== PRODUCT.TYPE_FIXED ? '' : <QuantityActionButton
                             key={productKey}
                             classes={{ root: quantityActionButtonFlexRowClassName }}
                             count={product.product_count}

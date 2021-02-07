@@ -49,7 +49,7 @@ export default (state = initialCartReducerState, action) => {
     }
 
     if (action.type === SET_CART_ADDRESS) {
-        return { ...state, address: action.address };
+        return { ...state, address: action.payload};
     }
 
     return state;
