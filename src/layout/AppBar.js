@@ -58,7 +58,7 @@ export default function AppBar(props) {
                 </Link>
             </MenuItem>
 
-            <MenuItem className="mx-1">
+            <MenuItem className="mx-2">
                 <I18nSelect />
             </MenuItem>
 

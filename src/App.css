@@ -138,7 +138,7 @@
     z-index: 95;
 }
 
-@media (min-width: 767.98px) {
+@media (max-width: 767.98px) {
     .MuiAppBar-root .MuiListItem-gutters {
         padding-left: 0;
         padding-right: 0;
