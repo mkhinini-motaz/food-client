@@ -1,13 +1,14 @@
 import React from 'react';
 import { List } from '@material-ui/core';
 
-import {BASE_BACKEND_URL, BOX_SHADOW_CSS_RULE, COLOR_MAIN, COMPONENT_SHOW_DELAY} from '../../constants';
+import {BASE_BACKEND_URL, BOX_SHADOW_CSS_RULE, COMPONENT_SHOW_DELAY, PRODUCT} from '../../constants';
 import Product from './Product';
 import MoneyFormatter from '../common/MoneyFormatter';
 import PromoCode from "./PromoCode";
 import Total from "./Total";
 import DeliveryCost from "./DeliveryCost";
 import SubmitOrder from "./SubmitOrder";
+import Map from "./Map";
 
 function productInfoForCartItem(product, productCartInfo) {
     return {
@@ -35,7 +36,7 @@ export default function ProductList(props) {
         }
 
         productCartItemComponents.push(<Product
-            key={'product-cart-item-' + product.id}
+            key={'product-cart-item-' + product.id + (product.type === PRODUCT.TYPE_WITH_OPTIONS ? '-' + Math.random() : '')}
             showDelay={showDelay}
             product={productInfoForCartItem(product, productCartInfo)}
             hideDivider={index === lastProductInCartIndex}
@@ -50,13 +51,12 @@ export default function ProductList(props) {
             <List className="bg-white mb-2" style={{ boxShadow: BOX_SHADOW_CSS_RULE }}>
                 {productCartItemComponents}
             </List>
-            <DeliveryCost showDelay={showDelay + COMPONENT_SHOW_DELAY} />
             <PromoCode showDelay={showDelay + COMPONENT_SHOW_DELAY * 2} />
+            <DeliveryCost showDelay={showDelay + COMPONENT_SHOW_DELAY} />
             <Total value={totalPrice} showDelay={showDelay + COMPONENT_SHOW_DELAY * 3} />
-            <div className={'bg-white my-2 py-2'} style={{ boxShadow: BOX_SHADOW_CSS_RULE }}>
-                Google map with client position
-            </div>
-            <SubmitOrder showDelay={showDelay + COMPONENT_SHOW_DELAY * 4} />
+            <Map showDelay={showDelay + COMPONENT_SHOW_DELAY * 4} />
+            <SubmitOrder showDelay={showDelay + COMPONENT_SHOW_DELAY * 5} />
+
         </div>
     );
 }

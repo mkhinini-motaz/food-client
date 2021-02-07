@@ -47,7 +47,7 @@ export default function AppBar(props) {
                 </Link>
             </MenuItem>
 
-            <MenuItem className="ml-auto mr-1">
+            <MenuItem className="ml-auto">
                 <Link to={clientIsAuthenticated ? '/profile' : '/login'} style={styles.menuItem}>
                     <Button variant="outlined" style={{ backgroundColor: APPBAR_LOGIN_BUTTON_BG_COLOR, color: APPBAR_LOGIN_BUTTON_COLOR }}>
                         <PersonIcon className="mr-sm-2" />
@@ -58,7 +58,7 @@ export default function AppBar(props) {
                 </Link>
             </MenuItem>
 
-            <MenuItem>
+            <MenuItem className="mx-1">
                 <I18nSelect />
             </MenuItem>
 

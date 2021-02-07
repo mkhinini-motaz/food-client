@@ -129,3 +129,18 @@
     box-shadow: 0 0 10px 5px rgba(209, 17, 17, 0.75);
 
 }
+
+.leaflet-pane {
+    z-index: 90;
+}
+
+.leaflet-top, .leaflet-bottom {
+    z-index: 95;
+}
+
+@media (min-width: 767.98px) {
+    .MuiAppBar-root .MuiListItem-gutters {
+        padding-left: 0;
+        padding-right: 0;
+    }
+}

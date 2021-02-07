@@ -1,6 +1,7 @@
 {
     "common:cancel": "Cancel",
     "common:confirm": "Confirm",
+    "common:save": "Save",
     "common:login": "Login",
     "common:logout": "Logout",
     "common:forgot-password?": "Forgot password ?",

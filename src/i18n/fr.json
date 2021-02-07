@@ -1,6 +1,7 @@
 {
     "common:cancel": "Annuler",
     "common:confirm": "Confirmer",
+    "common:save": "Enregistrer",
     "common:login": "S'authentifier",
     "common:logout": "Se déconnecter",
     "common:forgot-password?": "Mot de passe oublié ?",

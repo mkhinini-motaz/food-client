@@ -5,7 +5,7 @@ import { Avatar, Collapse, Divider, ListItem, ListItemText, ListItemAvatar, Typo
 import QuantityActionButton from '../common/QuantityActionButton';
 import Translate from "../common/Translate";
 import { setCartProductTypeFixed, showConfirmDialog } from '../../store/actions';
-import {PRODUCT} from "../../constants";
+import { PRODUCT } from "../../constants";
 
 export default function Product(props) {
     const dispatch = useDispatch();
@@ -15,6 +15,8 @@ export default function Product(props) {
     setTimeout(() => { setIsShown((previousIsShown) => true); }, 500 + props.showDelay);
     const flexRowClassName = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
     const quantityActionButtonFlexRowClassName = selectedLangWriteFrom === 'right' ? 'd-flex flex-row-reverse justify-content-end' : '';
+    const productKey = 'product-cart-item-' + product.id + '-quantity-action-button' +
+        (product.type === PRODUCT.TYPE_WITH_OPTIONS ? '-' + Math.random() : '');
 
     const quantityActionButtonOnClick = newValue => {
         if (product.type !== PRODUCT.TYPE_FIXED) {
@@ -43,7 +45,7 @@ export default function Product(props) {
                 primary={product.name}
                 className={'d-inline text-' + selectedLangWriteFrom + ' ' + flexRowClassName}
                 secondary={
-                    <div>
+                    <span>
                         <Typography
                             component="span"
                             variant="body2"
@@ -63,15 +65,16 @@ export default function Product(props) {
 
                             <span>{product.total}</span>
                         </Typography>
-                    </div>
+                    </span>
                 }
                 />
 
                 {/* display trash for product with options instead of quantity button */}
                 {! product.photo ? '' :
                     <ListItemText
+                        style={{ minWidth: '17%' }}
                         primary={<QuantityActionButton
-                            key={'product-cart-item-' + product.id + '-quantity-action-button'}
+                            key={productKey}
                             classes={{ root: quantityActionButtonFlexRowClassName }}
                             count={product.product_count}
                             hideCount
