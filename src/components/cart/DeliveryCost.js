@@ -8,7 +8,7 @@ export default function DeliveryCost(props) {
 
     return (
         <Collapse in={isShown}>
-            <div className={props.className + ' bg-white my-2 py-2 text-left'} style={{ paddingLeft: '70px', boxShadow: BOX_SHADOW_CSS_RULE }}>
+            <div className={props.className + ' bg-white my-2 p-3 text-left'} style={{ boxShadow: BOX_SHADOW_CSS_RULE }}>
                 2,000 dinar livraison
             </div>
         </Collapse>

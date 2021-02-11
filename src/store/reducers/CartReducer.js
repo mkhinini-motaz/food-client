@@ -5,11 +5,15 @@ import {
     PERSIST_REHYDRATE,
     CREATE_CART_PRODUCT_WITH_ITEMS,
     DELETE_CART_PRODUCT_WITH_ITEMS,
+    SET_CART_PROMO_CODE,
+    SET_CART_PROMO_CODE_IS_LOADING,
 } from '../actions';
 
 export const initialCartReducerState = {
     products: [ ],
     address: {},
+    promoCode: null,
+    promoCodeIsLoading: false,
 };
 
 export default (state = initialCartReducerState, action) => {
@@ -50,6 +54,14 @@ export default (state = initialCartReducerState, action) => {
 
     if (action.type === SET_CART_ADDRESS) {
         return { ...state, address: action.payload};
+    }
+
+    if (action.type === SET_CART_PROMO_CODE) {
+        return { ...state, promoCode: action.payload};
+    }
+
+    if (action.type === SET_CART_PROMO_CODE_IS_LOADING) {
+        return { ...state, promoCodeIsLoading: action.payload};
     }
 
     return state;

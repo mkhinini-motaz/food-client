@@ -14,7 +14,7 @@ export default function SubmitOrder(props) {
 
     return (
         <Collapse in={isShown}>
-            <div className={props.className + ' bg-white my-2 py-2'} style={{ paddingLeft: '70px', boxShadow: BOX_SHADOW_CSS_RULE }}>
+            <div className={props.className + ' bg-white my-2 p-3'} style={{ boxShadow: BOX_SHADOW_CSS_RULE }}>
                 <Typography
                     component="span"
                     variant="body1"

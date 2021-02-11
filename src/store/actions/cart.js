@@ -1,4 +1,13 @@
-import { SET_CART_PRODUCT_TYPE_FIXED, CREATE_CART_PRODUCT_WITH_ITEMS, SET_CART_PRODUCTS, SET_CART_ADDRESS } from './types';
+import {
+    SET_CART_PRODUCT_TYPE_FIXED,
+    CREATE_CART_PRODUCT_WITH_ITEMS,
+    SET_CART_PRODUCTS,
+    SET_CART_ADDRESS,
+    SET_CART_PROMO_CODE,
+    SET_CART_PROMO_CODE_IS_LOADING,
+} from './types';
+import { BASE_CLIENT_API_URL } from "../../constants";
+import axios from "axios";
 
 export function setCartProductTypeFixed({ product_id, product_count }) {
     return { type: SET_CART_PRODUCT_TYPE_FIXED, payload: { product_id, product_count } };
@@ -14,4 +23,28 @@ export function setCartProducts(productInfos) {
 
 export function setCartAddress(address) {
     return { type: SET_CART_ADDRESS, payload: address };
+}
+
+export function setCartPromoCode(promoCode) {
+    return { type: SET_CART_PROMO_CODE, payload: promoCode };
+}
+
+export function setCartPromoCodeIsLoading(status) {
+    return { type: SET_CART_PROMO_CODE_IS_LOADING, payload: status };
+}
+
+export function getPromoCode(code) {
+    return function(dispatch) {
+        dispatch(setCartPromoCodeIsLoading(true));
+
+        const url = BASE_CLIENT_API_URL + 'promo-code/' + code;
+        axios.get(url)
+            .then(response => {
+                dispatch(setCartPromoCode(response.data.data));
+                dispatch(setCartPromoCodeIsLoading(false));
+            })
+            .catch(error => {
+                dispatch(setCartPromoCodeIsLoading(false));
+            })
+    }
 }
