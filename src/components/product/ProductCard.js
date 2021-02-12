@@ -8,6 +8,7 @@ import MoneyFormatter from "../common/MoneyFormatter";
 import { setCartProductTypeFixed } from '../../store/actions'
 import { BASE_BACKEND_URL, PRODUCT } from '../../constants'
 import {showProductCreateDialog, showProductDeleteDialog} from "../../store/actions/productDialog";
+import TranslateField from "../common/TranslateField";
 
 export default function ProductCard(props) {
     const dispatch = useDispatch();
@@ -62,7 +63,7 @@ export default function ProductCard(props) {
     ];
     return (
         <Card
-            title={product.name}
+            title={<TranslateField value={product} field="name" />}
             image={BASE_BACKEND_URL + product.photo}
             actions={actions}
             showDelay={props.showDelay}
@@ -72,7 +73,7 @@ export default function ProductCard(props) {
             style={{backgroundColor: "#f5952f"}}
         >
             <Typography variant="body1" color="textSecondary" component="p">
-                {product.description}
+                <TranslateField value={product} field="description" />
             </Typography>
         </Card>
     );
