@@ -44,7 +44,6 @@ export default function AppBar(props) {
             <MenuItem className="mx-1">
                 <Link to="/" style={styles.menuItem}>
                     <img width="50px" height="50px" src="/img/ghost1.svg" />
-                    <img width="50px" height="50px" src="/img/ghost2.svg" />
                 </Link>
             </MenuItem>
 
