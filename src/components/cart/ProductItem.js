@@ -5,6 +5,8 @@ import { Typography, Checkbox } from '@material-ui/core';
 
 import {BASE_BACKEND_URL, COLOR_RED} from "../../constants";
 import Grow from "@material-ui/core/Grow/Grow";
+import TranslateField from "../common/TranslateField";
+import {useSelector} from "react-redux";
 
 const useStyles = makeStyles({
     root: {
@@ -27,20 +29,23 @@ export default function ProductItem(props) {
     const [ isShown, setIsShown ] = React.useState(false);
     setTimeout(() => { setIsShown((previousIsShown) => true); }, 500 + props.showDelay);
 
+    const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
+    const writeFromCssRule      = selectedLangWriteFrom === 'right' ? 'flex-row-reverse' : '';
+
     return (
         <Grow in={isShown}>
-            <div className="my-2 mx-2 row">
+            <div className={writeFromCssRule + ' my-2 mx-2 row'}>
                 <div className="col-4 mb-2">
-                    <img className="w-100 rounded" style={{ height: '130px' }} src={BASE_BACKEND_URL + props.productItem.photo} alt={props.productItem.name} />
+                    <img className="w-100 rounded" style={{ height: '130px' }} src={BASE_BACKEND_URL + props.productItem.photo} alt={props.productItem.id} />
                 </div>
                 <div className="col-7 p-2">
                     <div>
                         <Typography variant="h6" component="h4" color="primary">
-                            {props.productItem.name}
+                            <TranslateField value={props.productItem} field="name" />
                         </Typography>
                     </div>
                     <div>
-                        {props.productItem.description}
+                        <TranslateField value={props.productItem} field="description" />
                     </div>
                 </div>
                 <div className="col-1 px-0">

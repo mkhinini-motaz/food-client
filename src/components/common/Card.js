@@ -14,11 +14,11 @@ const useStyles = makeStyles({
     },
     media: {
       height: 180,
-      backgroundSize: 'contain'
+      backgroundSize: 'cover'
     },
     cardActionArea: {
         height: 400,
-    }
+    },
   });
 
 export default function Card(props) {
