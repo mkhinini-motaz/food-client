@@ -8,6 +8,6 @@ export default function TranslateField(props) {
     }
     const fieldTranslations = props.value[props.field];
     return (<span>
-        {fieldTranslations[selectedLang] || Object.values(fieldTranslations)[0]}
+        {fieldTranslations[selectedLang] || fieldTranslations[Object.keys(fieldTranslations)[0]]}
     </span>);
 }
