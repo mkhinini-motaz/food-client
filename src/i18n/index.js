@@ -41,3 +41,28 @@ export function translate(translationKey, languageCode, textOnly = false) {
     }
     return <span className={'translated_' + languageCode}>{translatedValue}</span>;
 }
+
+/**
+ * @see {i18n folder} function requires a translations object,
+ *
+ * @param {object} object
+ * @param {string} field
+ * @param {string} languageCode
+ * @param {bool}   textOnly
+ *
+ * @returns {string}
+ */
+export function translateField(object, field, languageCode, textOnly = false) {
+    if (! object || ! field) {
+        return '';
+    }
+
+    const fieldTranslations = object[field];
+    if (textOnly) {
+        return fieldTranslations[languageCode] || fieldTranslations[Object.keys(fieldTranslations)[0]];
+    }
+
+    return (<span className={'translated_' + languageCode}>
+        {fieldTranslations[languageCode] || fieldTranslations[Object.keys(fieldTranslations)[0]]}
+    </span>);
+}

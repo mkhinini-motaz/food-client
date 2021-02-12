@@ -6,17 +6,22 @@ import QuantityActionButton from '../common/QuantityActionButton';
 import Translate from "../common/Translate";
 import { setCartProductTypeFixed, showConfirmDialog } from '../../store/actions';
 import { PRODUCT } from "../../constants";
+import TranslateField from "../common/TranslateField";
+import {translateField} from "../../i18n";
 
 export default function Product(props) {
     const dispatch = useDispatch();
     const { product, hideDivider } = props;
     const [ isShown, setIsShown ] = React.useState(false);
+    const selectedLang = useSelector(state => state.I18nReducer.selectedLang);
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
     setTimeout(() => { setIsShown((previousIsShown) => true); }, 500 + props.showDelay);
     const flexRowClassName = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
     const quantityActionButtonFlexRowClassName = selectedLangWriteFrom === 'right' ? 'd-flex flex-row-reverse justify-content-end' : '';
     const productKey = 'product-cart-item-' + product.id + '-quantity-action-button' +
         (product.type === PRODUCT.TYPE_WITH_OPTIONS ? '-' + Math.random() : '');
+
+console.log('aaaa : ',product.productItems.map(element => <TranslateField value={element} field="name" textOnly />))
 
     const quantityActionButtonOnClick = newValue => {
         if (product.type !== PRODUCT.TYPE_FIXED) {
@@ -42,7 +47,7 @@ export default function Product(props) {
                     {!product.photo ? <span></span> : <Avatar alt="product" src={product.photo} />}
                 </ListItemAvatar>
                 <ListItemText
-                primary={product.name}
+                primary={<TranslateField value={product} field="name" />}
                 className={'d-inline text-' + selectedLangWriteFrom + ' ' + flexRowClassName}
                 secondary={
                     <span>
@@ -52,7 +57,7 @@ export default function Product(props) {
                             color="textPrimary"
                             className={'d-flex ' + flexRowClassName}
                         >
-                            <span>{product.productItems.map(element => element.name).join(', ')}</span>
+                            <span>{product.productItems.map(element => translateField(element, 'name', selectedLang, true)).join(', ')}</span>
                         </Typography>
                         <Typography
                             component="span"
