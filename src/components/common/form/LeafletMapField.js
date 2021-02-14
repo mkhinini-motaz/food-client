@@ -13,7 +13,7 @@ const zoom = 13;
 
 export default function LeafletMapField(props) {
     return (
-        <MapContainer onClick={(event) => console.log('map click : ', event)} center={center} zoom={zoom} style={{ height: '200px', width: '100%' }}>
+        <MapContainer onClick={(event) => console.log('map click : ', event)} center={center} zoom={zoom} style={{ height: '300px', width: '100%' }}>
             <TileLayer
                 attribution='&copy; <a href="http://osm.org/copyright">OpenStreetMap</a> contributors'
                 url={'https://api.mapbox.com/styles/v1/mapbox/streets-v11/tiles/{z}/{x}/{y}?access_token=' + MAP_BOX_API_KEY}
