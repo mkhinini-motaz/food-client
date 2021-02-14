@@ -21,6 +21,7 @@
     "form:total:label": "Total",
 
     "cart:promo_code:label": "Code promo",
+    "cart:delivery:label": "Livraison",
     "cart:order:submit": "Valider commande",
 
     "lang:fr": "Français",

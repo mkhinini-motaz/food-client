@@ -21,6 +21,7 @@
     "form:total:label": "Total",
 
     "cart:promo_code:label": "Promo Code",
+    "cart:delivery:label": "Delivery",
     "cart:order:submit": "Submit order",
 
     "lang:fr": "French",

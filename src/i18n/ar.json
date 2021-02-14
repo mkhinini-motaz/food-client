@@ -21,6 +21,7 @@
     "form:total:label": "المجموع",
 
     "cart:promo_code:label": "برومو كود",
+    "cart:delivery:label": "توصيل",
     "cart:order:submit": "تأكيد الطلب",
 
     "lang:fr": "فرنسية",
