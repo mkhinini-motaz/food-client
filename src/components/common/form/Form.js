@@ -12,7 +12,12 @@ export default function Form(props) {
                 key={'form-field-' + fieldDescription.name + '-' + fieldDescription.type}
                 {...fieldDescription}
                 value={value[fieldDescription.name]}
-                onChange={(event) => setValue({...value, [fieldDescription.name]: event.target.value}) }
+                onChange={(event) => {
+                    setValue({...value, [fieldDescription.name]: event.target.value});
+                    if (typeof props.onChange === 'function') {
+                        props.onChange({...value, [fieldDescription.name]: event.target.value});
+                    }
+                }}
             />
         );
     }
@@ -23,7 +28,9 @@ export default function Form(props) {
             key={'form-' + props.fieldDescriptions.length}
             onSubmit={(event) => {
                 event.preventDefault();
-                props.onSubmit(value);
+                if (typeof props.onSubmit === 'function') {
+                    props.onSubmit(value);
+                }
                 return false;
             }}
         >

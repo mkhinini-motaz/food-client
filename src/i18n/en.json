@@ -20,6 +20,7 @@
     "form:password_confirmation:label": "Password confirmation",
     "form:total:label": "Total",
 
+    "cart:promo_code:label": "Promo Code",
     "cart:order:submit": "Submit order",
 
     "lang:fr": "French",

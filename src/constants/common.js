@@ -10,6 +10,7 @@ export const LOCAL_PHONE_MASK = '+ (216) 99 999 999';
 export const LOCAL_CURRENCY = 'TND';
 
 export const COMPONENT_SHOW_DELAY = 200;
+export const CART_PROMO_CODE_CHANGE_TIMEOUT_DELAY = 2000;
 export const COLOR_MAIN = '#d11111';
 //export const BOX_SHADOW_CSS_RULE = 'rgba(209, 17, 17, 0.75)';
 export const BOX_SHADOW_CSS_RULE = '0 0 10px 2px white';

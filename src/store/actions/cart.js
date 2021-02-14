@@ -35,15 +35,17 @@ export function setCartPromoCodeIsLoading(status) {
 
 export function getPromoCode(code) {
     return function(dispatch) {
+        dispatch(setCartPromoCode(null));
         dispatch(setCartPromoCodeIsLoading(true));
 
-        const url = BASE_CLIENT_API_URL + 'promo-code/' + code;
+        const url = BASE_CLIENT_API_URL + '/promo-code/' + code;
         axios.get(url)
             .then(response => {
                 dispatch(setCartPromoCode(response.data.data));
                 dispatch(setCartPromoCodeIsLoading(false));
             })
             .catch(error => {
+                dispatch(setCartPromoCode(null));
                 dispatch(setCartPromoCodeIsLoading(false));
             })
     }

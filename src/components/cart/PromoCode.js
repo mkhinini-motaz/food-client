@@ -1,32 +1,63 @@
 import React from 'react';
 import { useSelector, useDispatch } from "react-redux";
 import { Collapse } from '@material-ui/core';
+import DoneIcon from '@material-ui/icons/Done';
 
-import TextField from "../common/form/TextField";
 import Translate from "../common/Translate";
 import Loader from "../common/Loader";
-import { BOX_SHADOW_CSS_RULE } from "../../constants";
+import { BOX_SHADOW_CSS_RULE, CART_PROMO_CODE_CHANGE_TIMEOUT_DELAY } from "../../constants";
+import {getPromoCode} from "../../store/actions";
+import Form from "../common/form/Form";
 
 export default function PromoCode(props) {
     const dispatch = useDispatch();
+    const [ timeoutId, setTimeoutId ] = React.useState(0);
     const [ isShown, setIsShown ] = React.useState(false);
-    setTimeout(() => { setIsShown((previousIsShown) => true); }, 500 + props.showDelay);
     const promoCodeIsLoading = useSelector(state => state.CartReducer.promoCodeIsLoading);
+    const promoCode = useSelector(state => state.CartReducer.promoCode);
+    const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
+    setTimeout(() => { setIsShown((previousIsShown) => true); }, 500 + props.showDelay);
+    const flexRowClassName = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
+    const formDescription = [
+        {
+            name: 'code',
+            label: <Translate value="cart:promo_code:label" />,
+            required: false,
+        }
+    ];
+
+    setTimeout(() => { setIsShown(previousIsShown => true); }, 500 + props.showDelay);
+
+    const onChange = (newValue) => {
+        setTimeoutId(previousTimeoutId => {
+            clearTimeout(previousTimeoutId);
+            return setTimeout(
+                () => dispatch(getPromoCode(newValue.code)),
+                CART_PROMO_CODE_CHANGE_TIMEOUT_DELAY
+            );
+        });
+    };
 
     return (
         <Collapse in={isShown}>
-            <div className={props.className + ' row mx-0 bg-white my-2 py-2 text-left'} style={{ boxShadow: BOX_SHADOW_CSS_RULE }}>
-                <div className="col-10" >
-                    <TextField
-                        name="first_name"
-                        required={false}
-                        label={<Translate value="cart:promo_code:label" />}
-                        onChange={value => console.log('promo code value : ', value)}
+            <div className={props.className + ' ' + flexRowClassName + ' row mx-0 bg-white my-2 py-2 text-left'}
+                 style={{ boxShadow: BOX_SHADOW_CSS_RULE }}
+            >
+                <div className="col-11" >
+                    <Form
+                        initialValue={promoCode}
+                        fieldDescriptions={formDescription}
+                        onChange={onChange}
                     />
                 </div>
                 {! promoCodeIsLoading ? '' :
-                    <div className="col-2 mt-3">
+                    <div className="col-1 mt-3">
                         <Loader size={25} />
+                    </div>
+                }
+                {! promoCode || promoCodeIsLoading ? '' :
+                    <div className="col-1 mt-3">
+                        <DoneIcon color="primary" />
                     </div>
                 }
             </div>

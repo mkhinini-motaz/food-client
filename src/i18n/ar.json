@@ -20,6 +20,7 @@
     "form:password_confirmation:label": "تأكيد كلمة السر",
     "form:total:label": "المجموع",
 
+    "cart:promo_code:label": "برومو كود",
     "cart:order:submit": "تأكيد الطلب",
 
     "lang:fr": "فرنسية",
