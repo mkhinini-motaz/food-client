@@ -11,6 +11,7 @@ export default function Total(props) {
     const promoCode = useSelector(state => state.CartReducer.promoCode);
     const [ isShown, setIsShown ] = React.useState(false);
     const flexRowClassName = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
+
     setTimeout(() => { setIsShown((previousIsShown) => true); }, 500 + props.showDelay);
     let total = props.value - (promoCode ? promoCode.reduction_amount : 0) + 2000;
     if (total <= 0) {

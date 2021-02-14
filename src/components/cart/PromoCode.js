@@ -18,6 +18,7 @@ export default function PromoCode(props) {
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
     setTimeout(() => { setIsShown((previousIsShown) => true); }, 500 + props.showDelay);
     const flexRowClassName = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
+    const checkIconClassName = selectedLangWriteFrom === 'right' ? 'mr-auto ml-2' : '';
     const formDescription = [
         {
             name: 'code',
@@ -43,7 +44,7 @@ export default function PromoCode(props) {
             <div className={props.className + ' ' + flexRowClassName + ' row mx-0 bg-white my-2 py-2 text-left'}
                  style={{ boxShadow: BOX_SHADOW_CSS_RULE }}
             >
-                <div className="col-11" >
+                <div className="col-10" >
                     <Form
                         initialValue={promoCode}
                         fieldDescriptions={formDescription}
@@ -56,7 +57,7 @@ export default function PromoCode(props) {
                     </div>
                 }
                 {! promoCode || promoCodeIsLoading ? '' :
-                    <div className="col-1 mt-3 px-0">
+                    <div className={checkIconClassName + ' col-1 mt-3'}>
                         <DoneIcon color="primary" style={{ width: 35, height: 35 }}/>
                     </div>
                 }
