@@ -44,11 +44,13 @@ export default (state = initialCartReducerState, action) => {
     }
 
     if (action.type === CREATE_CART_PRODUCT_WITH_ITEMS) {
+        action.payload.id_in_cart = action.payload.product_id + '_' + Date.now();
         return { ...state, products: [ ...state.products, action.payload ] };
     }
 
     if (action.type === DELETE_CART_PRODUCT_WITH_ITEMS) {
-        const cartProducts = cartProducts.filter(productInfo => productInfo.product_count > 0);
+        // TODO: test
+        const cartProducts = cartProducts.filter(productInfo => productInfo.id_in_cart === action.payload);
         return { ...state, products: cartProducts };
     }
 

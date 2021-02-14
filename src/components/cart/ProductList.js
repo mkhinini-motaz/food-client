@@ -36,7 +36,7 @@ export default function ProductList(props) {
         }
 
         productCartItemComponents.push(<Product
-            key={'product-cart-item-' + product.id + (product.type === PRODUCT.TYPE_WITH_OPTIONS ? '-' + Math.random() : '')}
+            key={'product-cart-item-' + product.id + (product.type === PRODUCT.TYPE_WITH_OPTIONS ? '-' + product.id_in_cart : '')}
             showDelay={showDelay}
             product={productInfoForCartItem(product, productCartInfo)}
             hideDivider={index === lastProductInCartIndex}

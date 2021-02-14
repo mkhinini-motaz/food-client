@@ -12,7 +12,6 @@ export default function Total(props) {
     const [ isShown, setIsShown ] = React.useState(false);
     const flexRowClassName = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
     setTimeout(() => { setIsShown((previousIsShown) => true); }, 500 + props.showDelay);
-console.log({promoCode})
     return (
         <Collapse in={isShown}>
             <div className={props.className + ' bg-white my-2 p-3'} style={{ boxShadow: BOX_SHADOW_CSS_RULE }}>
