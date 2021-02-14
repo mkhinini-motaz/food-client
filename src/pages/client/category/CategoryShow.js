@@ -33,7 +33,7 @@ return 'no data'; // TODO: implement
 
     render() {
         return (
-            <div className={'text-center my-5'}>
+            <div className={'text-center'}>
                 {this.renderContent()}
             </div>
         );
