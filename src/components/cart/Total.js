@@ -12,7 +12,7 @@ export default function Total(props) {
     const [ isShown, setIsShown ] = React.useState(false);
     const flexRowClassName = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
     setTimeout(() => { setIsShown((previousIsShown) => true); }, 500 + props.showDelay);
-    let total = props.value - promoCode.reduction_amount + 2000;
+    let total = props.value - (promoCode ? promoCode.reduction_amount : 0) + 2000;
     if (total <= 0) {
         total = 0;
     }
@@ -58,7 +58,7 @@ export default function Total(props) {
                             style={{ color: COLOR_MAIN }}
                             className={'d-flex ' + flexRowClassName}
                         >
-                            - <MoneyFormatter value={promoCode.reduction_amount} />
+                            - <MoneyFormatter value={(promoCode ? promoCode.reduction_amount : 0)} />
                             <span className="mx-2"></span>
                             <Translate value="cart:promo_code:label" />
                         </Typography>
