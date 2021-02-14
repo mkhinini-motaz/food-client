@@ -5,7 +5,7 @@ import {BASE_BACKEND_URL, BOX_SHADOW_CSS_RULE, COMPONENT_SHOW_DELAY, PRODUCT} fr
 import Product from './Product';
 import MoneyFormatter from '../common/MoneyFormatter';
 import PromoCode from "./PromoCode";
-import DeliveryCost from "./DeliveryCost";
+import Total from "./Total";
 import SubmitOrder from "./SubmitOrder";
 import Map from "./Map";
 
@@ -51,7 +51,7 @@ export default function ProductList(props) {
                 {productCartItemComponents}
             </List>
             <PromoCode showDelay={showDelay + COMPONENT_SHOW_DELAY * 2} />
-            <DeliveryCost showDelay={showDelay + COMPONENT_SHOW_DELAY * 3} />
+            <Total value={totalPrice} showDelay={showDelay + COMPONENT_SHOW_DELAY * 3} />
             <Map showDelay={showDelay + COMPONENT_SHOW_DELAY * 4} />
             <SubmitOrder showDelay={showDelay + COMPONENT_SHOW_DELAY * 5} />
 
