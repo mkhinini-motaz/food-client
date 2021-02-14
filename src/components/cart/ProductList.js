@@ -52,10 +52,10 @@ export default function ProductList(props) {
                 {productCartItemComponents}
             </List>
             <PromoCode showDelay={showDelay + COMPONENT_SHOW_DELAY * 2} />
-            <DeliveryCost showDelay={showDelay + COMPONENT_SHOW_DELAY} />
-            <Total value={totalPrice} showDelay={showDelay + COMPONENT_SHOW_DELAY * 3} />
-            <Map showDelay={showDelay + COMPONENT_SHOW_DELAY * 4} />
-            <SubmitOrder showDelay={showDelay + COMPONENT_SHOW_DELAY * 5} />
+            <DeliveryCost showDelay={showDelay + COMPONENT_SHOW_DELAY * 3} />
+            <Total value={totalPrice} showDelay={showDelay + COMPONENT_SHOW_DELAY * 4} />
+            <Map showDelay={showDelay + COMPONENT_SHOW_DELAY * 5} />
+            <SubmitOrder showDelay={showDelay + COMPONENT_SHOW_DELAY * 6} />
 
         </div>
     );

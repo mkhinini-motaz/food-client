@@ -21,8 +21,6 @@ export default function Product(props) {
     const productKey = 'product-cart-item-' + product.id + '-quantity-action-button' +
         (product.type === PRODUCT.TYPE_WITH_OPTIONS ? '-' + Math.random() : '');
 
-console.log('aaaa : ',product.productItems.map(element => <TranslateField value={element} field="name" textOnly />))
-
     const quantityActionButtonOnClick = newValue => {
         if (product.type !== PRODUCT.TYPE_FIXED) {
             return;
