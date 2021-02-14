@@ -50,7 +50,7 @@ console.log({promoCode})
                              color="textPrimary"
                              className={'d-flex ' + flexRowClassName}
                          >
-                        <MoneyFormatter value={props.value - promoCode.reduction_amount} />
+                        <MoneyFormatter value={props.value < promoCode.reduction_amount ? 0 : props.value - promoCode.reduction_amount} />
                     </Typography>
                     </span>
                 }
