@@ -21,6 +21,7 @@
     "form:total:label": "المجموع",
 
     "cart:promo_code:label": "برومو كود",
+    "cart:promo_code:free_delivery": "توصيل مجاني مع البرومو كود",
     "cart:delivery:label": "توصيل",
     "cart:order:submit": "تأكيد الطلب",
 

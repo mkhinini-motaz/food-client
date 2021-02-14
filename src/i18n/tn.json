@@ -21,6 +21,7 @@
     "form:total:label": "Total",
 
     "cart:promo_code:label": "Code promo",
+    "cart:promo_code:free_delivery": "Livraison gratuit bil code promo",
     "cart:delivery:label": "Livraison",
     "cart:order:submit": "3addi commande",
 

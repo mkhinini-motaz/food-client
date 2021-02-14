@@ -51,6 +51,12 @@
 .w_20 {
     width: 20% !important;
 }
+.w_15 {
+    width: 15% !important;
+}
+.w_85 {
+    width: 85% !important;
+}
 
 .word_break_break_word {
     word-break: break-word;
