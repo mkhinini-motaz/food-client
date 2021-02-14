@@ -9,22 +9,26 @@ export default function Pagination(props) {
     const flexRowClassName = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
 
     return (
-        <div>
-            <MuiPagination
-                key={'category-show-product-card-pagination'}
-                className={'w_fit text-center mx-auto '}
-                classes={{ ul: flexRowClassName }}
-                page={props.currentPage}
-                count={props.lastPage}
-                renderItem={(props) => <PaginationItem {...props} selectedLangWriteFrom={selectedLangWriteFrom} />}
-                onChange={(event, page) => {
-                    if (page !== props.currentPage) {
-                        props.onChange(event, page)
-                    }
-                }}
-            />
+        <div className="my-2">
+            {props.lastPage === 1 ? '' :
+                <div>
+                    <MuiPagination
+                        key={'category-show-product-card-pagination'}
+                        className={'w_fit text-center mx-auto '}
+                        classes={{ ul: flexRowClassName }}
+                        page={props.currentPage}
+                        count={props.lastPage}
+                        renderItem={(props) => <PaginationItem {...props} selectedLangWriteFrom={selectedLangWriteFrom} />}
+                        onChange={(event, page) => {
+                            if (page !== props.currentPage) {
+                                props.onChange(event, page)
+                            }
+                        }}
+                    />
 
-            <MuiPaginationItem style={{ display: 'none', visibility: 'hidden' }} />
+                    <MuiPaginationItem style={{ display: 'none', visibility: 'hidden' }} />
+                </div>
+            }
         </div>
 
     );
