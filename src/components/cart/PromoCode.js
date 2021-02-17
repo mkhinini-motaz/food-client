@@ -20,6 +20,7 @@ export default function PromoCode(props) {
     const flexRowClassName = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
     const textAlignClassName = selectedLangWriteFrom === 'right' ? 'text-right' : '';
     const checkIconClassName = selectedLangWriteFrom === 'right' ? 'mr-auto ml-2' : '';
+    const iconStyle = selectedLangWriteFrom === 'right' ? { marginRight: '-40px' } : { marginLeft: '-40px' };
     const formDescription = [
         {
             name: 'code',
@@ -51,11 +52,11 @@ export default function PromoCode(props) {
                             <div className="w_15 text-center">
                                 <img width="40px" height="40px" src="/img/ghost1.svg" />
                             </div>
-                            <div className="w_85 pl-1">
+                            <div className="w_85 px-1">
                                 <Typography variant="body1" color="textSecondary" component="span">
                                     <Translate value="cart:promo_code:free_delivery" />
                                 </Typography>
-                                <div className="text-center" style={{ marginLeft: '-40px' }}>
+                                <div className="text-center" style={iconStyle}>
                                     <Typography variant="h6" component="h4" color="primary">
                                         ghostchef
                                     </Typography>
