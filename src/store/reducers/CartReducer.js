@@ -49,8 +49,7 @@ export default (state = initialCartReducerState, action) => {
     }
 
     if (action.type === DELETE_CART_PRODUCT_WITH_ITEMS) {
-        // TODO: test
-        const cartProducts = cartProducts.filter(productInfo => productInfo.id_in_cart === action.payload);
+        const cartProducts = state.products.filter(productInfo => productInfo.id_in_cart !== action.payload);
         return { ...state, products: cartProducts };
     }
 

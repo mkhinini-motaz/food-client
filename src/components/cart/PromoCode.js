@@ -78,7 +78,7 @@ export default function PromoCode(props) {
                 }
                 {! promoCode || promoCodeIsLoading ? '' :
                     <div className={checkIconClassName + ' col-1 mt-3'}>
-                        <DoneIcon color="primary" style={{ width: 35, height: 35 }}/>
+                        <DoneIcon color="primary" fontSize="large" />
                     </div>
                 }
             </div>

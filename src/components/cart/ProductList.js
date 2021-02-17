@@ -12,6 +12,7 @@ import Map from "./Map";
 function productInfoForCartItem(product, productCartInfo) {
     return {
         id: product.id,
+        id_in_cart: productCartInfo.id_in_cart,
         name: product.name,
         type: product.type,
         product_count: productCartInfo.product_count,
