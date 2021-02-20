@@ -19,7 +19,7 @@ export default function PromoCode(props) {
     setTimeout(() => { setIsShown((previousIsShown) => true); }, 500 + props.showDelay);
     const flexRowClassName = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
     const textAlignClassName = selectedLangWriteFrom === 'right' ? 'text-right' : '';
-    const checkIconClassName = selectedLangWriteFrom === 'right' ? 'mr-auto ml-2' : '';
+    const checkIconClassName = selectedLangWriteFrom === 'right' ? 'mr-auto ml-2' : 'pl-0';
     const iconStyle = selectedLangWriteFrom === 'right' ? { marginRight: '-40px' } : { marginLeft: '-40px' };
     const formDescription = [
         {
@@ -46,6 +46,25 @@ export default function PromoCode(props) {
             <div className={props.className + ' ' + flexRowClassName + ' row mx-0 bg-white my-2 py-2 text-left'}
                  style={{ boxShadow: BOX_SHADOW_CSS_RULE }}
             >
+                <div className="col-12" >
+                    <div className="mx-3 my-2 p-2 " style={{ backgroundColor: "rgb(22, 158, 31, 0.8)" }} >
+                        <div className={'d-flex ' + flexRowClassName + ' ' + textAlignClassName}>
+                            <div className="w_15 mx-1 text-center">
+                                <img width="40px" height="40px" src="/img/ghost1.svg" />
+                            </div>
+                            <div className="w_85 px-1">
+                                <Typography variant="body1" color="textSecondary" component="span">
+                                    <Translate value="cart:promo_code:free_delivery" />
+                                </Typography>
+                                <div className="text-center" style={iconStyle}>
+                                    <Typography variant="h6" component="h4" color="primary">
+                                        ghostchef
+                                    </Typography>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 <div className="col-10" >
                     <Form
                         initialValue={promoCode}
