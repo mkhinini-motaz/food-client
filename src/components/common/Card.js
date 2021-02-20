@@ -13,12 +13,13 @@ export default function Card(props) {
             margin: 10,
             display: 'inline-block',
             boxShadow: BOX_SHADOW_CSS_RULE,
+            borderRadius: '5%',
         },
         media: {
             height: '59%',
             background: 'linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.4)), url(' + props.image + ');',
             backgroundSize: 'cover',
-            marginBottom: 0,
+            borderRadius: '5%',
         },
         title: {
             color: 'white',
