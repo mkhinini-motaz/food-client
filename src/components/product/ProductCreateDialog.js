@@ -5,6 +5,7 @@ import { Button, Dialog, DialogActions, DialogContent, DialogTitle, Typography }
 import Translate from '../common/Translate';
 import ProductItemCategories from "../cart/ProductItemCategories";
 import { setCartProductTypeWithOptions, hideProductCreateDialog } from "../../store/actions";
+import TranslateField from "../common/TranslateField";
 
 export default function ProductCreateDialog(props) {
     const dispatch = useDispatch();
@@ -23,7 +24,7 @@ export default function ProductCreateDialog(props) {
         >
             <DialogTitle className={textAlign}>
                 <Typography variant="h4" component="span" color="primary">
-                    <Translate value="product:choose:items"/>
+                    <TranslateField value={product} field="name" />
                 </Typography>
             </DialogTitle>
 
