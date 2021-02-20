@@ -5,7 +5,7 @@ import { useSelector } from "react-redux";
 import { Typography, Checkbox } from '@material-ui/core';
 import Grow from "@material-ui/core/Grow/Grow";
 
-import {BASE_BACKEND_URL, COLOR_MAIN, COLOR_RED, IMAGE_WITH_TEXT_TINT} from "../../constants";
+import {BASE_BACKEND_URL, COLOR_PRIMARY, COLOR_SECONDARY, IMAGE_WITH_TEXT_TINT} from "../../constants";
 import TranslateField from "../common/TranslateField";
 
 export default function ProductItem(props) {
@@ -42,7 +42,7 @@ export default function ProductItem(props) {
             borderRadius: 3,
             width: 40,
             height: 40,
-            color: COLOR_RED,
+            color: COLOR_SECONDARY,
             '$root.Mui-focusVisible &': {
                 outline: '2px auto rgba(19,124,189,.6)',
                 outlineOffset: 2,
@@ -70,7 +70,7 @@ export default function ProductItem(props) {
                         style={{ transform: "scale(1.2)" }}
                         className={classes.checkbox}
                         checked={props.isSelected}
-                        iconStyle={{ fill: COLOR_MAIN }}
+                        iconStyle={{ fill: COLOR_PRIMARY }}
                     />
                 </div>
             </div>

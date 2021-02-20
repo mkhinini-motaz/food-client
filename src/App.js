@@ -4,7 +4,7 @@ import 'bootstrap/dist/css/bootstrap.css';
 import { MuiThemeProvider, createMuiTheme } from '@material-ui/core/styles';
 
 import Store from './store';
-import { COLOR_MAIN, COLOR_RED } from './constants';
+import { COLOR_PRIMARY, COLOR_SECONDARY } from './constants';
 import Router from "./Router";
 import middlewares from './middleware';
 
@@ -13,11 +13,11 @@ middlewares();
 const theme = createMuiTheme({
     palette: {
         primary: {
-            main: COLOR_MAIN,
+            main: COLOR_PRIMARY,
             text: 'white',
         },
         secondary: {
-            main: COLOR_RED,
+            main: COLOR_SECONDARY,
             text: 'white',
         },
         shadows: [

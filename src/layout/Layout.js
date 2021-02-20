@@ -6,7 +6,7 @@ import Footer from './Footer'
 import ConfirmDialog from '../components/common/ConfirmDialog'
 import ProductCreateDialog from "../components/product/ProductCreateDialog";
 import ProductDeleteDialog from "../components/product/ProductDeleteDialog";
-import { COLOR_MAIN } from '../constants';
+import { COLOR_PRIMARY } from '../constants';
 
 class Layout extends React.Component {
     styles = {
@@ -20,7 +20,7 @@ class Layout extends React.Component {
 
         return (
             <div className={'main_layout_container main_layout_container_' + this.props.selectedLang} >
-                <AppBar appbarBackgroundColor={COLOR_MAIN} appbarLinkColor="#ffffff" cartCount={cartProps.cartCount} />
+                <AppBar appbarBackgroundColor={COLOR_PRIMARY} appbarLinkColor="#ffffff" cartCount={cartProps.cartCount} />
                 <div className="mx-auto w-md-75 w-sm-100" style={this.styles.mainDiv}>
                     <div className="container-fluid">
                         { this.props.children }
