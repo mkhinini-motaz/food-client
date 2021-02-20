@@ -1,31 +1,54 @@
 import React from 'react';
 
 import { makeStyles } from "@material-ui/core/styles";
+import { useSelector } from "react-redux";
 import { Typography, Checkbox } from '@material-ui/core';
-
-import {BASE_BACKEND_URL, COLOR_RED} from "../../constants";
 import Grow from "@material-ui/core/Grow/Grow";
-import TranslateField from "../common/TranslateField";
-import {useSelector} from "react-redux";
 
-const useStyles = makeStyles({
-    root: {
-        '&:hover': { backgroundColor: 'transparent', },
-    },
-    icon: {
-        borderRadius: 3,
-        width: 40,
-        height: 40,
-        color: COLOR_RED,
-        '$root.Mui-focusVisible &': {
-            outline: '2px auto rgba(19,124,189,.6)',
-            outlineOffset: 2,
-        },
-    },
-});
+import {BASE_BACKEND_URL, COLOR_MAIN, COLOR_RED, IMAGE_WITH_TEXT_TINT} from "../../constants";
+import TranslateField from "../common/TranslateField";
 
 export default function ProductItem(props) {
-    const classes = useStyles();
+    const classes = makeStyles({
+        root: {
+            position: 'relative',
+            height: 130,
+        },
+        checkbox: {
+            '&:hover': { backgroundColor: 'transparent', },
+        },
+        checkboxContainer: {
+            position: 'absolute',
+            width: '100%',
+            textAlign: 'right',
+        },
+        title: {
+            color: 'white',
+            position: 'absolute',
+            width: '100%',
+            textAlign: 'center',
+            bottom: '45%',
+            left: 0,
+        },
+        media: {
+            height: '100%',
+            width: '100%',
+            background: IMAGE_WITH_TEXT_TINT + ', url(' + BASE_BACKEND_URL + props.productItem.photo + ');',
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            borderRadius: '15px',
+        },
+        icon: {
+            borderRadius: 3,
+            width: 40,
+            height: 40,
+            color: COLOR_RED,
+            '$root.Mui-focusVisible &': {
+                outline: '2px auto rgba(19,124,189,.6)',
+                outlineOffset: 2,
+            },
+        },
+    })();
     const [ isShown, setIsShown ] = React.useState(false);
     setTimeout(() => { setIsShown((previousIsShown) => true); }, 500 + props.showDelay);
 
@@ -34,27 +57,20 @@ export default function ProductItem(props) {
 
     return (
         <Grow in={isShown}>
-            <div className={writeFromCssRule + ' my-2 mx-2 row'}>
-                <div className="col-4 mb-2">
-                    <img className="w-100 rounded" style={{ height: '130px' }} src={BASE_BACKEND_URL + props.productItem.photo} alt={props.productItem.id} />
-                </div>
-                <div className="col-7 p-2">
-                    <div>
-                        <Typography variant="h6" component="h4" color="primary">
-                            <TranslateField value={props.productItem} field="name" />
-                        </Typography>
-                    </div>
-                    <div>
-                        <TranslateField value={props.productItem} field="description" />
-                    </div>
-                </div>
-                <div className="col-1 px-0">
+            <div className={classes.root + ' ' + writeFromCssRule + ' my-2 mx-2 row'}>
+                <div className={classes.media} />
+
+                <Typography className={classes.title} variant="h6" component="h4">
+                    <TranslateField value={props.productItem} field="name" />
+                </Typography>
+                <div className={classes.checkboxContainer}>
                     <Checkbox
                         onChange={(event) => props.onChange(event.target.checked)}
                         color="primary"
                         style={{ transform: "scale(1.2)" }}
-                        className={classes.root}
+                        className={classes.checkbox}
                         checked={props.isSelected}
+                        iconStyle={{ fill: COLOR_MAIN }}
                     />
                 </div>
             </div>

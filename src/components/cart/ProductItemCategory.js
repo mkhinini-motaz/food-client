@@ -1,8 +1,9 @@
 import React from 'react';
-import { COMPONENT_SHOW_DELAY } from "../../constants";
+import { Typography } from "@material-ui/core";
+
 import ProductItem from "./ProductItem";
-import {Typography} from "@material-ui/core";
 import TranslateField from "../common/TranslateField";
+import { COMPONENT_SHOW_DELAY } from "../../constants";
 
 export default function ProductItemCategory(props) {
     const productItems = [];
@@ -19,7 +20,7 @@ export default function ProductItemCategory(props) {
     }
 
     return (
-        <div className="p-2 my-2" style={{ backgroundColor: '#f5f6f6' }}>
+        <div className="p-2 my-2" style={{ backgroundColor: '#f5f6f6', borderRadius: '15px', }}>
             <div className="w-100 text-center">
                 <Typography variant="h6" component="h4" color="primary">
                     <TranslateField value={props.productItemCategory} field="name" />
