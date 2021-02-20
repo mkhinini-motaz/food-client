@@ -5,24 +5,33 @@ import Grow from '@material-ui/core/Grow';
 
 import { BOX_SHADOW_CSS_RULE } from "../../constants";
 
-const useStyles = makeStyles({
-    root: {
-        width: 275,
-        margin: 10,
-        display: 'inline-block',
-        boxShadow: BOX_SHADOW_CSS_RULE,
-    },
-    media: {
-      height: 180,
-      backgroundSize: 'cover'
-    },
-    cardActionArea: {
-        height: 400,
-    },
-  });
-
 export default function Card(props) {
-    const classes = useStyles();
+    const classes = makeStyles({
+        root: {
+            position: 'relative',
+            width: 275,
+            margin: 10,
+            display: 'inline-block',
+            boxShadow: BOX_SHADOW_CSS_RULE,
+        },
+        media: {
+            height: '59%',
+            background: 'linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.4)), url(' + props.image + ');',
+            backgroundSize: 'cover',
+            marginBottom: 0,
+        },
+        title: {
+            color: 'white',
+            position: 'absolute',
+            width: '100%',
+            textAlign: 'center',
+            top: '45%',
+            left: 0,
+        },
+        cardActionArea: {
+            height: 350,
+        },
+    })();
     const [ isShown, setIsShown ] = React.useState(false);
 
     setTimeout(() => { setIsShown((previousIsShown) => true); }, 500 + props.showDelay);
@@ -34,14 +43,10 @@ export default function Card(props) {
                     onClick={props.onClick}
                     disabled={props.disabled}
                 >
-                    <CardMedia
-                        className={classes.media}
-                        image={props.image}
-                        title={props.title}
-                    />
+                    <div className={classes.media + ' mx-2'} />
 
                     <CardContent>
-                        <Typography gutterBottom variant="h5" component="h2">
+                        <Typography className={classes.title} gutterBottom variant="h5" component="h2">
                             {props.title}
                         </Typography>
 
