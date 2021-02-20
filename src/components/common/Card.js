@@ -19,6 +19,7 @@ export default function Card(props) {
             height: '59%',
             background: 'linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.4)), url(' + props.image + ');',
             backgroundSize: 'cover',
+            backgroundPosition: 'center',
             borderRadius: '5%',
         },
         title: {
