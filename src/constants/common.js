@@ -11,6 +11,7 @@ export const LOCAL_CURRENCY = 'TND';
 
 export const COMPONENT_SHOW_DELAY = 200;
 export const CART_PROMO_CODE_CHANGE_TIMEOUT_DELAY = 2000;
+export const CART_ADDITIONAL_NOTE_CHANGE_TIMEOUT_DELAY = 1000;
 export const COLOR_PRIMARY = '#d11111';
 export const COLOR_SECONDARY = '#000000';
 //export const BOX_SHADOW_CSS_RULE = 'rgba(209, 17, 17, 0.75)';

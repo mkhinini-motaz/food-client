@@ -61,10 +61,7 @@ class Profile extends React.Component {
                 <Form
                     initialValue={this.props.authClient}
                     fieldDescriptions={this.formFieldDescriptions()}
-                    onSubmit={(formData) => {
-                        console.log('formdata  : ', {...formData})
-                        this.props.updateClientProfile(formData)
-                    }}
+                    onSubmit={formData => this.props.updateClientProfile(formData)}
                 />
             </div>
         );

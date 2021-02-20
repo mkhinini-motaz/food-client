@@ -16,7 +16,6 @@ export default function PromoCode(props) {
     const promoCodeIsLoading = useSelector(state => state.CartReducer.promoCodeIsLoading);
     const promoCode = useSelector(state => state.CartReducer.promoCode);
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
-    setTimeout(() => { setIsShown((previousIsShown) => true); }, 500 + props.showDelay);
     const flexRowClassName = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
     const textAlignClassName = selectedLangWriteFrom === 'right' ? 'text-right' : '';
     const checkIconClassName = selectedLangWriteFrom === 'right' ? 'mr-auto ml-2' : 'pl-0';
