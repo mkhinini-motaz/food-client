@@ -1,6 +1,5 @@
 import React from 'react';
 import { connect } from 'react-redux'
-import { useParams } from 'react-router-dom';
 
 import { fetchProducts } from '../../../store/actions'
 import ProductCardList from '../../../components/product/ProductCardList';

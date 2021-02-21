@@ -6,7 +6,7 @@ import {
     CREATE_CART_PRODUCT_WITH_ITEMS,
     DELETE_CART_PRODUCT_WITH_ITEMS,
     SET_CART_PROMO_CODE,
-    SET_CART_PROMO_CODE_IS_LOADING,
+    SET_CART_PROMO_CODE_IS_LOADING, SET_ADDITIONAL_NOTE,
 } from '../actions';
 
 export const initialCartReducerState = {
@@ -14,6 +14,7 @@ export const initialCartReducerState = {
     address: {},
     promoCode: null,
     promoCodeIsLoading: false,
+    additionalNote: null,
 };
 
 export default (state = initialCartReducerState, action) => {
@@ -49,8 +50,7 @@ export default (state = initialCartReducerState, action) => {
     }
 
     if (action.type === DELETE_CART_PRODUCT_WITH_ITEMS) {
-        // TODO: test
-        const cartProducts = cartProducts.filter(productInfo => productInfo.id_in_cart === action.payload);
+        const cartProducts = state.products.filter(productInfo => productInfo.id_in_cart !== action.payload);
         return { ...state, products: cartProducts };
     }
 
@@ -64,6 +64,10 @@ export default (state = initialCartReducerState, action) => {
 
     if (action.type === SET_CART_PROMO_CODE_IS_LOADING) {
         return { ...state, promoCodeIsLoading: action.payload};
+    }
+
+    if (action.type === SET_ADDITIONAL_NOTE) {
+        return { ...state, additionalNote: action.payload};
     }
 
     return state;

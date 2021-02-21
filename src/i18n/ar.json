@@ -22,6 +22,7 @@
 
     "cart:promo_code:label": "برومو كود",
     "cart:promo_code:free_delivery": "توصيل مجاني مع البرومو كود",
+    "cart:additional_note:label": "مذكرة إضافية",
     "cart:delivery:label": "توصيل",
     "cart:order:submit": "تأكيد الطلب",
 

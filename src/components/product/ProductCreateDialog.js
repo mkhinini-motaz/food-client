@@ -1,21 +1,15 @@
 import React from 'react';
 import { useSelector, useDispatch } from 'react-redux'
-import {
-    Button,
-    Dialog,
-    DialogActions,
-    DialogContent,
-    DialogTitle,
-    Typography
-} from '@material-ui/core';
+import { Button, Dialog, DialogActions, DialogContent, DialogTitle, Typography } from '@material-ui/core';
 
 import Translate from '../common/Translate';
 import ProductItemCategories from "../cart/ProductItemCategories";
 import { setCartProductTypeWithOptions, hideProductCreateDialog } from "../../store/actions";
+import TranslateField from "../common/TranslateField";
 
 export default function ProductCreateDialog(props) {
     const dispatch = useDispatch();
-    const { product, isVisible, onConfirm, onCancel } = props;
+    const { product, isVisible } = props;
     const [ productItemChoices, setProductItemChoices ] = React.useState([]);
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
 
@@ -24,12 +18,13 @@ export default function ProductCreateDialog(props) {
 
     return (
         <Dialog
+            fullWidth
             open={isVisible}
             onClose={() => dispatch(hideProductCreateDialog())}
         >
             <DialogTitle className={textAlign}>
                 <Typography variant="h4" component="span" color="primary">
-                    <Translate value="product:choose:items"/>
+                    <TranslateField value={product} field="name" />
                 </Typography>
             </DialogTitle>
 

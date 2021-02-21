@@ -24,6 +24,7 @@ export default function TextField(props) {
                 onChange={props.onChange ? props.onChange : () => {}}
                 type={props.isHidden ? 'password' : ''}
                 required={isRequired}
+                multiline={!! props.multiline}
             />
         </FormControl>
     );

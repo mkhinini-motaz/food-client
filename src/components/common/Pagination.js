@@ -2,7 +2,7 @@ import React from 'react';
 import { useSelector } from 'react-redux';
 import { Pagination as MuiPagination, PaginationItem as MuiPaginationItem } from '@material-ui/lab';
 
-import { COLOR_MAIN } from '../../constants';
+import { COLOR_PRIMARY } from '../../constants';
 
 export default function Pagination(props) {
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
@@ -74,7 +74,7 @@ function PaginationItem(props) {
     let buttonStyle = { };
     if (props.selected) {
         classNames += 'Mui-selected';
-        buttonStyle.backgroundColor = COLOR_MAIN;
+        buttonStyle.backgroundColor = COLOR_PRIMARY;
         buttonStyle.color = 'white';
     }
 

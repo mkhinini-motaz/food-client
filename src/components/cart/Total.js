@@ -4,7 +4,7 @@ import { Collapse, Typography } from '@material-ui/core';
 
 import Translate from "../common/Translate";
 import MoneyFormatter from "../common/MoneyFormatter";
-import { BOX_SHADOW_CSS_RULE, COLOR_MAIN } from "../../constants";
+import { BOX_SHADOW_CSS_RULE, COLOR_PRIMARY } from "../../constants";
 
 export default function Total(props) {
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
@@ -56,7 +56,7 @@ export default function Total(props) {
                             component="span"
                             variant="body2"
                             color="textSecondary"
-                            style={{ color: COLOR_MAIN }}
+                            style={{ color: COLOR_PRIMARY }}
                             className={'d-flex ' + flexRowClassName}
                         >
                             - <MoneyFormatter value={(promoCode ? promoCode.reduction_amount : 0)} />

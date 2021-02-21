@@ -53,7 +53,7 @@ export function translate(translationKey, languageCode, textOnly = false) {
  * @returns {string}
  */
 export function translateField(object, field, languageCode, textOnly = false) {
-    if (! object || ! field) {
+    if (! object || Object.keys(object).length === 0 || ! field) {
         return '';
     }
 

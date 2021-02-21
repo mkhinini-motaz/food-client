@@ -3,7 +3,7 @@ import { connect } from  'react-redux'
 import { Typography } from '@material-ui/core';
 
 import { updateClientProfile } from '../../../store/actions'
-import { COLOR_MAIN, FORM_FIELD_TYPE_PHONE, FORM_FIELD_TYPE_PASSWORD, FORM_FIELD_TYPE_EMAIL, FORM_FIELD_TYPE_SUBMIT } from '../../../constants';
+import { COLOR_PRIMARY, FORM_FIELD_TYPE_PHONE, FORM_FIELD_TYPE_PASSWORD, FORM_FIELD_TYPE_EMAIL, FORM_FIELD_TYPE_SUBMIT } from '../../../constants';
 import Form from '../../../components/common/form/Form';
 import Translate from '../../../components/common/Translate';
 
@@ -46,7 +46,7 @@ class Profile extends React.Component {
                 type: FORM_FIELD_TYPE_SUBMIT,
                 label: <Translate value="common:save" />,
                 color: 'white',
-                backgroundColor: COLOR_MAIN,
+                backgroundColor: COLOR_PRIMARY,
                 isLoading: clientProfileUpdateIsLoading,
             },
         ];
@@ -61,10 +61,7 @@ class Profile extends React.Component {
                 <Form
                     initialValue={this.props.authClient}
                     fieldDescriptions={this.formFieldDescriptions()}
-                    onSubmit={(formData) => {
-                        console.log('formdata  : ', {...formData})
-                        this.props.updateClientProfile(formData)
-                    }}
+                    onSubmit={formData => this.props.updateClientProfile(formData)}
                 />
             </div>
         );

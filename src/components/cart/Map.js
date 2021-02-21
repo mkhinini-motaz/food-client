@@ -14,7 +14,7 @@ export default function Map(props) {
     return (
         <Collapse in={isShown}>
             <div className={'bg-white my-2 p-2'} style={{ boxShadow: BOX_SHADOW_CSS_RULE }}>
-                <LeafletMapField onChange={onChange} />
+                <LeafletMapField onChange={onChange} height="40vh" />
             </div>
         </Collapse>
     );
