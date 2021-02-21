@@ -1,5 +1,6 @@
 import React from 'react'
 import { GoogleMap, useJsApiLoader } from '@react-google-maps/api';
+import { GOOGLE_MAP_API_KEY } from "../../constants";
 
 const containerStyle = {
   width: '400px',
@@ -7,27 +8,27 @@ const containerStyle = {
 };
 
 const center = {
-  lat: -3.745,
-  lng: -38.523
+  lat: 35.729,
+  lng: 10.579,
 };
 
 function Map() {
   const { isLoaded } = useJsApiLoader({
     id: 'google-map-script',
-    googleMapsApiKey: "REDACTED"
-  })
+    googleMapsApiKey: GOOGLE_MAP_API_KEY,
+  });
 
-  const [map, setMap] = React.useState(null)
+  const [map, setMap] = React.useState(null);
 
   const onLoad = React.useCallback(function callback(map) {
     const bounds = new window.google.maps.LatLngBounds();
     map.fitBounds(bounds);
     setMap(map)
-  }, [])
+  }, []);
 
   const onUnmount = React.useCallback(function callback(map) {
     setMap(null)
-  }, [])
+  }, []);
 
   return isLoaded ? (
       <GoogleMap
@@ -43,4 +44,4 @@ function Map() {
   ) : <></>
 }
 
-export default React.memo(Map)
+export default React.memo(Map);
