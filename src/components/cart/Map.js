@@ -2,7 +2,6 @@ import React from 'react';
 import { Collapse } from '@material-ui/core';
 import { BOX_SHADOW_CSS_RULE } from "../../constants";
 import LeafletMapField from "../common/form/LeafletMapField";
-import GoogleMap from "../common/GoogleMap";
 import {setCartAddress} from "../../store/actions";
 import { useDispatch } from "react-redux";
 
@@ -15,7 +14,7 @@ export default function Map(props) {
     return (
         <Collapse in={isShown}>
             <div className={'bg-white my-2 p-2'} style={{ boxShadow: BOX_SHADOW_CSS_RULE }}>
-                <GoogleMap />
+                <LeafletMapField onChange={onChange} height="40vh" />
             </div>
         </Collapse>
     );

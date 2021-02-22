@@ -2,6 +2,7 @@ import React from 'react';
 import './App.css';
 import 'bootstrap/dist/css/bootstrap.css';
 import { MuiThemeProvider, createMuiTheme } from '@material-ui/core/styles';
+import ReactGA from 'react-ga';
 
 import Store from './store';
 import { COLOR_PRIMARY, COLOR_SECONDARY } from './constants';
@@ -31,6 +32,9 @@ const theme = createMuiTheme({
       }
     },
 );
+
+ReactGA.initialize('UA-92784200-1');
+ReactGA.pageview(window.location.pathname + window.location.search);
 
 function App(props) {
     return (
