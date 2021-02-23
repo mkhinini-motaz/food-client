@@ -4,14 +4,14 @@ import { Slider as MuiSlider } from '@material-ui/core';
 
 const StyledSlider = withStyles({
     root: {
-        height: 8,
+        height: 6,
     },
     thumb: {
-        height: 24,
-        width: 24,
+        height: 18,
+        width: 18,
         border: '2px solid currentColor',
-        marginTop: -8,
-        marginLeft: -12,
+        marginTop: -6,
+        marginLeft: -9,
         '&:focus, &:hover, &$active': {
             boxShadow: 'inherit',
         },
@@ -21,12 +21,12 @@ const StyledSlider = withStyles({
         left: 'calc(-50% + 4px)',
     },
     track: {
-        height: 8,
+        height: 6,
         borderRadius: 4,
         zIndex: 10,
     },
     rail: {
-        height: 8,
+        height: 6,
         borderRadius: 4,
     },
 })(MuiSlider);
@@ -48,6 +48,7 @@ export default function Slider(props) {
         <div className={classes.root}>
             {props.label || ''}
             <StyledSlider
+                className="h-100"
                 defaultValue={props.defaultValue || props.marks[0].value}
                 aria-labelledby="discrete-slider-custom"
                 step={1}

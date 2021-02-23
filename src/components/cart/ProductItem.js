@@ -2,7 +2,7 @@ import React from 'react';
 
 import { makeStyles } from "@material-ui/core/styles";
 import { useSelector } from "react-redux";
-import { Typography, Checkbox } from '@material-ui/core';
+import { Checkbox, Typography, Zoom } from '@material-ui/core';
 import Grow from "@material-ui/core/Grow/Grow";
 
 import { BASE_BACKEND_URL, COLOR_PRIMARY, COLOR_SECONDARY, FORM_FIELD_TYPE_SLIDER, IMAGE_WITH_TEXT_TINT, PRODUCT_ITEM } from "../../constants";
@@ -40,9 +40,6 @@ export default function ProductItem(props) {
             color: COLOR_PRIMARY,
             backgroundColor: COLOR_SECONDARY + '33',
             borderRadius: '15px',
-        },
-        sliderForm: {
-            height: 33,
         },
         media: {
             height: '100%',
@@ -107,16 +104,15 @@ export default function ProductItem(props) {
                     />
                 </div>
 
-                {! props.isQuantifiable || ! isSelected ? '' :
+                <Zoom in={props.isQuantifiable && isSelected}>
                     <div className={classes.sliderFormContainer + ' px-3'}>
                         <Form
-                            className={classes.sliderForm}
                             initialValue={{ quantity: PRODUCT_ITEM.DEFAULT_QUANTITY}}
                             fieldDescriptions={formDescription}
                             onChange={({ quantity }) => props.onQuantityChange(quantity)}
                         />
                     </div>
-                }
+                </Zoom>
             </div>
         </Grow>
     );
