@@ -108,7 +108,7 @@ export default function ProductItem(props) {
                 </div>
 
                 {! props.isQuantifiable || ! isSelected ? '' :
-                    <div className={classes.sliderFormContainer + ' px-5'}>
+                    <div className={classes.sliderFormContainer + ' px-3'}>
                         <Form
                             className={classes.sliderForm}
                             initialValue={{ quantity: PRODUCT_ITEM.DEFAULT_QUANTITY}}
