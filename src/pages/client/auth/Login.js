@@ -49,7 +49,7 @@ class Login extends React.Component {
                 </Typography>
             </div>
         </div>;
-    }
+    };
 
     render() {
         return (

@@ -11,9 +11,11 @@ export default function ProductItemCategory(props) {
     for (let productItem of props.productItemCategory.product_items) {
         productItems.push(<ProductItem
             onChange={(isSelected) => props.onChange(productItem, isSelected)}
+            onQuantityChange={(quantity) => props.onQuantityChange(productItem, quantity)}
             showDelay={showDelay}
             productItem={productItem}
             isSelected={!! props.defaultChoices.filter(element => element.id === productItem.id).length}
+            isQuantifiable={props.productItemCategory.pivot.items_are_quantifiable}
             key={'product_item_' + productItem.id}
         />);
         showDelay += COMPONENT_SHOW_DELAY;

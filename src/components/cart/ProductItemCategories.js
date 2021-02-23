@@ -1,22 +1,32 @@
 import React from 'react';
 
 import ProductItemCategory from './ProductItemCategory';
-import { COMPONENT_SHOW_DELAY } from "../../constants";
+import {COMPONENT_SHOW_DELAY, PRODUCT_ITEM} from "../../constants";
 
 export default function ProductItemCategories(props) {
     const [ productsItems, setProductsItems ] = React.useState([]);
     const productItems = [];
     let showDelay = 0;
+
     for (let productItemCategory of props.productItemCategories || []) {
         productItems.push(<ProductItemCategory
             productItemCategory={productItemCategory}
             showDelay={showDelay}
+            onQuantityChange={(productItem, quantity) => {
+                let newProductItems = productsItems;
+                newProductItems.forEach(element => {
+                    if (element.id === productItem.id) {
+                        element.quantity = quantity;
+                    }
+                });
+                setProductsItems(newProductItems);
+            }}
             onChange={(productItem, isSelected) => {
                 if (! isSelected) {
                     const newProductItems = productsItems.filter(element => element.id !== productItem.id);
                     setProductsItems(newProductItems);
                     props.onChange(newProductItems);
-                    return
+                    return;
                 }
 
                 let newProductItems = productsItems;
@@ -32,6 +42,9 @@ export default function ProductItemCategories(props) {
                     });
                 }
 
+                if (productItemCategory.pivot.items_are_quantifiable) {
+                    productItem.quantity = PRODUCT_ITEM.DEFAULT_QUANTITY;
+                }
 // TODO: sort product items by productItemCategory order
                 newProductItems.push(productItem);
                 setProductsItems(newProductItems);

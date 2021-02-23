@@ -26,6 +26,10 @@
     "cart:delivery:label": "Livraison",
     "cart:order:submit": "3addi commande",
 
+    "product_item:quantity:1": "Chwaya",
+    "product_item:quantity:2":  "3adi",
+    "product_item:quantity:3": "Bzayed",
+
     "lang:fr": "Français",
     "lang:en": "Anglais",
     "lang:tn": "Tounsi",

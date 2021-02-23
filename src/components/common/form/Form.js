@@ -24,7 +24,7 @@ export default function Form(props) {
 
     return (
         <form
-            className="w-100"
+            className={'w-100 ' + props.className}
             key={'form-' + props.fieldDescriptions.length}
             onSubmit={(event) => {
                 event.preventDefault();

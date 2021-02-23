@@ -4,3 +4,4 @@ export const FORM_FIELD_TYPE_PHONE = 'phone';
 export const FORM_FIELD_TYPE_SUBMIT = 'submit';
 export const FORM_FIELD_TYPE_EMAIL = 'email';
 export const FORM_FIELD_GOOGLE_MAP = 'google_map';
+export const FORM_FIELD_TYPE_SLIDER = 'slider';

@@ -20,6 +20,10 @@
     "form:password_confirmation:label": "تأكيد كلمة السر",
     "form:total:label": "المجموع",
 
+    "product_item:quantity:1": "قليل",
+    "product_item:quantity:2": "عادي",
+    "product_item:quantity:3": "إكسترا",
+
     "cart:promo_code:label": "برومو كود",
     "cart:promo_code:free_delivery": "توصيل مجاني مع البرومو كود",
     "cart:additional_note:label": "مذكرة إضافية",

@@ -8,7 +8,7 @@ import Translate from "../common/Translate";
 import {deleteCartProductTypeWithOptions, setCartProductTypeFixed, showConfirmDialog} from '../../store/actions';
 import { PRODUCT } from "../../constants";
 import TranslateField from "../common/TranslateField";
-import { translateField } from "../../i18n";
+import { translate, translateField } from "../../i18n";
 
 export default function Product(props) {
     const dispatch = useDispatch();
@@ -81,7 +81,14 @@ export default function Product(props) {
                             color="textPrimary"
                             className={'d-flex ' + flexRowClassName}
                         >
-                            <span>{product.productItems.map(element => translateField(element, 'name', selectedLang, true)).join(', ')}</span>
+                            <span>{product.productItems.map(element => {
+                                if (element.quantity) {
+                                    return translateField(element, 'name', selectedLang, true) +
+                                        ' (' + translate('product_item:quantity:' + element.quantity, selectedLang, true) +
+                                        ')'
+                                }
+                                return translateField(element, 'name', selectedLang, true);
+                            }).join(', ')}</span>
                         </Typography>
                         <Typography
                             component="span"
