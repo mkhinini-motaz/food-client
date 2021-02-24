@@ -81,10 +81,10 @@ export default function Product(props) {
                             color="textPrimary"
                             className={'d-flex ' + flexRowClassName}
                         >
-                            <span>{product.productItems.map(element => {
+                            <span>{product.ingredients.map(element => {
                                 if (element.quantity) {
                                     return translateField(element, 'name', selectedLang, true) +
-                                        ' (' + translate('product_item:quantity:' + element.quantity, selectedLang, true) +
+                                        ' (' + translate('ingredient:quantity:' + element.quantity, selectedLang, true) +
                                         ')'
                                 }
                                 return translateField(element, 'name', selectedLang, true);

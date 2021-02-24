@@ -71,7 +71,6 @@ export default function AppBar(props) {
                         {!props.cartCount ? '' : <Badge badgeContent={props.cartCount} color="secondary" style={{ left: '3px' }} />}
                     </IconButton>
                 </Link>
-
             </MenuItem>
         </BackToTop>
     );

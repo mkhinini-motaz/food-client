@@ -7,8 +7,8 @@ export function setCartProductTypeFixed({ product_id, product_count }) {
     return { type: SET_CART_PRODUCT_TYPE_FIXED, payload: { product_id, product_count } };
 }
 
-export function setCartProductTypeWithOptions({ product_id, product_count, productItems }) {
-    return { type: CREATE_CART_PRODUCT_WITH_ITEMS, payload: { product_id, product_count, productItems } };
+export function setCartProductTypeWithOptions({ product_id, product_count, ingredients }) {
+    return { type: CREATE_CART_PRODUCT_WITH_ITEMS, payload: { product_id, product_count, ingredients } };
 }
 
 export function deleteCartProductTypeWithOptions(product_id_in_cart) {

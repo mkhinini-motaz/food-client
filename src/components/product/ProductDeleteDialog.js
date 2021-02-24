@@ -42,7 +42,7 @@ export default function ProductDeleteDialog(props) {
                     <Translate value="common:cancel" />
                 </Button>
                 <Button variant="contained" onClick={() => {
-//                    dispatch(setCartProduct({ product_id: product.id, product_count: 1, productItems: productItemChoices }));
+//                    dispatch(setCartProduct({ product_id: product.id, product_count: 1, ingredients: ingredientChoices }));
                     onConfirm();
                 }} color="primary">
                     <Translate value="common:confirm" />

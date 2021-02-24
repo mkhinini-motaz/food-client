@@ -17,7 +17,7 @@ function productInfoForCartItem(product, productCartInfo) {
         name: product.name,
         type: product.type,
         product_count: productCartInfo.product_count,
-        productItems: productCartInfo.productItems || [],
+        ingredients: productCartInfo.ingredients || [],
         photo: BASE_BACKEND_URL + product.photo,
         price: <MoneyFormatter value={product.price} />,
         total: <MoneyFormatter value={product.price * productCartInfo.product_count} />,

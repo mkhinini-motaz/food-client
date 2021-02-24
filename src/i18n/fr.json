@@ -20,9 +20,9 @@
     "form:password_confirmation:label": "Confirmation mot de passe",
     "form:total:label": "Total",
 
-    "product_item:quantity:1": "Un peu",
-    "product_item:quantity:2":  "Moyen",
-    "product_item:quantity:3": "Extra",
+    "ingredient:quantity:1": "Un peu",
+    "ingredient:quantity:2":  "Moyen",
+    "ingredient:quantity:3": "Extra",
 
     "cart:promo_code:label": "Code promo",
     "cart:promo_code:free_delivery": "Livraison gratuite avec le code promo",

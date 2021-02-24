@@ -26,9 +26,9 @@
     "cart:delivery:label": "Livraison",
     "cart:order:submit": "3addi commande",
 
-    "product_item:quantity:1": "Chwaya",
-    "product_item:quantity:2":  "3adi",
-    "product_item:quantity:3": "Bzayed",
+    "ingredient:quantity:1": "Chwaya",
+    "ingredient:quantity:2":  "3adi",
+    "ingredient:quantity:3": "Bzayed",
 
     "lang:fr": "Français",
     "lang:en": "Anglais",
