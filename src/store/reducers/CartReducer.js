@@ -3,8 +3,8 @@ import {
     SET_CART_PRODUCTS,
     SET_CART_ADDRESS,
     PERSIST_REHYDRATE,
-    CREATE_CART_PRODUCT_WITH_ITEMS,
-    DELETE_CART_PRODUCT_WITH_ITEMS,
+    CREATE_CART_PRODUCT_WITH_INGREDIENTS,
+    DELETE_CART_PRODUCT_WITH_INGREDIENTS,
     SET_CART_PROMO_CODE,
     SET_CART_PROMO_CODE_IS_LOADING, SET_ADDITIONAL_NOTE,
 } from '../actions';
@@ -44,12 +44,12 @@ export default (state = initialCartReducerState, action) => {
         return { ...state, products: cartProducts };
     }
 
-    if (action.type === CREATE_CART_PRODUCT_WITH_ITEMS) {
+    if (action.type === CREATE_CART_PRODUCT_WITH_INGREDIENTS) {
         action.payload.id_in_cart = action.payload.product_id + '_' + Date.now();
         return { ...state, products: [ ...state.products, action.payload ] };
     }
 
-    if (action.type === DELETE_CART_PRODUCT_WITH_ITEMS) {
+    if (action.type === DELETE_CART_PRODUCT_WITH_INGREDIENTS) {
         const cartProducts = state.products.filter(productInfo => productInfo.id_in_cart !== action.payload);
         return { ...state, products: cartProducts };
     }

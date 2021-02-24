@@ -1,18 +1,18 @@
 import axios from "axios";
 
 import { BASE_CLIENT_API_URL } from "../../constants";
-import { SET_CART_PRODUCT_TYPE_FIXED, CREATE_CART_PRODUCT_WITH_ITEMS, SET_CART_PRODUCTS, SET_CART_ADDRESS, SET_CART_PROMO_CODE, SET_CART_PROMO_CODE_IS_LOADING, DELETE_CART_PRODUCT_WITH_ITEMS, SET_ADDITIONAL_NOTE, } from './types';
+import { SET_CART_PRODUCT_TYPE_FIXED, CREATE_CART_PRODUCT_WITH_INGREDIENTS, SET_CART_PRODUCTS, SET_CART_ADDRESS, SET_CART_PROMO_CODE, SET_CART_PROMO_CODE_IS_LOADING, DELETE_CART_PRODUCT_WITH_INGREDIENTS, SET_ADDITIONAL_NOTE, } from './types';
 
 export function setCartProductTypeFixed({ product_id, product_count }) {
     return { type: SET_CART_PRODUCT_TYPE_FIXED, payload: { product_id, product_count } };
 }
 
 export function setCartProductTypeWithOptions({ product_id, product_count, ingredients }) {
-    return { type: CREATE_CART_PRODUCT_WITH_ITEMS, payload: { product_id, product_count, ingredients } };
+    return { type: CREATE_CART_PRODUCT_WITH_INGREDIENTS, payload: { product_id, product_count, ingredients } };
 }
 
 export function deleteCartProductTypeWithOptions(product_id_in_cart) {
-    return { type: DELETE_CART_PRODUCT_WITH_ITEMS, payload: product_id_in_cart };
+    return { type: DELETE_CART_PRODUCT_WITH_INGREDIENTS, payload: product_id_in_cart };
 }
 
 export function setCartProducts(productInfos) {
