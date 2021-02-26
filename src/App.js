@@ -5,7 +5,7 @@ import { MuiThemeProvider, createMuiTheme } from '@material-ui/core/styles';
 import ReactGA from 'react-ga';
 
 import Store from './store';
-import { COLOR_PRIMARY, COLOR_SECONDARY } from './constants';
+import {COLOR_PRIMARY, COLOR_SECONDARY, GOOGLE_ANALYTICS_TRACKING_ID} from './constants';
 import Router from "./Router";
 import middlewares from './middleware';
 
@@ -33,7 +33,11 @@ const theme = createMuiTheme({
     },
 );
 
-ReactGA.initialize('UA-92784200-1');
+ReactGA.initialize(GOOGLE_ANALYTICS_TRACKING_ID, {
+    gaOptions: {
+        siteSpeedSampleRate: 100,
+    }
+});
 ReactGA.pageview(window.location.pathname + window.location.search);
 
 function App(props) {

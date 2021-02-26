@@ -23,5 +23,6 @@ export const APPBAR_LOGOUT_BUTTON_BG_COLOR = '#6b6b6b';
 export const APPBAR_LOGOUT_BUTTON_COLOR = 'white';
 
 export const SELECTED_LANG_NAME_IN_WINDOW = 'selected_lang';
-export const GOOGLE_MAP_API_KEY = 'REDACTED';
 export const MAP_BOX_API_KEY = 'REDACTED';
+export const GOOGLE_MAP_API_KEY = 'REDACTED';
+export const GOOGLE_ANALYTICS_TRACKING_ID = 'UA-92784200-1';
