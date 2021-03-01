@@ -38,7 +38,7 @@ export default function IngredientCategories(props) {
                         }
 
                         existingIngredientCount++;
-                        return existingIngredientCount < ingredientCategory.pivot.ingredients;
+                        return existingIngredientCount < ingredientCategory.pivot.max_ingredients;
                     });
                 }
 

@@ -25,7 +25,8 @@ export default function Card(props) {
         title: {
             color: 'white',
             position: 'absolute',
-            width: '100%',
+            width: '90%',
+            marginLeft: '5%',
             textAlign: 'center',
             bottom: '45%',
             left: 0,
