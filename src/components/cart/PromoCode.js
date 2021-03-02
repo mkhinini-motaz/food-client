@@ -49,7 +49,7 @@ export default function PromoCode(props) {
                     <div className="mx-3 my-2 p-2 " style={{ backgroundColor: "rgb(22, 158, 31, 0.8)" }} >
                         <div className={'d-flex ' + flexRowClassName + ' ' + textAlignClassName}>
                             <div className="w_15 mx-1 text-center">
-                                <img width="40px" height="40px" src="/img/ghost1.svg" />
+                                <img width="40px" height="40px" src="/img/ghost1.svg" alt="logo"/>
                             </div>
                             <div className="w_85 px-1">
                                 <Typography variant="body1" color="textSecondary" component="span">

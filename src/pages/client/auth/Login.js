@@ -8,7 +8,7 @@ import Form from '../../../components/common/form/Form';
 import Translate from "../../../components/common/Translate";
 
 class Login extends React.Component {
-    formFieldDescriptions = () => {
+    formFieldDescriptions() {
         const clientLoginIsLoading = this.props.clientLoginIsLoading;
         return [
             {
@@ -36,7 +36,7 @@ class Login extends React.Component {
         ];
     }
 
-    renderContent = () => {
+    renderContent  ()  { 
         return <div>
             <Form
                 fieldDescriptions={this.formFieldDescriptions()}

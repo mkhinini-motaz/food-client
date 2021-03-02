@@ -40,38 +40,59 @@ export default function AppBar(props) {
     // TODO: dynamic badge content from store, show if greater than 0
     // TODO: logout button
     return (
-        <BackToTop appbarBackgroundColor={props.appbarBackgroundColor}>
-            <MenuItem className="mx-1">
-                <Link to="/" style={styles.menuItem}>
-                    <img width="50px" height="50px" src="/img/ghost1.svg" />
-                </Link>
-            </MenuItem>
+			<BackToTop appbarBackgroundColor={props.appbarBackgroundColor}>
+				<MenuItem className="mx-1">
+					<Link to="/" style={styles.menuItem}>
+						<img width="50px" height="50px" src="/img/ghost1.svg" alt="logo" />
+					</Link>
+				</MenuItem>
 
-            <MenuItem className="ml-auto">
-                <Link to={clientIsAuthenticated ? '/profile' : '/login'} style={styles.menuItem}>
-                    <Button variant="outlined" style={{ backgroundColor: APPBAR_LOGIN_BUTTON_BG_COLOR, color: APPBAR_LOGIN_BUTTON_COLOR }}>
-                        <PersonIcon className="mr-sm-2" />
-                        <span className="d-none d-sm-inline">
-                            <Translate value={clientIsAuthenticated ? 'common:profile' : 'common:login'} />
-                        </span>
-                    </Button>
-                </Link>
-            </MenuItem>
+				<MenuItem className="ml-auto">
+					<Link
+						to={clientIsAuthenticated ? "/profile" : "/login"}
+						style={styles.menuItem}
+					>
+						<Button
+							variant="outlined"
+							style={{
+								backgroundColor: APPBAR_LOGIN_BUTTON_BG_COLOR,
+								color: APPBAR_LOGIN_BUTTON_COLOR,
+							}}
+						>
+							<PersonIcon className="mr-sm-2" />
+							<span className="d-none d-sm-inline">
+								<Translate
+									value={
+										clientIsAuthenticated ? "common:profile" : "common:login"
+									}
+								/>
+							</span>
+						</Button>
+					</Link>
+				</MenuItem>
 
-            <MenuItem className="mx-2">
-                <I18nSelect />
-            </MenuItem>
+				<MenuItem className="mx-2">
+					<I18nSelect />
+				</MenuItem>
 
-            {logoutButton}
+				{logoutButton}
 
-            <MenuItem className="mr-1" style={{ borderRadius: '50%' }}>
-                <Link to="/cart">
-                    <IconButton aria-label="cart">
-                        <ShoppingCartOutlinedIcon style={{ color: 'white' }} />
-                        {!props.cartCount ? '' : <Badge badgeContent={props.cartCount} color="secondary" style={{ left: '3px' }} />}
-                    </IconButton>
-                </Link>
-            </MenuItem>
-        </BackToTop>
-    );
+				<MenuItem className="mr-1" style={{ borderRadius: "50%" }}>
+					<Link to="/cart">
+						<IconButton aria-label="cart">
+							<ShoppingCartOutlinedIcon style={{ color: "white" }} />
+							{!props.cartCount ? (
+								""
+							) : (
+								<Badge
+									badgeContent={props.cartCount}
+									color="secondary"
+									style={{ left: "3px" }}
+								/>
+							)}
+						</IconButton>
+					</Link>
+				</MenuItem>
+			</BackToTop>
+		);
 }

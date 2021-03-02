@@ -8,7 +8,7 @@ import Form from '../../../components/common/form/Form';
 import Translate from '../../../components/common/Translate';
 
 class Profile extends React.Component {
-    formFieldDescriptions = () => {
+    formFieldDescriptions () {
         const clientProfileUpdateIsLoading = this.props.clientProfileUpdateIsLoading;
         return [
             {
