@@ -1,39 +1,26 @@
 import React from "react";
-import { IconButton, Grid } from "@material-ui/core";
+import { IconButton, Grid, Divider } from "@material-ui/core";
 import Translate from "../components/common/Translate";
 import {
 	Facebook as FacebookIcon,
 	Twitter as TwitterIcon,
 	Instagram as InstagramIcon,
+	LinkedIn as LinkedInIcon
 } from "@material-ui/icons";
-import { TWITTER_URL, INSTAGRAM_URL, FACEBOOK_URL } from "../constants";
+import {
+	TWITTER_URL,
+	INSTAGRAM_URL,
+	FACEBOOK_URL,
+	LINKEDIN_URL,
+} from "../constants";
 
 class Footer extends React.Component {
 	render() {
 		return (
 			<footer className="footer-container">
-				<Grid container>
-					<Grid
-						item
-						container
-						sm={1}
-						xs={12}
-						alignItems="center"
-						justify="center"
-					>
-						<div className="footer-logo">
-							<img
-								width="50px"
-								height="50px"
-								src="/img/ghost1.svg"
-								alt="logo"
-							/>
-						</div>
-					</Grid>
-					<Grid item sm={9} xs={12} container justify="center">
-						<Translate value="common:about" />
-					</Grid>
-					<Grid item sm={2} xs={12} container justify="center">
+				<Divider className="footer-divider" />
+				<Grid container alignItems="center">
+					<Grid item xs={12} container justify="center">
 						<IconButton
 							href={FACEBOOK_URL}
 							component="a"
@@ -61,10 +48,19 @@ class Footer extends React.Component {
 						>
 							<InstagramIcon style={{ color: "#8a3ab9" }} />
 						</IconButton>
+						<IconButton
+							href={LINKEDIN_URL}
+							component="a"
+							target="_blank"
+							rel="noreferrer"
+							aria-label="LinkedIn"
+						>
+							<LinkedInIcon style={{ color: "#0072b1" }} />
+						</IconButton>
 					</Grid>
-				</Grid>
-				<Grid container justify="center" className="copy-right">
-					<Translate value="common:copyright" />
+					<Grid item xs={12} container justify="center" className="copy-right">
+						<Translate value="common:copyright" />
+					</Grid>
 				</Grid>
 			</footer>
 		);
