@@ -6,7 +6,7 @@ import Footer from "./Footer";
 import ConfirmDialog from "../components/common/ConfirmDialog";
 import ProductCreateDialog from "../components/product/ProductCreateDialog";
 import ProductDeleteDialog from "../components/product/ProductDeleteDialog";
-import { COLOR_BLACK } from "../constants";
+import { COLOR_PRIMARY } from "../constants";
 
 class Layout extends React.Component {
 	render() {
@@ -29,7 +29,7 @@ class Layout extends React.Component {
 				}
 			>
 				<AppBar
-					appbarBackgroundColor={COLOR_BLACK}
+					appbarBackgroundColor={COLOR_PRIMARY}
 					appbarLinkColor="#ffffff"
 					cartCount={cartProps.cartCount}
 				/>

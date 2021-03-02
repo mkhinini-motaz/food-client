@@ -6,6 +6,7 @@
     "common:logout": "Logout",
     "common:forgot-password?": "Forgot password ?",
     "common:profile": "Profile",
+    "common:copyright":"Copyright © 2021 GhostChef",
 
     "product:choose:items": "Meal creation",
     "product:delete:confirm:title": "Product delete confirmation",

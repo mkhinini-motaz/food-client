@@ -6,6 +6,7 @@
     "common:logout": "تسجيل خروج",
     "common:forgot-password?": "نسيت كلمة المرور ؟",
     "common:profile": "الحساب الشخصي",
+    "common:copyright":"حقوق النشر © 2021 GhostChef",
 
     "product:choose:items": "إنشاء وجبة",
     "product:delete:confirm:title": "تأكيد حذف المنتج",

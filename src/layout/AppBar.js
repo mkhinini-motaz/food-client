@@ -13,8 +13,6 @@ import ExitToAppIcon from "@material-ui/icons/ExitToApp";
 import ShoppingCartOutlinedIcon from "@material-ui/icons/ShoppingCartOutlined";
 import { attemptClientLogout } from "../store/actions";
 import {
-	APPBAR_LOGIN_BUTTON_BG_COLOR,
-	APPBAR_LOGIN_BUTTON_COLOR,
 	APPBAR_LOGOUT_BUTTON_BG_COLOR,
 	APPBAR_LOGOUT_BUTTON_COLOR,
 } from "../constants";
