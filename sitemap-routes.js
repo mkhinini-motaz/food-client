@@ -4,7 +4,7 @@ import { BrowserRouter, Route } from "react-router-dom";
 export default (
 	<BrowserRouter>
 		<Route path="/" />
-		<Route path="/category/:categoryId/product" />
+		<Route path="/category" />
 		<Route path="/cart"></Route>
 		<Route path="/profile"></Route>
 		<Route path="/login"></Route>
