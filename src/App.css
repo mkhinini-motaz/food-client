@@ -172,7 +172,12 @@
 }
 
 .menu-item {
+    overflow: visible;
     padding: 0 !important;
+}
+
+.menu-ite .MuiBadge-colorSecondary {
+    background-color: red;
 }
 
 .menu-item .MuiIconButton-root:hover {
