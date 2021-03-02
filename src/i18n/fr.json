@@ -6,6 +6,8 @@
     "common:logout": "Se déconnecter",
     "common:forgot-password?": "Mot de passe oublié ?",
     "common:profile": "Profil",
+    "common:copyright":"Copyright © 2012 GhostChef",
+    "common:about":"À propos",
 
     "product:choose:items": "Création plat",
     "product:delete:confirm:title": "Confirmation suppression produit",

@@ -39,21 +39,27 @@
 .w_fit {
     width: fit-content !important;
 }
+
 .no_focus_frame:focus {
     outline: none !important;
 }
+
 .w_60 {
     width: 60% !important;
 }
+
 .w_33 {
     width: 33.33% !important;
 }
+
 .w_20 {
     width: 20% !important;
 }
+
 .w_15 {
     width: 15% !important;
 }
+
 .w_85 {
     width: 85% !important;
 }
@@ -84,6 +90,21 @@
     line-height: 1.5;
 }
 
+.main_layout_container {
+    min-height: 100vh;
+}
+
+.MuiCircularProgress-colorPrimary {
+    color: black !important;
+}
+
+.loader-layout .loader-container {
+    height: 70vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 .main_layout_container_ar .MuiDivider-inset {
     margin-left: 0px;
     margin-right: 72px;
@@ -96,7 +117,6 @@
 .main_layout_container_ar .MuiInputLabel-shrink {
     transform-origin: top right;
 }
-
 
 .main_layout_container_ar .MuiFormLabel-root.MuiInputLabel-root.MuiInputLabel-formControl.MuiInputLabel-animated.MuiInputLabel-outlined {
     display: flex;
@@ -129,11 +149,10 @@
 }
 
 .MuiPaper-elevation1 {
-/*    border: 2px #d11111 solid; */
+    /*    border: 2px #d11111 solid; */
     -webkit-box-shadow: 0 0 10px 5px rgba(209, 17, 17, 0.75);
     -moz-box-shadow: 0 0 10px 5px rgba(209, 17, 17, 0.75);
     box-shadow: 0 0 10px 5px rgba(209, 17, 17, 0.75);
-
 }
 
 .leaflet-pane {
@@ -142,6 +161,60 @@
 
 .leaflet-top, .leaflet-bottom {
     z-index: 95;
+}
+
+.MuiListItem-button:hover {
+    background-color: unset !important;
+}
+
+.menu-item, .menu-item * {
+    color: white;
+}
+
+.menu-item {
+    padding: 0 !important;
+}
+
+.menu-item .MuiIconButton-root:hover {
+    background-color: #99bbb84a;
+}
+
+.language-abv {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+#root {
+    background: #c6d2d1;
+}
+
+/** footer **/
+
+.footer-container {
+    background: white;
+    display: flex;
+    align-items: center;
+    margin-top: 50px;
+    box-shadow: 0 0 2px 0.5px #4342586b;
+    min-height: 200px;
+    padding: 50px 20px 20px 20px;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.footer-logo {
+    background: black;
+    border-radius: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 60px;
+    width: 60px;
+}
+
+.copy-right {
+    font-size: 12px;
+    color: #666;
 }
 
 @media (max-width: 767.98px) {
