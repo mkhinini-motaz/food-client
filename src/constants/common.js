@@ -12,7 +12,7 @@ export const LOCAL_CURRENCY = "TND";
 export const COLOR_PRIMARY = "#dd1c1a";
 export const COLOR_SECONDARY = "#333333";
 
-export const COMPONENT_SHOW_DELAY = 200;
+export const COMPONENT_SHOW_DELAY = 130;
 export const CART_PROMO_CODE_CHANGE_TIMEOUT_DELAY = 2000;
 export const CART_ADDITIONAL_NOTE_CHANGE_TIMEOUT_DELAY = 1000;
 
