@@ -30,18 +30,22 @@ export default function IngredientCategories(props) {
                 }
 
                 let newIngredients = ingredients;
+//                if (ingredientCategory.max_ingredients) { // TODO: uncomment after updating db
                 if (ingredientCategory.pivot.max_ingredients) {
                     let existingIngredientCount = 0;
                     newIngredients = ingredients.filter(element => {
+//                        if (element.pivot.ingredient_category_id !== ingredientCategory.id) { // TODO: uncomment after updating db
                         if (element.ingredient_category_id !== ingredientCategory.id) {
                             return true;
                         }
 
                         existingIngredientCount++;
+//                        return existingIngredientCount < ingredientCategory.max_ingredients // TODO: uncomment after updating db;
                         return existingIngredientCount < ingredientCategory.pivot.max_ingredients;
                     });
                 }
 
+//                if (ingredientCategory.ingredients_are_quantifiable) { // TODO: uncomment after updating db
                 if (ingredientCategory.pivot.ingredients_are_quantifiable) {
                     ingredient.quantity = INGREDIENT.DEFAULT_QUANTITY;
                 }

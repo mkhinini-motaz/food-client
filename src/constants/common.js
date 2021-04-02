@@ -18,8 +18,7 @@ export const CART_ADDITIONAL_NOTE_CHANGE_TIMEOUT_DELAY = 1000;
 
 //export const BOX_SHADOW_CSS_RULE = 'rgba(209, 17, 17, 0.75)';
 export const BOX_SHADOW_CSS_RULE = "0 0 10px 2px #434258";
-export const IMAGE_WITH_TEXT_TINT =
-	"linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.4))";
+export const IMAGE_WITH_TEXT_TINT = "linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.4))";
 export const APPBAR_LOGIN_BUTTON_BG_COLOR = "#169e1f";
 export const APPBAR_LOGIN_BUTTON_COLOR = "white";
 export const APPBAR_LOGOUT_BUTTON_BG_COLOR = "#6b6b6b";
