@@ -29,6 +29,11 @@ export default function GoogleMapField(props) {
                 mapContainerStyle={containerStyle}
                 center={center}
                 zoom={zoom}
+                options={{
+                    mapTypeControl: false,
+                    streetViewControl: false,
+                    fullscreenControl: false
+                }}
                 onClick={event => setPosition({ lat: event.latLng.lat(), lng: event.latLng.lng() })}
             >
                 <Marker position={position} />
