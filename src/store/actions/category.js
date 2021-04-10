@@ -38,7 +38,7 @@ export function fetchCategories({ shopId, page = 1, perPage = 20, orderBy = 'cre
 
         axios.get(BASE_CLIENT_API_URL + '/shop/1/category', { params }) // TODO: dynamic shops
             .then(response => {
-                dispatch(fetchCategoriesAction(response.data.data, fetchType));
+                dispatch(fetchCategoriesAction(response.data, fetchType));
                 dispatch(setCategoriesAreLoading(false));
             })
             .catch(error => {
