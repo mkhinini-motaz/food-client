@@ -34,6 +34,9 @@ export default function Card(props) {
         cardActionArea: {
             height: 350,
         },
+        content: {
+            height: '37%',
+        },
     })();
     const [ isShown, setIsShown ] = React.useState(false);
 
@@ -48,7 +51,7 @@ export default function Card(props) {
                 >
                     <div className={classes.media + ' mx-2'} />
 
-                    <CardContent>
+                    <CardContent className={classes.content}>
                         <Typography className={classes.title} gutterBottom variant="h5" component="h2">
                             {props.title}
                         </Typography>
