@@ -15,7 +15,7 @@ export default function IngredientCategory(props) {
             showDelay={showDelay}
             ingredient={ingredient}
             isSelected={!! props.defaultChoices.filter(element => element.id === ingredient.id).length}
-            isQuantifiable={props.ingredientCategory.pivot.ingredients_are_quantifiable}
+            isQuantifiable={!! props.ingredientCategory.pivot.ingredients_are_quantifiable}
             key={'ingredient_' + ingredient.id}
         />);
         showDelay += COMPONENT_SHOW_DELAY;

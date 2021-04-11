@@ -47,7 +47,7 @@ export function fetchProducts({ categoryId = null, shopId = null, productIds = n
         const params = { page, perPage, orderBy, orderDirection, product_ids: productIds };
         axios.get(url, { params })
             .then(response => {
-                dispatch(fetchProductsAction(response.data.data, fetchType));
+                dispatch(fetchProductsAction(response.data, fetchType));
                 dispatch(setProductsAreLoading(false));
             })
             .catch(error => {
