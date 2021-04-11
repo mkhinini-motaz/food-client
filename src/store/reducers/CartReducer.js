@@ -14,7 +14,7 @@ export const initialCartReducerState = {
     address: {},
     promoCode: null,
     promoCodeIsLoading: false,
-    additionalNote: null,
+    additionalNote: '',
 };
 
 export default (state = initialCartReducerState, action) => {

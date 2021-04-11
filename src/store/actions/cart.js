@@ -38,6 +38,9 @@ export function setAdditionalNote(additionalNote) {
 export function getPromoCode(code) {
     return function(dispatch) {
         dispatch(setCartPromoCode(null));
+        if (code.trim() === '') {
+            return;
+        }
         dispatch(setCartPromoCodeIsLoading(true));
 
         const url = BASE_CLIENT_API_URL + '/promo-code/' + code;
