@@ -23,4 +23,5 @@ const GHOSTCHEF = {
 export const SHOPS = {
     'ghostchef.shop': GHOSTCHEF,
     '127.0.0.1:3000': GHOSTCHEF,
+    'localhost:3000': GHOSTCHEF,
 };

@@ -7,7 +7,7 @@ import CategoryCardList from "../../components/category/CategoryCardList";
 
 class Home extends React.Component {
 	componentDidMount() {
-		this.props.fetchCategories({});
+		this.props.fetchCategories({ orderBy: 'order', orderDirection: 'asc' });
 	}
 
 	render() {

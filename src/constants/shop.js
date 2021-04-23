@@ -1,6 +1,9 @@
 import { SHOPS } from './shops';
 
 export const SHOP = { ...SHOPS[window.location.host] };
+if (! SHOP) {
+    console.error('Current domain is not defined')
+}
 
 export const SHOP_ID = SHOP.SHOP_ID;
 export const COLOR_PRIMARY = SHOP.COLOR_PRIMARY;
