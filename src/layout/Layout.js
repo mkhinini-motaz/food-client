@@ -6,6 +6,7 @@ import Footer from "./Footer";
 import ConfirmDialog from "../components/common/ConfirmDialog";
 import ProductCreateDialog from "../components/product/ProductCreateDialog";
 import ProductDeleteDialog from "../components/product/ProductDeleteDialog";
+import Snackbar from "../components/common/Snackbar";
 import { COLOR_PRIMARY } from "../constants";
 
 class Layout extends React.Component {
@@ -59,7 +60,9 @@ class Layout extends React.Component {
 					onConfirm={productDeleteDialogProps.onConfirm}
 					onCancel={productDeleteDialogProps.onCancel}
 				/>
-			</div>
+
+                <Snackbar />
+            </div>
 		);
 	}
 }

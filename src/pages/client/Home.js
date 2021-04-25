@@ -19,7 +19,7 @@ class Home extends React.Component {
 			!this.props.categoriesAreLoading &&
 			this.props.categories.length === 0
 		) {
-			render = "no data"; // TODO: implement
+render = "no data"; // TODO: implement
 		} else {
 			render = <CategoryCardList categories={this.props.categories} />;
 		}
