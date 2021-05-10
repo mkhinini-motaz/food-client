@@ -1,6 +1,6 @@
 import React from 'react';
 import {Collapse, makeStyles, Typography} from '@material-ui/core';
-import { COMPONENT_SHOW_DELAY } from "../../../constants";
+import {BOX_SHADOW_CSS_RULE, COMPONENT_SHOW_DELAY} from "../../../constants";
 import { useDispatch, useSelector} from "react-redux";
 import Translate from "../../../components/common/Translate";
 import {
@@ -62,15 +62,15 @@ export default function Register(props) {
     ];
 
     setTimeout(() => { setIsShown((previousIsShown) => true); }, COMPONENT_SHOW_DELAY);
-// TODO: add translations
+
     return (
         <Collapse in={isShown}>
-            <div className={'bg-white px-5 py-3 my-3 mx-auto w-md-75 w-sm-100 border_radius_15'}>
+            <div className={'bg-white px-5 py-3 my-3 mx-auto w-md-75 w-sm-100 border_radius_15'} style={{ boxShadow: BOX_SHADOW_CSS_RULE }}>
                 <div className="mb-2">
                     <Typography variant="h2" component="h2" color="primary" align={selectedLangWriteFrom}>
                         <Translate value="common:register" textOnly={true} />
                     </Typography>
-                    <Typography variant="body1" color="textSecondary" component="p" align={selectedLangWriteFrom}>
+                    <Typography variant="body1" color="textPrimary" component="p" align={selectedLangWriteFrom}>
                         <Translate value="common:register:description" />
                     </Typography>
                 </div>

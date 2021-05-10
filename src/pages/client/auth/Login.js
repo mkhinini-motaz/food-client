@@ -3,7 +3,14 @@ import { connect } from  'react-redux'
 import { Typography } from '@material-ui/core';
 
 import { attemptClientLogin } from '../../../store/actions'
-import { APPBAR_LOGIN_BUTTON_BG_COLOR, APPBAR_LOGIN_BUTTON_COLOR, FORM_FIELD_TYPE_PHONE, FORM_FIELD_TYPE_PASSWORD, FORM_FIELD_TYPE_SUBMIT } from '../../../constants';
+import {
+    APPBAR_LOGIN_BUTTON_BG_COLOR,
+    APPBAR_LOGIN_BUTTON_COLOR,
+    FORM_FIELD_TYPE_PHONE,
+    FORM_FIELD_TYPE_PASSWORD,
+    FORM_FIELD_TYPE_SUBMIT,
+    BOX_SHADOW_CSS_RULE
+} from '../../../constants';
 import Form from '../../../components/common/form/Form';
 import Translate from "../../../components/common/Translate";
 
@@ -53,7 +60,7 @@ class Login extends React.Component {
 
     render() {
         return (
-            <div className={'bg-white text-center my-5 p-5 mx-auto w-md-50 w-sm-100'}>
+            <div className={'bg-white text-center my-5 p-5 mx-auto w-md-50 w-sm-100 border_radius_15'} style={{ boxShadow: BOX_SHADOW_CSS_RULE }}>
                 {this.renderContent()}
             </div>
         );
