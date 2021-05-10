@@ -14,57 +14,29 @@ import {
 	LINKEDIN_URL,
 } from "../constants";
 
-class Footer extends React.Component {
-	render() {
-		return (
-			<footer className="footer-container">
-				<Divider className="footer-divider" />
-				<Grid container alignItems="center">
-					<Grid item xs={12} container justify="center">
-						<IconButton
-							href={FACEBOOK_URL}
-							component="a"
-							target="_blank"
-							rel="noreferrer"
-							aria-label="Facebook"
-						>
-							<FacebookIcon style={{ color: "#4267B2" }} />
-						</IconButton>
-						<IconButton
-							href={INSTAGRAM_URL}
-							component="a"
-							target="_blank"
-							rel="noreferrer"
-							aria-label="Instagram"
-						>
-							<InstagramIcon style={{ color: "#8a3ab9" }} />
-						</IconButton>
-                        <IconButton
-                            href={TWITTER_URL}
-                            component="a"
-                            target="_blank"
-                            rel="noreferrer"
-                            aria-label="Twitter"
-                        >
-                            <TwitterIcon style={{ color: "#1DA1F2" }} />
-                        </IconButton>
-						<IconButton
-							href={LINKEDIN_URL}
-							component="a"
-							target="_blank"
-							rel="noreferrer"
-							aria-label="LinkedIn"
-						>
-							<LinkedInIcon style={{ color: "#0072b1" }} />
-						</IconButton>
-					</Grid>
-					<Grid item xs={12} container justify="center" className="copy-right">
-						<Translate value="common:copyright" />
-					</Grid>
+export default function Footer() {
+	return (
+		<footer className="footer-container">
+			<Divider className="footer-divider" />
+			<Grid container alignItems="center">
+				<Grid item xs={12} container justify="center">
+					<IconButton href={FACEBOOK_URL} aria-label="Facebook" component="a" target="_blank" rel="noreferrer" >
+						<FacebookIcon style={{ color: "#4267B2" }} />
+					</IconButton>
+					<IconButton href={INSTAGRAM_URL} aria-label="Instagram" component="a" target="_blank" rel="noreferrer" >
+						<InstagramIcon style={{ color: "#8a3ab9" }} />
+					</IconButton>
+					<IconButton href={TWITTER_URL} aria-label="Twitter" component="a" target="_blank" rel="noreferrer" >
+						<TwitterIcon style={{ color: "#1DA1F2" }} />
+					</IconButton>
+					<IconButton href={LINKEDIN_URL} aria-label="LinkedIn" component="a" target="_blank" rel="noreferrer" >
+						<LinkedInIcon style={{ color: "#0072b1" }} />
+					</IconButton>
 				</Grid>
-			</footer>
-		);
-	}
-}
-
-export default Footer;
+				<Grid item xs={12} container justify="center" className="copy-right">
+					<Translate value="common:copyright" />
+				</Grid>
+			</Grid>
+		</footer>
+	);
+};

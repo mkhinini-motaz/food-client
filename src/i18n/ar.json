@@ -11,6 +11,7 @@
     "common:cart": "عربة التسوق",
     "common:register": "تسجيل",
     "common:register:description": "سجل في منصتنا للاستفادة من برنامج الولاء الخاص بنا",
+    "common:install": "تحميل",
 
     "product:choose:items": "إنشاء وجبة",
     "product:delete:confirm:title": "تأكيد حذف المنتج",

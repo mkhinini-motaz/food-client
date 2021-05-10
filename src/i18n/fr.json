@@ -11,6 +11,7 @@
     "common:cart": "Panier",
     "common:register": "Inscription",
     "common:register:description": "Inscrivez vous dans notre plateforme pour profiter de notre programme de fidélité",
+    "common:install": "Installer",
 
     "product:choose:items": "Création plat",
     "product:delete:confirm:title": "Confirmation suppression produit",

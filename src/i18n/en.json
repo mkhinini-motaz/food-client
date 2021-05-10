@@ -11,6 +11,7 @@
     "common:cart": "Cart",
     "common:register": "Registration",
     "common:register:description": "Register to our plateforme in order to benefit from our loyalty program",
+    "common:install": "Install",
 
     "product:choose:items": "Meal creation",
     "product:delete:confirm:title": "Product delete confirmation",
