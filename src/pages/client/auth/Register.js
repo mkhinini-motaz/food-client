@@ -68,7 +68,7 @@ export default function Register(props) {
             <div className={'bg-white px-5 py-3 my-3 mx-auto w-md-75 w-sm-100 border_radius_15'}>
                 <div className="mb-2">
                     <Typography variant="h2" component="h2" color="primary" align={selectedLangWriteFrom}>
-                        <Translate value="common:register:title" />
+                        <Translate value="common:register" textOnly={true} />
                     </Typography>
                     <Typography variant="body1" color="textSecondary" component="p" align={selectedLangWriteFrom}>
                         <Translate value="common:register:description" />

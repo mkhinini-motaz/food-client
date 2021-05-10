@@ -29,24 +29,28 @@ export default function AppBar(props) {
 	if (clientIsAuthenticated) {
 		logoutButton = (
 			<MenuItem className="mx-1 menu-item">
-				<IconButton
-					variant="contained"
-					onClick={() => dispatch(attemptClientLogout())}
-				>
-					<ExitToAppIcon />
-				</IconButton>
+				<Tooltip title={<Translate value="common:logout" />} >
+					<IconButton
+						variant="contained"
+						onClick={() => dispatch(attemptClientLogout())}
+					>
+						<ExitToAppIcon />
+					</IconButton>
+				</Tooltip>
 			</MenuItem>
 		);
 	} else {
 		registerButton = (
 			<MenuItem className="mx-1 menu-item">
-				<IconButton
-					to="/register"
-					component={Link}
-					variant="contained"
-				>
-					<PersonAddIcon />
-				</IconButton>
+				<Tooltip title={<Translate value="common:register" />} >
+					<IconButton
+						to="/register"
+						component={Link}
+						variant="contained"
+					>
+						<PersonAddIcon />
+					</IconButton>
+				</Tooltip>
 			</MenuItem>
 		);
 	}
@@ -60,13 +64,7 @@ export default function AppBar(props) {
 			</MenuItem>
 
 			<MenuItem className="ml-auto menu-item">
-				<Tooltip
-					title={
-						<Translate
-							value={clientIsAuthenticated ? "common:profile" : "common:login"}
-						/>
-					}
-				>
+				<Tooltip title={<Translate value={clientIsAuthenticated ? "common:profile" : "common:login"} />} >
 					<IconButton
 						to={clientIsAuthenticated ? "/profile" : "/login"}
 						component={Link}
@@ -84,18 +82,20 @@ export default function AppBar(props) {
 			{registerButton}
 
 			<MenuItem className="menu-item">
-				<IconButton aria-label="cart" component={Link} to="/cart">
-					<ShoppingCartOutlinedIcon />
-					{!props.cartCount ? (
-						""
-					) : (
-						<Badge
-							badgeContent={props.cartCount}
-							color="secondary"
-							style={{ left: "3px" }}
-						/>
-					)}
-				</IconButton>
+				<Tooltip title={<Translate value="common:cart" />} >
+					<IconButton aria-label="cart" component={Link} to="/cart">
+						<ShoppingCartOutlinedIcon />
+						{! props.cartCount ? (
+							""
+						) : (
+							<Badge
+								badgeContent={props.cartCount}
+								color="secondary"
+								style={{ left: "3px" }}
+							/>
+						)}
+					</IconButton>
+				</Tooltip>
 			</MenuItem>
 		</BackToTop>
 	);

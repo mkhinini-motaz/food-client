@@ -7,7 +7,9 @@
     "common:logout": "Se déconnecter",
     "common:forgot-password?": "Mot de passe oublié ?",
     "common:profile": "Profil",
-    "common:register:title": "Inscription",
+    "common:language": "Langue",
+    "common:cart": "Panier",
+    "common:register": "Inscription",
     "common:register:description": "Inscrivez vous dans notre programme de fidélité",
 
     "product:choose:items": "Création plat",

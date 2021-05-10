@@ -11,9 +11,9 @@ export const defaultLang = { name: 'Français', code: 'fr', writeFrom: 'left' };
 
 export const availableLangs = {
     fr: defaultLang,
-    en: { name: 'English',  code: 'en', writeFrom: 'left' },
-    tn: { name: 'Tounsi',   code: 'tn', writeFrom: 'left' },
-    ar: { name: 'عربى',     code: 'ar', writeFrom: 'right' },
+    en: { name: 'English', code: 'en', writeFrom: 'left' },
+    tn: { name: 'Tounsi',  code: 'tn', writeFrom: 'left' },
+    ar: { name: 'عربى',    code: 'ar', writeFrom: 'right' },
 };
 
 /**

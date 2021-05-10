@@ -7,7 +7,9 @@
     "common:logout": "Logout",
     "common:forgot-password?": "Forgot password ?",
     "common:profile": "Profile",
-    "common:register:title": "Registration",
+    "common:language": "Language",
+    "common:cart": "Cart",
+    "common:register": "Registration",
     "common:register:description": "Register to our loyalty program",
 
     "product:choose:items": "Meal creation",

@@ -7,7 +7,9 @@
     "common:logout": "تسجيل خروج",
     "common:forgot-password?": "نسيت كلمة المرور ؟",
     "common:profile": "الحساب الشخصي",
-    "common:register:title": "تسجيل",
+    "common:language": "لغة",
+    "common:cart": "عربة التسوق",
+    "common:register": "تسجيل",
     "common:register:description": "اشترك في برنامج الولاء الخاص بنا",
 
     "product:choose:items": "إنشاء وجبة",

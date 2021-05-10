@@ -7,7 +7,9 @@
     "common:logout": "Deconnecti",
     "common:forgot-password?": "Nsit mot de passe ?",
     "common:profile": "Profil",
-    "common:register:title": "Inscription",
+    "common:language": "Lougha",
+    "common:cart": "Panier",
+    "common:register": "Inscription",
     "common:register:description": "Od5ol fi programme de fidélité",
 
     "product:choose:items": "Création plat",
