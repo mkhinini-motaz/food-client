@@ -1,17 +1,16 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
-import { Badge, Button, IconButton, MenuItem, Tooltip, } from "@material-ui/core";
+import { Badge, IconButton, MenuItem, Tooltip, } from "@material-ui/core";
 import PersonIcon from "@material-ui/icons/Person";
+import PersonAddIcon from '@material-ui/icons/PersonAdd';
 import ExitToAppIcon from "@material-ui/icons/ExitToApp";
 import ShoppingCartOutlinedIcon from "@material-ui/icons/ShoppingCartOutlined";
 
 import { attemptClientLogout } from "../store/actions";
-import { APPBAR_LOGOUT_BUTTON_BG_COLOR, APPBAR_LOGOUT_BUTTON_COLOR, } from "../constants";
 import BackToTop from "../components/common/BackToTop";
 import I18nSelect from "../components/common/I18nSelect";
 import Translate from "../components/common/Translate";
-import {Instagram as InstagramIcon} from "@material-ui/icons";
 
 export default function AppBar(props) {
 	const dispatch = useDispatch();
@@ -25,7 +24,8 @@ export default function AppBar(props) {
 		styles.menuItem.color = props.appbarLinkColor;
 	}
 
-	let logoutButton = "";
+	let logoutButton   = '';
+	let registerButton = '';
 	if (clientIsAuthenticated) {
 		logoutButton = (
 			<MenuItem className="mx-1 menu-item">
@@ -34,6 +34,18 @@ export default function AppBar(props) {
 					onClick={() => dispatch(attemptClientLogout())}
 				>
 					<ExitToAppIcon />
+				</IconButton>
+			</MenuItem>
+		);
+	} else {
+		registerButton = (
+			<MenuItem className="mx-1 menu-item">
+				<IconButton
+					to="/register"
+					component={Link}
+					variant="contained"
+				>
+					<PersonAddIcon />
 				</IconButton>
 			</MenuItem>
 		);
@@ -69,6 +81,7 @@ export default function AppBar(props) {
 			</MenuItem>
 
 			{logoutButton}
+			{registerButton}
 
 			<MenuItem className="menu-item">
 				<IconButton aria-label="cart" component={Link} to="/cart">
