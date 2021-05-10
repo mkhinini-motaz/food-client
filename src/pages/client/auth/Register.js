@@ -65,17 +65,19 @@ export default function Register(props) {
 // TODO: add translations
     return (
         <Collapse in={isShown}>
-            <div className={'bg-white text-center px-5 py-3 my-3 mx-auto w-md-75 w-sm-100 border_radius_15'}>
-                <Typography variant="h2" component="h1" color="primary" align={selectedLangWriteFrom}>
-                    <Translate value="common:register:title" />
-                </Typography>
-                <Typography variant="body1" color="textSecondary" component="span" align={selectedLangWriteFrom}>
-                    <Translate value="common:register:description" />
-                </Typography>
-                    <Form
-                        fieldDescriptions={formFieldsDescription}
-                        onSubmit={formData => dispatch(clientRegister(formData))}
-                    />
+            <div className={'bg-white px-5 py-3 my-3 mx-auto w-md-75 w-sm-100 border_radius_15'}>
+                <div className="mb-2">
+                    <Typography variant="h2" component="h2" color="primary" align={selectedLangWriteFrom}>
+                        <Translate value="common:register:title" />
+                    </Typography>
+                    <Typography variant="body1" color="textSecondary" component="p" align={selectedLangWriteFrom}>
+                        <Translate value="common:register:description" />
+                    </Typography>
+                </div>
+                <Form
+                    fieldDescriptions={formFieldsDescription}
+                    onSubmit={formData => dispatch(clientRegister(formData))}
+                />
             </div>
         </Collapse>
 
