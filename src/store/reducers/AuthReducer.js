@@ -2,6 +2,7 @@ import { CLIENT_LOGIN_SUCCESS, CLIENT_LOGOUT_SUCCESS, CLIENT_PROFILE_UPDATE_SUCC
 
 export const initialAuthReducerState = {
     authClient: { },
+    clientRegisterIsLoading: false,
     clientLoginIsLoading: false,
     clientLogoutIsLoading: false,
     clientProfileUpdateIsLoading: false,

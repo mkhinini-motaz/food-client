@@ -8,6 +8,7 @@ import Cart from "./pages/client/Cart";
 import CategoryShow from "./pages/client/category/CategoryShow";
 import Login from "./pages/client/auth/Login";
 import Profile from "./pages/client/auth/Profile";
+import Register from "./pages/client/auth/Register";
 
 function Router(props) {
     let authClient   = useSelector(state => state.AuthReducer.authClient);
@@ -54,6 +55,13 @@ function clientRoutes(authClient) {
             {clientIsAuthenticated ?
                 <Redirect to="/profile" /> :
                 <Layout><Login /></Layout>
+            }
+        </Route>,
+
+        <Route key="client-route-register" exact path="/register" >
+            {clientIsAuthenticated ?
+                <Redirect to="/profile" /> :
+                <Layout><Register /></Layout>
             }
         </Route>,
     ];

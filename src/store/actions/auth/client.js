@@ -5,9 +5,9 @@ import { BASE_CLIENT_API_URL } from '../../../constants';
 import {
     CLIENT_LOGIN_SUCCESS,
     CLIENT_LOGOUT_SUCCESS,
-    CLIENT_PROFILE_UPDATE_SUCCESS,
+    CLIENT_PROFILE_UPDATE_SUCCESS, CLIENT_REGISTER_SUCCESS,
     SET_CLIENT_LOGIN_IS_LOADING, SET_CLIENT_LOGOUT_IS_LOADING,
-    SET_CLIENT_PROFILE_UPDATE_IS_LOADING
+    SET_CLIENT_PROFILE_UPDATE_IS_LOADING, SET_CLIENT_REGISTER_IS_LOADING
 } from '../types';
 
 export function clientLoginSuccess(client) {
@@ -32,6 +32,14 @@ export function setClientProfileUpdateIsLoading(status) {
 
 export function clientLogoutSuccess() {
     return { type: CLIENT_LOGOUT_SUCCESS };
+}
+
+export function setClientRegisterIsLoading(status) {
+    return { type: SET_CLIENT_REGISTER_IS_LOADING, payload: status };
+}
+
+export function clientRegisterSuccess(client) {
+    return { type: CLIENT_REGISTER_SUCCESS, payload: client };
 }
 
 export function attemptClientLogout() {
@@ -84,6 +92,23 @@ export function updateClientProfile({ first_name, last_name, email, phone, phone
             .catch(error => {
 // TODO: snackbar message in middleware interceptor
                 dispatch(setClientProfileUpdateIsLoading(false));
+            })
+    }
+}
+
+export function clientRegister({ first_name, last_name, email, phone, password, password_confirmation })  {
+    return function(dispatch) {
+        const data = { first_name, last_name, email, phone, password, password_confirmation };
+
+        dispatch(setClientRegisterIsLoading(true));
+        axios.post(BASE_CLIENT_API_URL + '/register', data)
+            .then(response => {
+                dispatch(clientRegisterSuccess(response.data.data));
+                dispatch(setClientRegisterIsLoading(false));
+            })
+            .catch(error => {
+// TODO: snackbar message in middleware interceptor
+                dispatch(setClientRegisterIsLoading(false));
             })
     }
 }
