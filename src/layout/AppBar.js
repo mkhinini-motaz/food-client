@@ -18,10 +18,10 @@ export default function AppBar(props) {
 	const clientIsAuthenticated = !!localStorage.getItem("client_access_token") && !!authClient.id;
 
 	const styles = {
-		menuItem: { textDecoration: "none", fontWeight: 500, fontSize: "1.25rem" },
+		logoLink: { textDecoration: "none", fontWeight: 500, fontSize: "1.25rem" },
 	};
 	if (props.appbarLinkColor) {
-		styles.menuItem.color = props.appbarLinkColor;
+		styles.logoLink.color = props.appbarLinkColor;
 	}
 
 	let logoutButton   = '';
@@ -58,7 +58,7 @@ export default function AppBar(props) {
 	return (
 		<BackToTop appbarBackgroundColor={props.appbarBackgroundColor}>
 			<MenuItem className="mx-1">
-				<Link to="/" style={styles.menuItem}>
+				<Link to="/" style={styles.logoLink}>
 					<img width="50px" height="50px" src="/img/ghost1.svg" alt="logo" />
 				</Link>
 			</MenuItem>

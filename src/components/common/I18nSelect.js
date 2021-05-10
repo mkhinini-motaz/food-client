@@ -1,5 +1,5 @@
 import React from "react";
-import {MenuItem, Select, IconButton, Tooltip} from "@material-ui/core";
+import { MenuItem, Select, IconButton, Tooltip } from "@material-ui/core";
 import { useSelector, useDispatch } from "react-redux";
 import LanguageIcon from "@material-ui/icons/Language";
 
