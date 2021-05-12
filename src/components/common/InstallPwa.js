@@ -24,9 +24,7 @@ const InstallPwa = () => {
         }
         promptInstall.prompt();
     };
-    if (!supportsPWA) {
-        return null;
-    }
+
     return (
         <Button onClick={onClick}
                 variant="contained"
