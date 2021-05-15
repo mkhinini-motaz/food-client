@@ -19,14 +19,12 @@ const InstallPwa = () => {
 
     const onClick = evt => {
         evt.preventDefault();
-        if (!promptInstall) {
+        if (! promptInstall) {
             return;
         }
         promptInstall.prompt();
     };
-    if (!supportsPWA) {
-        return '';
-    }
+
     return (
         <Button onClick={onClick}
                 variant="contained"
