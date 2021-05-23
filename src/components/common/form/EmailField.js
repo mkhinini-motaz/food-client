@@ -1,5 +1,5 @@
 import React from 'react';
-import { FormControl, InputLabel, Input } from '@material-ui/core';
+import {FormControl, InputLabel, Input, FormHelperText} from '@material-ui/core';
 
 export default function EmailField(props) {
     const shrinkIsFalse = props.shrink === false;
@@ -23,8 +23,8 @@ export default function EmailField(props) {
                 value={props.value}
                 onChange={props.onChange ? props.onChange : () => {}}
                 type={'email'}
-                required={isRequired}
             />
+            <FormHelperText component="span">{props.helperText}</FormHelperText>
         </FormControl>
     );
 }

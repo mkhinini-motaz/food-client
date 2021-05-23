@@ -1,6 +1,15 @@
 import React from 'react';
 
-import { FORM_FIELD_TYPE_TEXT, FORM_FIELD_TYPE_PHONE, FORM_FIELD_TYPE_PASSWORD, FORM_FIELD_TYPE_EMAIL, FORM_FIELD_GOOGLE_MAP, FORM_FIELD_TYPE_SUBMIT, FORM_FIELD_TYPE_SLIDER } from '../../../constants';
+import {
+    FORM_FIELD_TYPE_TEXT,
+    FORM_FIELD_TYPE_PHONE,
+    FORM_FIELD_TYPE_PASSWORD,
+    FORM_FIELD_TYPE_EMAIL,
+    FORM_FIELD_GOOGLE_MAP,
+    FORM_FIELD_TYPE_SUBMIT,
+    FORM_FIELD_TYPE_SLIDER,
+    FORM_FIELD_TYPE_OTP
+} from '../../../constants';
 
 import PhoneField from './PhoneField';
 import TextField from './TextField';
@@ -9,6 +18,7 @@ import EmailField from './EmailField';
 import LeafletMapField from './LeafletMapField';
 import SubmitButton from './SubmitButton';
 import Slider from './Slider';
+import FormOtpInput from "./FormOtpInput";
 
 export default function FormField(props) {
     const commonClassName = 'w-100 pb-2';

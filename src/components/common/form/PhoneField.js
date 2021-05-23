@@ -1,5 +1,5 @@
 import React from 'react';
-import { FormControl, Input, InputLabel } from '@material-ui/core';
+import { FormControl, FormHelperText, Input, InputLabel } from '@material-ui/core';
 import InputMask from 'react-input-mask'
 
 import { LOCAL_PHONE_MASK } from '../../../constants';
@@ -35,8 +35,8 @@ export default function PhoneField(props) {
                         id={'form_input_' + props.name}
                         className={'w-100'}
                         name={props.name}
-                        required={isRequired}
                     />
+                    <FormHelperText component="span">{props.helperText}</FormHelperText>
                 </div>}
             </InputMask>
         </FormControl>
