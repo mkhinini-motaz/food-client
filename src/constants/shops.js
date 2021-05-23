@@ -12,6 +12,7 @@ const GHOSTCHEF = {
     LOCAL: "tn-TN",
     LOCAL_PHONE_MASK: "+ (216) 99 999 999",
     LOCAL_CURRENCY: "TND",
+    PHONE_REGEX: /^(00|\+)2 *1 *6 *[234579] *([0-9] *){7}$/,
 
     GOOGLE_ANALYTICS_TRACKING_ID: "UA-92784200-1",
     FACEBOOK_URL: "https://facebook.com/ghostchef.tn",
