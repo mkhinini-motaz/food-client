@@ -31,6 +31,9 @@ export default function FormField(props) {
         case FORM_FIELD_TYPE_SUBMIT:
             return <SubmitButton {...props} />;
 
+        case FORM_FIELD_TYPE_OTP:
+            return <FormOtpInput {...props} />;
+
         case FORM_FIELD_TYPE_TEXT:
         default:
             return <TextField className={commonClassName} {...props} />;
