@@ -1,8 +1,8 @@
 // TODO: get from api
 const GHOSTCHEF = {
     SHOP_ID: 1,
-    COLOR_PRIMARY: "#dd1c1a",
-    COLOR_SECONDARY: "#333333",
+    COLOR_PRIMARY: "#ffb80e",
+    COLOR_SECONDARY: "#dd1c1a",
 
     APPBAR_LOGIN_BUTTON_BG_COLOR: "#169e1f",
     APPBAR_LOGIN_BUTTON_COLOR: "white",
