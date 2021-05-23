@@ -12,6 +12,14 @@
     "common:register": "Inscription",
     "common:register:description": "Inscrivez vous dans notre plateforme pour profiter de notre programme de fidélité",
     "common:install": "Installer",
+    "common:welcome:title": "Bienvenue",
+    "common:welcome:message": "Inscription effectué avec succés",
+
+    "otp:validation:title": "Validation numéro téléphone",
+    "otp:validation:description": "Vous allez recevoir un sms contenant votre code de confirmation",
+    "otp:request:error:title": "Erreur d'envoi du code confirmation sms",
+    "otp:request:error:message": "Il y a eu une erreur lors de l'envoi de votre code de confirmation sms, nous sommes en train de corriger le problème, veuillez réessayer plus tard.",
+    "otp:submit": "Envoyer",
 
     "product:choose:items": "Création plat",
     "product:delete:confirm:title": "Confirmation suppression produit",
@@ -39,5 +47,10 @@
     "lang:fr": "Français",
     "lang:en": "Anglais",
     "lang:tn": "Tunisien",
-    "lang:ar": "Arabe"
+    "lang:ar": "Arabe",
+
+    "validation:required": "Ce champ est obligatoire",
+    "validation:phone:invalid": "Le numéro de téléphone n'est pas valide",
+    "validation:phone:used": "Le numéro de téléphone est déjà utilisé",
+    "validation:password:confirmation": "Les mot de passe ne sont pas identiques"
 }

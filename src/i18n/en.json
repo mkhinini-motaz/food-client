@@ -12,6 +12,14 @@
     "common:register": "Registration",
     "common:register:description": "Register to our plateforme in order to benefit from our loyalty program",
     "common:install": "Install",
+    "common:welcome:title": "Welcome",
+    "common:welcome:message": "Registration successfully completed",
+
+    "otp:validation:title": "Phone number validation",
+    "otp:validation:description": "You will receive and sms containing your validation code",
+    "otp:request:error:title": "Sms confirmation code sending error",
+    "otp:request:error:message": "An error has occured while sending your sms confirmation code, we are looking into the problem, please try again later.",
+    "otp:submit": "Send",
 
     "product:choose:items": "Meal creation",
     "product:delete:confirm:title": "Product delete confirmation",
@@ -39,5 +47,10 @@
     "lang:fr": "French",
     "lang:en": "English",
     "lang:tn": "Tunisian",
-    "lang:ar": "Arabic"
+    "lang:ar": "Arabic",
+
+    "validation:required": "This field is mandatory",
+    "validation:phone:invalid": "The phone number is not valid",
+    "validation:phone:used": "The phone number is already used",
+    "validation:password:confirmation": "Passwords are not identical"
 }

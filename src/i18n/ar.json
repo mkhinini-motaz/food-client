@@ -12,6 +12,14 @@
     "common:register": "تسجيل",
     "common:register:description": "سجل في منصتنا للاستفادة من برنامج الولاء الخاص بنا",
     "common:install": "تحميل",
+    "common:welcome:title": "مرحبًا",
+    "common:welcome:message": "تم التسجيل بنجاح",
+
+    "otp:validation:title": "التحقق من صحة رقم الهاتف",
+    "otp:validation:description": "ستتلقى رسالة نصية قصيرة تحتوي على رمز التأكيد الخاص بك",
+    "otp:request:error:title": "خطأ في إرسال رمز تأكيد",
+    "otp:request:error:message": "حدث خطأ أثناء إرسال رمز تأكيد الخاص بك ، ونحن نقوم بتصحيح المشكلة ، يرجى المحاولة مرة أخرى لاحقًا.",
+    "otp:submit": "إرسال",
 
     "product:choose:items": "إنشاء وجبة",
     "product:delete:confirm:title": "تأكيد حذف المنتج",
@@ -40,6 +48,10 @@
     "lang:en": "إنجليزية",
     "lang:tn": "تونسي",
     "lang:ar": "عربية",
+    "TND": "د ت",
 
-    "TND": "د ت"
+    "validation:required": "هذا الحقل إلزامي",
+    "validation:phone:invalid": "رقم الهاتف ليس صحيح",
+    "validation:phone:used": "رقم الهاتف مستخدم",
+    "validation:password:confirmation": "كلمات المرور ليست متطابقة"
 }

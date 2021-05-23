@@ -1,14 +1,9 @@
 import axios from 'axios';
 
 import { clientAccessToken } from '../../../utils';
-import { BASE_CLIENT_API_URL } from '../../../constants';
-import {
-    CLIENT_LOGIN_SUCCESS,
-    CLIENT_LOGOUT_SUCCESS,
-    CLIENT_PROFILE_UPDATE_SUCCESS, CLIENT_REGISTER_SUCCESS,
-    SET_CLIENT_LOGIN_IS_LOADING, SET_CLIENT_LOGOUT_IS_LOADING,
-    SET_CLIENT_PROFILE_UPDATE_IS_LOADING, SET_CLIENT_REGISTER_IS_LOADING
-} from '../types';
+import { BASE_BACKEND_URL, BASE_CLIENT_API_URL, SHOP_ID } from '../../../constants';
+import { CLIENT_LOGIN_SUCCESS, CLIENT_LOGOUT_SUCCESS, CLIENT_PROFILE_UPDATE_SUCCESS, SET_CLIENT_LOGIN_IS_LOADING, SET_CLIENT_LOGOUT_IS_LOADING, SET_CLIENT_PROFILE_UPDATE_IS_LOADING, SET_CLIENT_REGISTER_IS_LOADING } from '../types';
+import { showSnackbar } from "../snackbar";
 
 export function clientLoginSuccess(client) {
     return { type: CLIENT_LOGIN_SUCCESS, payload: client };
@@ -38,14 +33,11 @@ export function setClientRegisterIsLoading(status) {
     return { type: SET_CLIENT_REGISTER_IS_LOADING, payload: status };
 }
 
-export function clientRegisterSuccess(client) {
-    return { type: CLIENT_REGISTER_SUCCESS, payload: client };
-}
-
 export function attemptClientLogout() {
     return function(dispatch) {
         dispatch(setClientLogoutIsLoading(true));
         dispatch(clientLogoutSuccess());
+// TODO: snackback logout success
         dispatch(setClientLogoutIsLoading(false));
     };
 }
@@ -53,7 +45,7 @@ export function attemptClientLogout() {
 export function attemptClientLogin({ phone, password })  {
     return function(dispatch) {
         dispatch(setClientLoginIsLoading(true));
-        axios.post(BASE_CLIENT_API_URL + '/login', { phone, password })
+        axios.post(BASE_CLIENT_API_URL +  '/shop/' + SHOP_ID + '/login', { phone, password })
             .then(response => {
                 dispatch(clientLoginSuccess(response.data.data));
                 dispatch(setClientLoginIsLoading(false));
@@ -96,19 +88,31 @@ export function updateClientProfile({ first_name, last_name, email, phone, phone
     }
 }
 
-export function clientRegister({ first_name, last_name, email, phone, password, password_confirmation })  {
+export function clientRegister({ first_name, last_name, email, phone, otp, password, password_confirmation })  {
     return function(dispatch) {
-        const data = { first_name, last_name, email, phone, password, password_confirmation };
+        const data = { first_name, last_name, email, phone, otp, password, password_confirmation };
 
         dispatch(setClientRegisterIsLoading(true));
-        axios.post(BASE_CLIENT_API_URL + '/register', data)
+        axios.post(BASE_CLIENT_API_URL +  '/shop/' + SHOP_ID + '/register', data)
             .then(response => {
-                dispatch(clientRegisterSuccess(response.data.data));
+                dispatch(clientLoginSuccess(response.data.data));
+                dispatch(showSnackbar({ title: 'common:welcome:title', message: 'common:welcome:message' }));
                 dispatch(setClientRegisterIsLoading(false));
             })
             .catch(error => {
 // TODO: snackbar message in middleware interceptor
                 dispatch(setClientRegisterIsLoading(false));
+            })
+    }
+}
+
+export function requestOtp(phone)  {
+    return function(dispatch) {
+        const data = { phone }; // TODO: send lang
+        axios.post(BASE_BACKEND_URL + 'api/otp/request', data)
+            .catch(error => {
+                console.log('error : ', { ...error });
+                dispatch(showSnackbar({ title: 'otp:request:error:title', message: 'otp:request:error:message', severity: 'error' }));
             })
     }
 }
