@@ -106,9 +106,9 @@ export function clientRegister({ first_name, last_name, email, phone, otp, invit
     }
 }
 
-export function requestOtp(phone)  {
+export function requestOtp(phone, lang)  {
     return function(dispatch) {
-        const data = { phone }; // TODO: send lang
+        const data = { phone, lang };
         axios.post(BASE_BACKEND_URL + 'api/otp/request', data)
             .catch(error => {
                 console.log('error : ', { ...error });

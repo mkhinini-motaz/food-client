@@ -14,6 +14,7 @@ export default function Register(props) {
     const [ registrationFormData, setRegistrationFormData] = React.useState({});
 
     const clientRegisterIsLoading = useSelector(state => state.AuthReducer.clientRegisterIsLoading);
+    const selectedLang = useSelector(state => state.I18nReducer.selectedLang);
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
     const textAlignClassName = selectedLangWriteFrom === 'right' ? 'text-right' : '';
 
@@ -21,7 +22,7 @@ export default function Register(props) {
         setMainFormIsShown(false);
         setTimeout(() => { setPhoneConfirmationIsShown((previousIsShown) => true); }, COMPONENT_SHOW_DELAY);
         setRegistrationFormData(formData);
-        dispatch(requestOtp(formData.phone))
+        dispatch(requestOtp(formData.phone, selectedLang))
     };
     const onOtpSubmitForm = formData => {
         dispatch(clientRegister({ ...registrationFormData, otp: formData.otp, invite_code: props.inviteCode }))
