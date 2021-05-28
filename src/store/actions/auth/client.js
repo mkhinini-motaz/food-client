@@ -88,9 +88,9 @@ export function updateClientProfile({ first_name, last_name, email, phone, phone
     }
 }
 
-export function clientRegister({ first_name, last_name, email, phone, otp, password, password_confirmation })  {
+export function clientRegister({ first_name, last_name, email, phone, otp, invite_code, password, password_confirmation })  {
     return function(dispatch) {
-        const data = { first_name, last_name, email, phone, otp, password, password_confirmation };
+        const data = { first_name, last_name, email, phone, otp, invite_code, password, password_confirmation };
 
         dispatch(setClientRegisterIsLoading(true));
         axios.post(BASE_CLIENT_API_URL +  '/shop/' + SHOP_ID + '/register', data)

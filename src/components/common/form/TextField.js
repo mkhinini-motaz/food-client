@@ -1,5 +1,5 @@
 import React from 'react';
-import {FormControl, InputLabel, Input, FormHelperText} from '@material-ui/core';
+import { FormControl, InputLabel, Input, FormHelperText } from '@material-ui/core';
 
 export default function TextField(props) {
     const shrinkIsFalse = props.shrink === false;
@@ -24,6 +24,7 @@ export default function TextField(props) {
                 onChange={props.onChange ? props.onChange : () => {}}
                 type={props.isHidden ? 'password' : ''}
                 multiline={!! props.multiline}
+                disabled={props.disabled}
             />
             <FormHelperText component="span">{props.helperText}</FormHelperText>
         </FormControl>

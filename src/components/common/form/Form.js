@@ -1,14 +1,7 @@
 import React from 'react';
 import FormField from './FormField';
-import {availableLangs} from "../../../i18n";
 import Translate from "../Translate";
-import {
-    BASE_CLIENT_API_URL,
-    FORM_FIELD_TYPE_PASSWORD,
-    FORM_FIELD_TYPE_PHONE,
-    FORM_FIELD_TYPE_SUBMIT,
-    PHONE_REGEX, SHOP_ID
-} from "../../../constants";
+import { BASE_CLIENT_API_URL, FORM_FIELD_TYPE_PASSWORD, FORM_FIELD_TYPE_PHONE, FORM_FIELD_TYPE_SUBMIT, PHONE_REGEX, SHOP_ID, } from "../../../constants";
 import axios from "axios";
 
 export default function Form(props) {

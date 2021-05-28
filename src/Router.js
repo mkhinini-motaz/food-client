@@ -58,12 +58,13 @@ function clientRoutes(authClient) {
             }
         </Route>,
 
-        <Route key="client-route-register" exact path="/register" >
-            {clientIsAuthenticated ?
-                <Redirect to="/profile" /> :
-                <Layout><Register /></Layout>
-            }
-        </Route>,
+        <Route key="client-route-register" exact
+               path="/register/:inviteCode?"
+               component={(props) => clientIsAuthenticated ?
+                   <Redirect to="/profile" /> :
+                   <Layout><Register inviteCode={props.match.params.inviteCode} /></Layout>
+               }
+        />,
     ];
 
     return routes;

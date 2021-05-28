@@ -1,6 +1,7 @@
 {
     "common:copyright":"Copyright © 2021 GhostChef",
     "common:cancel": "Annuler",
+    "common:copy": "Copier",
     "common:confirm": "Confirmer",
     "common:save": "Enregistrer",
     "common:login": "S'authentifier",
@@ -33,6 +34,7 @@
     "form:password:label": "Mot de passe",
     "form:password_confirmation:label": "Confirmation mot de passe",
     "form:total:label": "Total",
+    "form:invite_code:label": "Code d'invite",
 
     "ingredient:quantity:1": "Un peu",
     "ingredient:quantity:2":  "Moyen",
@@ -52,5 +54,8 @@
     "validation:required": "Ce champ est obligatoire",
     "validation:phone:invalid": "Le numéro de téléphone n'est pas valide",
     "validation:phone:used": "Le numéro de téléphone est déjà utilisé",
-    "validation:password:confirmation": "Les mot de passe ne sont pas identiques"
+    "validation:password:confirmation": "Les mot de passe ne sont pas identiques",
+
+    "profile:invite_url:copied:title": "Lien copié",
+    "profile:invite_url:copied:message": "Le lien d'invitation est copié"
 }

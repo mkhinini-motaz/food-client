@@ -1,25 +1,26 @@
 import React from 'react';
-import {connect, useDispatch, useSelector} from 'react-redux'
-import { Typography } from '@material-ui/core';
+import { useDispatch, useSelector } from 'react-redux'
+import {Button, Typography} from '@material-ui/core';
+import FileCopyIcon from '@material-ui/icons/FileCopy';
 
-import { updateClientProfile } from '../../../store/actions'
-import {
-    COLOR_PRIMARY,
-    FORM_FIELD_TYPE_PHONE,
-    FORM_FIELD_TYPE_PASSWORD,
-    FORM_FIELD_TYPE_EMAIL,
-    FORM_FIELD_TYPE_SUBMIT,
-    BOX_SHADOW_CSS_RULE
-} from '../../../constants';
+import {showSnackbar, updateClientProfile} from '../../../store/actions'
+import { COLOR_PRIMARY, FORM_FIELD_TYPE_PHONE, FORM_FIELD_TYPE_PASSWORD, FORM_FIELD_TYPE_SUBMIT, BOX_SHADOW_CSS_RULE, } from '../../../constants';
 import Form from '../../../components/common/form/Form';
 import Translate from '../../../components/common/Translate';
 
 export default function Profile (props) {
     const dispatch = useDispatch();
     const authClient = useSelector(state => state.AuthReducer.authClient);
+    const inviteUrl = window.location.origin + '/register/' + authClient.invite_code;
     const clientProfileUpdateIsLoading = useSelector(state => state.AuthReducer.clientProfileUpdateIsLoading);
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
     const flexRowClassName = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
+    const textAlign = selectedLangWriteFrom === 'right' ? 'text-right' : '';
+
+    const copyInviteCodeToClipboard = () => {
+        navigator.clipboard.writeText(inviteUrl);
+        dispatch(showSnackbar({ title: 'profile:invite_url:copied:title', message: 'profile:invite_url:copied:message' }))
+    };
 
     const formFieldDescriptions = [
         {
@@ -29,11 +30,6 @@ export default function Profile (props) {
         {
             name: 'last_name',
             label: <Translate value="form:last_name:label" />,
-        },
-        {
-            name: 'email',
-            label: <Translate value="form:email:label" />,
-            type: FORM_FIELD_TYPE_EMAIL,
         },
         {
             name: 'phone',
@@ -62,11 +58,25 @@ export default function Profile (props) {
         },
     ];
 
+// TODO: translate Points
     return (
         <div className={'row p-2 ' + flexRowClassName}>
             <div className="col-12 col-sm-6 px-3 px-sm-2 py-2 py-sm-0 w-md-75 w-sm-100">
-                <div className={'bg-white text-center p-4 border_radius_15'} style={{ boxShadow: BOX_SHADOW_CSS_RULE }} >
-                    {authClient.loyalty_points_count} Points
+                <div className={'bg-white p-4 border_radius_15 ' + textAlign} style={{ boxShadow: BOX_SHADOW_CSS_RULE }} >
+                    <div className="mb-2">
+                        {authClient.loyalty_points_count} Points
+                    </div>
+                    <div>
+                        <span className="mr-3">
+                            {inviteUrl}
+                        </span>
+                        <Button variant="contained" onClick={copyInviteCodeToClipboard} color="primary" className="mt-2">
+                            <FileCopyIcon />
+                            <span className="d-none d-sm-inline">
+                                <Translate value="common:copy" />
+                            </span>
+                        </Button>
+                    </div>
                 </div>
             </div>
             <div className="col-12 col-sm-6 px-3 px-sm-2 py-3 py-sm-0 w-md-75 w-sm-100">

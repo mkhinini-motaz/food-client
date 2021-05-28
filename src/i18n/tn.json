@@ -1,6 +1,7 @@
 {
     "common:copyright":"Copyright © 2021 GhostChef",
     "common:cancel": "Annuler",
+    "common:copy": "Copier",
     "common:confirm": "Confirmer",
     "common:save": "Sajjal",
     "common:login": "Connecti",
@@ -34,6 +35,7 @@
     "form:password:label": "Mot de passe",
     "form:password_confirmation:label": "Confirmation mot de passe",
     "form:total:label": "Total",
+    "form:invite_code:label": "Code d'invite",
 
     "cart:promo_code:label": "Code promo",
     "cart:additional_note:label": "Tzidech twassi 7aja",
@@ -53,5 +55,8 @@
     "validation:required": "Champ hadha obligatoire",
     "validation:phone:invalid": "Noumrou telifoun mouch s7i7",
     "validation:phone:used": "Noumrou telifoun dèjà mosta3mal",
-    "validation:password:confirmation": "Mot de passe mouch kif kif"
+    "validation:password:confirmation": "Mot de passe mouch kif kif",
+
+    "profile:invite_url:copied:title": "Lien copié",
+    "profile:invite_url:copied:message": "Lien d'invitation copié"
 }

@@ -1,6 +1,7 @@
 {
     "common:copyright":"حقوق النشر © 2021 GhostChef",
     "common:cancel": "إلغاء",
+    "common:copy": "نسخ",
     "common:confirm": "تأكيد",
     "common:save": "حفظ",
     "common:login": "تسجيل الدخول",
@@ -33,6 +34,7 @@
     "form:password:label": "كلمة السر",
     "form:password_confirmation:label": "تأكيد كلمة السر",
     "form:total:label": "المجموع",
+    "form:invite_code:label": "كود الدعوة",
 
     "ingredient:quantity:1": "قليل",
     "ingredient:quantity:2": "عادي",
@@ -53,5 +55,8 @@
     "validation:required": "هذا الحقل إلزامي",
     "validation:phone:invalid": "رقم الهاتف ليس صحيح",
     "validation:phone:used": "رقم الهاتف مستخدم",
-    "validation:password:confirmation": "كلمات المرور ليست متطابقة"
+    "validation:password:confirmation": "كلمات المرور ليست متطابقة",
+
+    "profile:invite_url:copied:title": "تم نسخ الرابط",
+    "profile:invite_url:copied:message": "تم نسخ رابط الدعوة"
 }

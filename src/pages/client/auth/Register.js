@@ -24,7 +24,7 @@ export default function Register(props) {
         dispatch(requestOtp(formData.phone))
     };
     const onOtpSubmitForm = formData => {
-        dispatch(clientRegister({ ...registrationFormData, otp: formData.otp }))
+        dispatch(clientRegister({ ...registrationFormData, otp: formData.otp, invite_code: props.inviteCode }))
     };
 
     const formFieldsDescription = [
@@ -58,7 +58,7 @@ export default function Register(props) {
             label: <Translate value="common:save" />,
             color: 'white',
             backgroundColor: COLOR_PRIMARY,
-            isLoading: clientRegisterIsLoading,
+            isLoading: clientRegisterIsLoading, // TODO: not working, should disable multiple clicks
         },
     ];
     const otpFormFieldsDescription = [
@@ -68,7 +68,7 @@ export default function Register(props) {
             label: <Translate value="otp:submit" />,
             color: 'white',
             backgroundColor: COLOR_PRIMARY,
-            isLoading: clientRegisterIsLoading,
+            isLoading: clientRegisterIsLoading, // TODO: not working, should disable multiple clicks
         },
     ];
 

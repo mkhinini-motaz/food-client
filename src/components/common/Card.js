@@ -1,6 +1,6 @@
 import React from 'react';
 import { makeStyles } from '@material-ui/core/styles';
-import { Card as MuiCard, CardActionArea, CardActions, CardContent, CardMedia, Typography } from '@material-ui/core';
+import { Card as MuiCard, CardActionArea, CardActions, CardContent, Typography } from '@material-ui/core';
 import Grow from '@material-ui/core/Grow';
 
 import { BOX_SHADOW_CSS_RULE, IMAGE_WITH_TEXT_TINT } from "../../constants";
