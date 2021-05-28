@@ -1,10 +1,12 @@
 import React from 'react';
 import {FormControl, InputLabel, Input, FormHelperText} from '@material-ui/core';
+import {useSelector} from "react-redux";
 
 export default function PasswordField(props) {
     const shrinkIsFalse = props.shrink === false;
     const labelStyle    = shrinkIsFalse ? {} : { fontSize: '1.25rem' };
     const isRequired    = props.required === undefined ? true : props.required;
+    const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
 
     return (
         <div>
@@ -25,7 +27,7 @@ export default function PasswordField(props) {
                     onChange={props.onChange ? props.onChange : () => {}}
                     type="password"
                 />
-                <FormHelperText component="span">{props.helperText}</FormHelperText>
+                <FormHelperText component="span" className={'float-' + selectedLangWriteFrom}>{props.helperText}</FormHelperText>
             </FormControl>
         </div>
     );

@@ -1,10 +1,12 @@
 import React from 'react';
 import { FormControl, InputLabel, Input, FormHelperText } from '@material-ui/core';
+import {useSelector} from "react-redux";
 
 export default function TextField(props) {
     const shrinkIsFalse = props.shrink === false;
     const labelStyle    = shrinkIsFalse ? {} : { fontSize: '1.25rem' };
     const isRequired    = props.required === undefined ? true : props.required;
+    const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
 
     return (
         <FormControl error={props.error} className={'w-100 my-2'} >
@@ -26,7 +28,7 @@ export default function TextField(props) {
                 multiline={!! props.multiline}
                 disabled={props.disabled}
             />
-            <FormHelperText component="span">{props.helperText}</FormHelperText>
+            <FormHelperText component="span" className={'float-' + selectedLangWriteFrom}>{props.helperText}</FormHelperText>
         </FormControl>
     );
 }
