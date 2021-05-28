@@ -56,6 +56,8 @@
     "validation:phone:used": "The phone number is already used",
     "validation:password:confirmation": "Passwords are not identical",
 
+    "profile:loyalty_points": "Points",
     "profile:invite_url:copied:title": "Link copied",
-    "profile:invite_url:copied:message": "Invitation link copied"
+    "profile:invite_url:copied:message": "Invitation link copied",
+    "profile:invite_url:description": "Invite your friends by sharing this link and earn loyalty points"
 }

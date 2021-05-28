@@ -16,6 +16,8 @@ export default function Profile (props) {
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
     const flexRowClassName = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
     const textAlign = selectedLangWriteFrom === 'right' ? 'text-right' : '';
+    const loyaltyPointsCountMarginX = selectedLangWriteFrom === 'right' ? 'ml-1' : 'mr-1';
+    const inviteUrlMarginX = selectedLangWriteFrom === 'right' ? 'ml-3' : 'mr-3';
 
     const copyInviteCodeToClipboard = () => {
         navigator.clipboard.writeText(inviteUrl);
@@ -63,19 +65,27 @@ export default function Profile (props) {
         <div className={'row p-2 ' + flexRowClassName}>
             <div className="col-12 col-sm-6 px-3 px-sm-2 py-2 py-sm-0 w-md-75 w-sm-100">
                 <div className={'bg-white p-4 border_radius_15 ' + textAlign} style={{ boxShadow: BOX_SHADOW_CSS_RULE }} >
-                    <div className="mb-2">
-                        {authClient.loyalty_points_count} Points
+                    <div className={'mb-2 d-flex ' + flexRowClassName} >
+                        <span className={loyaltyPointsCountMarginX}>{authClient.loyalty_points_count}</span>
+                        <Translate value="profile:loyalty_points" />
                     </div>
                     <div>
-                        <span className="mr-3">
-                            {inviteUrl}
-                        </span>
-                        <Button variant="contained" onClick={copyInviteCodeToClipboard} color="primary" className="mt-2">
-                            <FileCopyIcon />
-                            <span className="d-none d-sm-inline">
+                        <div>
+                            <Typography variant="span" component="span" color="secondary" align={selectedLangWriteFrom}>
+                                <Translate value="profile:invite_url:description" />
+                            </Typography>
+                        </div>
+                        <div className={'mt-2 d-flex ' + flexRowClassName} >
+                            <span className={inviteUrlMarginX}>
+                                {inviteUrl}
+                            </span>
+                            <Button variant="contained" onClick={copyInviteCodeToClipboard} color="primary" >
+                                <FileCopyIcon />
+                                <span className="d-none d-sm-inline">
                                 <Translate value="common:copy" />
                             </span>
-                        </Button>
+                            </Button>
+                        </div>
                     </div>
                 </div>
             </div>
