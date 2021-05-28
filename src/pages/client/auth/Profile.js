@@ -85,7 +85,7 @@ export default function Profile () {
                                 <Translate value="profile:invite_url:description" />
                             </Typography>
                         </div>
-                        <div className={'mt-2 d-flex align-items-center ' + flexRowClassName} >
+                        <div className={'mt-2 d-flex align-items-center word_break_break_word ' + flexRowClassName} >
                             <span className={inviteUrlMarginX}>
                                 {inviteUrl}
                             </span>
