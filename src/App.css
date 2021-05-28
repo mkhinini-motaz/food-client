@@ -90,6 +90,10 @@
     line-height: 1.5;
 }
 
+.profile_loyalty_points .translated_ar {
+    line-height: 1.8;
+}
+
 .main_layout_container {
     min-height: 100vh;
 }
@@ -215,6 +219,14 @@
 
 .border_radius_15 {
     border-radius: 15px;
+}
+
+.border_radius_30 {
+    border-radius: 30px;
+}
+
+.border_radius_50p {
+    border-radius: 50%;
 }
 
 @media (max-width: 767.98px) {

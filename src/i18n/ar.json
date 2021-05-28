@@ -57,7 +57,7 @@
     "validation:phone:used": "رقم الهاتف مستخدم",
     "validation:password:confirmation": "كلمات المرور ليست متطابقة",
 
-    "profile:loyalty_points": "نقاط",
+    "profile:loyalty_points": "نقاط وفاء",
     "profile:invite_url:copied:title": "تم نسخ الرابط",
     "profile:invite_url:copied:message": "تم نسخ رابط الدعوة",
     "profile:invite_url:description": "قم بدعوة أصدقائك من خلال مشاركة هذا الرابط واكسب نقاط الولاء"
