@@ -1,19 +1,11 @@
-import {
-    SET_CART_PRODUCT_TYPE_FIXED,
-    SET_CART_PRODUCTS,
-    SET_CART_ADDRESS,
-    PERSIST_REHYDRATE,
-    CREATE_CART_PRODUCT_WITH_INGREDIENTS,
-    DELETE_CART_PRODUCT_WITH_INGREDIENTS,
-    SET_CART_PROMO_CODE,
-    SET_CART_PROMO_CODE_IS_LOADING, SET_ADDITIONAL_NOTE,
-} from '../actions';
+import { SET_CART_PRODUCT_TYPE_FIXED, SET_CART_PRODUCTS, SET_CART_ADDRESS, PERSIST_REHYDRATE, CREATE_CART_PRODUCT_WITH_INGREDIENTS, DELETE_CART_PRODUCT_WITH_INGREDIENTS, SET_CART_PROMO_CODE, SET_CART_PROMO_CODE_IS_LOADING, SET_ADDITIONAL_NOTE, } from '../actions';
 
 export const initialCartReducerState = {
     products: [ ],
     address: {},
     promoCode: null,
     promoCodeIsLoading: false,
+    orderSubmitIsLoading: false,
     additionalNote: '',
 };
 
@@ -71,4 +63,42 @@ export default (state = initialCartReducerState, action) => {
     }
 
     return state;
+};
+
+
+export const cartReducerDataToOrderSubmitData = ({ products, address, promoCode, additionalNote }) => {
+    const data = {
+        delivery_latitude: address.lat,
+        delivery_longitude: address.lng,
+    };
+
+    if (additionalNote) {
+        data.additional_note = additionalNote;
+    }
+    if (promoCode) {
+        data.promo_code_id = promoCode.id;
+    }
+
+    const productsToSubmit = [];
+    let productToSubmit;
+    for (let product of products) {
+        productToSubmit = {
+            id: product.product_id,
+            product_count: product.product_count,
+        };
+
+        if (product.ingredients) {
+            productToSubmit.ingredients = [];
+            for (let ingredient of product.ingredients) {
+                productToSubmit.ingredients.push({
+                    id: ingredient.id,
+                    quantity: ingredient.quantity,
+                });
+            }
+        }
+
+        productsToSubmit.push(product);
+    }
+    data.products = productsToSubmit;
+    return data;
 };

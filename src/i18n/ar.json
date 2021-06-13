@@ -45,6 +45,8 @@
     "cart:additional_note:label": "مذكرة إضافية",
     "cart:delivery:label": "توصيل",
     "cart:order:submit": "تأكيد الطلب",
+    "cart:order:submit:success": "تم تسجيل طلبك",
+    "cart:order:submit:error": "كان هناك خطأ في معالجة طلبك",
 
     "lang:fr": "فرنسية",
     "lang:en": "إنجليزية",
@@ -60,5 +62,7 @@
     "profile:loyalty_points": "نقاط وفاء",
     "profile:invite_url:copied:title": "تم نسخ الرابط",
     "profile:invite_url:copied:message": "تم نسخ رابط الدعوة",
-    "profile:invite_url:description": "قم بدعوة أصدقائك من خلال مشاركة هذا الرابط واكسب نقاط الولاء"
+    "profile:invite_url:description": "قم بدعوة أصدقائك من خلال مشاركة هذا الرابط واكسب نقاط الولاء",
+
+    "client:need_login": "الرجاء تسجيل الدخول قبل المتابعة"
 }

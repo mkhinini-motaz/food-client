@@ -18,7 +18,7 @@ export default function SubmitButton(props) {
         <div key="form-submit-button" className="w-100 my-2">
             {props.isLoading ?
                 <Loader size={40} /> :
-                <Button variant="contained" className={className} style={buttonStyle} type="submit">
+                <Button variant="contained" className={className} style={buttonStyle} type="submit" onClick={props.onClick}>
                     {props.label}
                 </Button>
             }

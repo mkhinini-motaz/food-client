@@ -15,6 +15,7 @@ export default function GoogleMapField(props) {
 
     navigator.geolocation.getCurrentPosition((position) => {
         const currentPosition = { lat: position.coords.latitude, lng: position.coords.longitude };
+        props.onChange(currentPosition);
         setPosition(currentPosition);
         setTimeout(() => { // TODO: change into if mapIsShown execute function
             setCenter(currentPosition);

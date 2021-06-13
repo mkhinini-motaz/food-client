@@ -45,6 +45,8 @@
     "cart:delivery:label": "Livraison",
     "cart:additional_note:label": "Note supplémentaire",
     "cart:order:submit": "Valider commande",
+    "cart:order:submit:success": "Votre commande a été enregistré",
+    "cart:order:submit:error": "Il y a eu une erreur lors du traitement de votre commande",
 
     "lang:fr": "Français",
     "lang:en": "Anglais",
@@ -59,5 +61,7 @@
     "profile:loyalty_points": "Points de fidélité",
     "profile:invite_url:copied:title": "Lien copié",
     "profile:invite_url:copied:message": "Le lien d'invitation est copié",
-    "profile:invite_url:description": "Inviter vos amis en partageant ce lien et gagner des points de fidélité"
+    "profile:invite_url:description": "Inviter vos amis en partageant ce lien et gagner des points de fidélité",
+
+    "client:need_login": "Veuillez vous connecter avant de continuer"
 }

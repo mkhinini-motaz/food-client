@@ -15,7 +15,7 @@ export default function Map(props) {
     return (
         <Collapse in={isShown}>
             <div className={'bg-white my-2 p-2'} style={{ boxShadow: BOX_SHADOW_CSS_RULE }}>
-                <GoogleMapField height="40vh" />
+                <GoogleMapField onChange={onChange} height="40vh" />
             </div>
         </Collapse>
     );

@@ -1,7 +1,10 @@
 import axios from "axios";
 
 import { BASE_CLIENT_API_URL } from "../../constants";
-import { SET_CART_PRODUCT_TYPE_FIXED, CREATE_CART_PRODUCT_WITH_INGREDIENTS, SET_CART_PRODUCTS, SET_CART_ADDRESS, SET_CART_PROMO_CODE, SET_CART_PROMO_CODE_IS_LOADING, DELETE_CART_PRODUCT_WITH_INGREDIENTS, SET_ADDITIONAL_NOTE, } from './types';
+import { SET_CART_PRODUCT_TYPE_FIXED, CREATE_CART_PRODUCT_WITH_INGREDIENTS, SET_CART_PRODUCTS, SET_CART_ADDRESS, SET_CART_PROMO_CODE, SET_CART_PROMO_CODE_IS_LOADING, DELETE_CART_PRODUCT_WITH_INGREDIENTS, SET_ADDITIONAL_NOTE, SET_ORDER_SUBMIT_IS_LOADING, ORDER_SUCCESS } from './types';
+import {attemptClientLogout} from "./auth/client";
+import {showSnackbar} from "./snackbar";
+import {cartReducerDataToOrderSubmitData} from "../reducers/CartReducer";
 
 export function setCartProductTypeFixed({ product_id, product_count }) {
     return { type: SET_CART_PRODUCT_TYPE_FIXED, payload: { product_id, product_count } };
@@ -31,8 +34,16 @@ export function setCartPromoCodeIsLoading(status) {
     return { type: SET_CART_PROMO_CODE_IS_LOADING, payload: status };
 }
 
+export function setOrderSubmitIsLoading(status) {
+    return { type: SET_ORDER_SUBMIT_IS_LOADING, payload: status };
+}
+
 export function setAdditionalNote(additionalNote) {
     return { type: SET_ADDITIONAL_NOTE, payload: additionalNote };
+}
+
+export function orderSuccess() {
+    return { type: ORDER_SUCCESS };
 }
 
 export function getPromoCode(code) {
@@ -52,6 +63,32 @@ export function getPromoCode(code) {
             .catch(error => {
                 dispatch(setCartPromoCode(null));
                 dispatch(setCartPromoCodeIsLoading(false));
+            })
+    }
+}
+
+export function submitOrder(cartReducerData) {
+    return function(dispatch) {
+        dispatch(setOrderSubmitIsLoading(true));
+        const url = BASE_CLIENT_API_URL + '/order';
+        const data = cartReducerDataToOrderSubmitData(cartReducerData);
+
+        axios.post(url, data)
+            .then(response => {
+                dispatch(orderSuccess());
+                dispatch(showSnackbar({ message: 'cart:order:submit:success' }));
+                dispatch(setOrderSubmitIsLoading(false));
+            })
+            .catch(error => {
+                dispatch(setOrderSubmitIsLoading(false));
+                dispatch(showSnackbar({ message: 'cart:order:submit:error' })); // TODO: make more specific
+
+                if (error.response.status === 403) {
+                    dispatch(attemptClientLogout());
+                    window.location.pathname = 'login';
+                    dispatch(showSnackbar({ message: 'client:need_login' }));
+                }
+
             })
     }
 }

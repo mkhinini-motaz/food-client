@@ -45,6 +45,8 @@
     "cart:delivery:label": "Delivery",
     "cart:additional_note:label": "Additional note",
     "cart:order:submit": "Submit order",
+    "cart:order:submit:success": "Your order has been saved",
+    "cart:order:submit:error": "There was an error while processing your order",
 
     "lang:fr": "French",
     "lang:en": "English",
@@ -59,5 +61,7 @@
     "profile:loyalty_points": "Loyalty points",
     "profile:invite_url:copied:title": "Link copied",
     "profile:invite_url:copied:message": "Invitation link copied",
-    "profile:invite_url:description": "Invite your friends by sharing this link and earn loyalty points"
+    "profile:invite_url:description": "Invite your friends by sharing this link and earn loyalty points",
+
+    "client:need_login": "Please login before continuing"
 }

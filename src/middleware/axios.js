@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 export default function register() {
-    axios.interceptors.request.use((config) => {
+    axios.interceptors.request.use(config => {
         config.headers.Accept = 'application/json';
         config.headers['Content-Type'] = 'application/json; charset=utf-8';
         if (config.url.indexOf('/api/client')) {
