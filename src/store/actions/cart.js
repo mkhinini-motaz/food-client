@@ -81,7 +81,7 @@ export function submitOrder(cartReducerData) {
             })
             .catch(error => {
                 dispatch(setOrderSubmitIsLoading(false));
-                dispatch(showSnackbar({ message: 'cart:order:submit:error' })); // TODO: make more specific
+                dispatch(showSnackbar({ message: 'cart:order:submit:error', severity: 'error' })); // TODO: make more specific
 
                 if (error.response.status === 403) {
                     dispatch(attemptClientLogout());
