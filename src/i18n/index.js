@@ -7,21 +7,22 @@ import ar from './ar.json'
 
 export const i18n = { fr, en, tn, ar, };
 
-export const defaultLang = { name: 'Français', code: 'fr', writeFrom: 'left' };
-
 export const availableLangs = {
-    fr: defaultLang,
+    fr: { name: 'Français', code: 'fr', writeFrom: 'left' },
     en: { name: 'English', code: 'en', writeFrom: 'left' },
     tn: { name: 'Tounsi',  code: 'tn', writeFrom: 'left' },
     ar: { name: 'عربى',    code: 'ar', writeFrom: 'right' },
 };
 
+const navigatorLang = window.navigator.language.substr(0, 2);
+export const defaultLang = availableLangs[navigatorLang] || availableLangs.fr;
+
 /**
  * @see {i18n folder} function requires a translations object,
  *
- * @param {string} translationKey
- * @param {string} languageCode
- * @param {boolean} textOnly
+ * @param {string}  translationKey
+ * @param {string}  languageCode
+ * @param {bool}    textOnly
  *
  * @returns {string}
  */
