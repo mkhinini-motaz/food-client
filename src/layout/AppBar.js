@@ -6,16 +6,20 @@ import PersonIcon from "@material-ui/icons/Person";
 import PersonAddIcon from '@material-ui/icons/PersonAdd';
 import ExitToAppIcon from "@material-ui/icons/ExitToApp";
 import ShoppingCartOutlinedIcon from "@material-ui/icons/ShoppingCartOutlined";
+import MenuIcon from '@material-ui/icons/Menu';
 
 import { attemptClientLogout } from "../store/actions";
 import BackToTop from "../components/common/BackToTop";
 import I18nSelect from "../components/common/I18nSelect";
 import Translate from "../components/common/Translate";
+import { openSideDrawer } from "../store/actions/sideDrawer";
 
 export default function AppBar(props) {
 	const dispatch = useDispatch();
 	const authClient = useSelector((state) => state.AuthReducer.authClient);
 	const clientIsAuthenticated = !!localStorage.getItem("client_access_token") && !!authClient.id;
+	const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
+	const marginRule = selectedLangWriteFrom === 'left' ? 'ml-auto' : 'mr-auto';
 
 	const styles = {
 		logoLink: { textDecoration: "none", fontWeight: 500, fontSize: "1.25rem" },
@@ -57,13 +61,17 @@ export default function AppBar(props) {
 
 	return (
 		<BackToTop appbarBackgroundColor={props.appbarBackgroundColor}>
-			<MenuItem className="mx-1">
-				<Link to="/" style={styles.logoLink}>
-					<img width="50px" height="50px" src="/img/ghost1.svg" alt="logo" />
-				</Link>
-			</MenuItem>
+			<IconButton
+				aria-label="open drawer"
+				onClick={() => dispatch(openSideDrawer())}
+				variant="contained"
+				edge="start"
+				className="color_white"
+			>
+				<MenuIcon />
+			</IconButton>
 
-			<MenuItem className="ml-auto menu-item">
+			<MenuItem className={'menu-item ' + marginRule}>
 				<Tooltip title={<Translate value={clientIsAuthenticated ? "common:profile" : "common:login"} />} >
 					<IconButton
 						to={clientIsAuthenticated ? "/profile" : "/login"}

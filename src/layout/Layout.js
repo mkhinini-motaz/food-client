@@ -9,6 +9,7 @@ import ProductDeleteDialog from "../components/product/ProductDeleteDialog";
 import Snackbar from "../components/common/Snackbar";
 import { COLOR_PRIMARY } from "../constants";
 import InstallPwa from "../components/common/InstallPwa";
+import SideDrawer from "./SideDrawer";
 
 class Layout extends React.Component {
 	render() {
@@ -36,6 +37,7 @@ class Layout extends React.Component {
 					cartCount={cartProps.cartCount}
 				/>
 				<div className="mx-auto w-md-75 w-sm-100" style={styles.mainDiv}>
+					<SideDrawer cartCount={cartProps.cartCount} />
 					<div className="container-fluid">{this.props.children}</div>
 				</div>
 				<Footer />

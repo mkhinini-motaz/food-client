@@ -8,6 +8,7 @@ import useScrollTrigger from '@material-ui/core/useScrollTrigger';
 import Fab from '@material-ui/core/Fab';
 import KeyboardArrowUpIcon from '@material-ui/icons/KeyboardArrowUp';
 import Zoom from '@material-ui/core/Zoom';
+import { useSelector } from "react-redux";
 
 const useStyles = makeStyles((theme) => ({
   root: {
@@ -54,12 +55,14 @@ function backToTopStyles(props) {
 
 export default function BackToTop(props) {
     const styles = backToTopStyles(props);
+    const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
+    const flexRowClassName = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
 
     return (
         <div>
             <CssBaseline />
             <AppBar style={styles.appbar}>
-                <Toolbar>
+                <Toolbar className={flexRowClassName}>
                     {props.children}
                 </Toolbar>
             </AppBar>
