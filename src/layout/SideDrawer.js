@@ -3,7 +3,7 @@ import { Divider, Drawer, IconButton, Typography, Badge, } from '@material-ui/co
 import PersonIcon from "@material-ui/icons/Person";
 import PersonAddIcon from '@material-ui/icons/PersonAdd';
 import ExitToAppIcon from "@material-ui/icons/ExitToApp";
-import ShoppingCartOutlinedIcon from "@material-ui/icons/ShoppingCartOutlined";
+import ShoppingCart from "@material-ui/icons/ShoppingCart";
 import { Home } from "@material-ui/icons";
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
@@ -86,7 +86,7 @@ export default function SideDrawer(props) {
 			<div className={paddingRule}>
 				<Link to="/cart" className={flexRowRule}>
 					<IconButton>
-						<ShoppingCartOutlinedIcon />
+						<ShoppingCart />
 						{! props.cartCount ? "" : (
 							<Badge
 								badgeContent={props.cartCount}

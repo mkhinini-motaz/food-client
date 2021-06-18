@@ -5,7 +5,7 @@ import { Badge, IconButton, MenuItem, Tooltip, } from "@material-ui/core";
 import PersonIcon from "@material-ui/icons/Person";
 import PersonAddIcon from '@material-ui/icons/PersonAdd';
 import ExitToAppIcon from "@material-ui/icons/ExitToApp";
-import ShoppingCartOutlinedIcon from "@material-ui/icons/ShoppingCartOutlined";
+import ShoppingCart from "@material-ui/icons/ShoppingCart";
 import MenuIcon from '@material-ui/icons/Menu';
 
 import { attemptClientLogout } from "../store/actions";
@@ -92,7 +92,7 @@ export default function AppBar(props) {
 			<MenuItem className="menu-item">
 				<Tooltip title={<Translate value="common:cart" />} >
 					<IconButton aria-label="cart" component={Link} to="/cart">
-						<ShoppingCartOutlinedIcon />
+						<ShoppingCart />
 						{! props.cartCount ? (
 							""
 						) : (
