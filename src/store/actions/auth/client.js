@@ -37,8 +37,8 @@ export function attemptClientLogout() {
     return function(dispatch) {
         dispatch(setClientLogoutIsLoading(true));
         dispatch(clientLogoutSuccess());
-// TODO: snackback logout success
         dispatch(setClientLogoutIsLoading(false));
+        dispatch(showSnackbar({ message: 'common:logout:message' }));
     };
 }
 

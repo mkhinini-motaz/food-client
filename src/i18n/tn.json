@@ -6,6 +6,7 @@
     "common:save": "Sajjal",
     "common:login": "Connecti",
     "common:logout": "Deconnecti",
+    "common:logout:message": "Hak déconnecté",
     "common:forgot-password?": "Nsit mot de passe ?",
     "common:profile": "Profil",
     "common:language": "Lougha",

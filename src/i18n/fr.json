@@ -6,6 +6,7 @@
     "common:save": "Enregistrer",
     "common:login": "S'authentifier",
     "common:logout": "Se déconnecter",
+    "common:logout:message": "Vous êtes déconnecté",
     "common:forgot-password?": "Mot de passe oublié ?",
     "common:profile": "Profil",
     "common:language": "Langue",

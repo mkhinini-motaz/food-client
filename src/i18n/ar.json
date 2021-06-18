@@ -6,6 +6,7 @@
     "common:save": "حفظ",
     "common:login": "تسجيل الدخول",
     "common:logout": "تسجيل خروج",
+    "common:logout:message": "لقد قمت بتسجيل الخروج",
     "common:forgot-password?": "نسيت كلمة المرور ؟",
     "common:profile": "الحساب الشخصي",
     "common:language": "لغة",

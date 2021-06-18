@@ -6,6 +6,7 @@
     "common:save": "Save",
     "common:login": "Login",
     "common:logout": "Logout",
+    "common:logout:message": "You are logged out",
     "common:forgot-password?": "Forgot password ?",
     "common:profile": "Profile",
     "common:language": "Language",
