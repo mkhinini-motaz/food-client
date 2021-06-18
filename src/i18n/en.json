@@ -15,6 +15,7 @@
     "common:register:description": "Register to our plateforme in order to benefit from our loyalty program",
     "common:install": "Install",
     "common:home": "Home",
+    "common:loyalty_program": "Loyalty program",
     "common:welcome:title": "Welcome",
     "common:welcome:message": "Registration successfully completed",
 

@@ -4,6 +4,7 @@ import PersonIcon from "@material-ui/icons/Person";
 import PersonAddIcon from '@material-ui/icons/PersonAdd';
 import ExitToAppIcon from "@material-ui/icons/ExitToApp";
 import ShoppingCart from "@material-ui/icons/ShoppingCart";
+import LoyaltyIcon from '@material-ui/icons/Loyalty';
 import { Home } from "@material-ui/icons";
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
@@ -25,6 +26,7 @@ export default function SideDrawer(props) {
 
 	let logoutLink = '';
 	let registerLink = '';
+	let loyaltyProgramLink = '';
 	if (clientIsAuthenticated) {
 		logoutLink = (
 			<div className={paddingRule + ' ' + logoutFlexRowRule} onClick={() => dispatch(attemptClientLogout())}>
@@ -34,6 +36,16 @@ export default function SideDrawer(props) {
 				</Typography>
 			</div>
 		);
+		loyaltyProgramLink = (
+            <div className={paddingRule}>
+                <Link to="/register" className={flexRowRule}>
+                    <IconButton><LoyaltyIcon /></IconButton>
+                    <Typography variant="body1" color="textPrimary" component="span">
+                        <Translate value="common:loyalty_program" />
+                    </Typography>
+                </Link>
+            </div>
+        );
 	} else {
 		registerLink = (
 			<div className={paddingRule}>
