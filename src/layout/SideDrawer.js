@@ -21,12 +21,13 @@ export default function SideDrawer(props) {
 	const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
 	const paddingRule = selectedLangWriteFrom === 'left' ? 'pr-4' : 'pl-4 text-right';
 	const flexRowRule = selectedLangWriteFrom === 'left' ? '' : 'd-inline-flex flex-row-reverse align-items-center';
+	const logoutFlexRowRule = selectedLangWriteFrom === 'left' ? '' : 'd-flex flex-row-reverse align-items-center';
 
 	let logoutLink = '';
 	let registerLink = '';
 	if (clientIsAuthenticated) {
 		logoutLink = (
-			<div className={paddingRule + ' ' + flexRowRule}>
+			<div className={paddingRule + ' ' + logoutFlexRowRule}>
 				<IconButton
 					onClick={() => dispatch(attemptClientLogout())}
 				>
