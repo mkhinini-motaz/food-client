@@ -9,6 +9,7 @@ import CategoryShow from "./pages/client/category/CategoryShow";
 import Login from "./pages/client/auth/Login";
 import Profile from "./pages/client/auth/Profile";
 import Register from "./pages/client/auth/Register";
+import LoyaltyProgram from "./pages/client/LoyaltyProgram";
 
 function Router(props) {
     let authClient   = useSelector(state => state.AuthReducer.authClient);
@@ -67,6 +68,13 @@ function clientRoutes(authClient) {
         />,
     ];
 
+    if (clientIsAuthenticated) {
+        routes.push(
+            <Route key="client-route-loyalty-program" exact path="/loyalty" >
+                <Layout><LoyaltyProgram /></Layout>
+            </Route>
+        );
+    }
     return routes;
 }
 
