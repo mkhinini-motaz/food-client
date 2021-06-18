@@ -27,12 +27,8 @@ export default function SideDrawer(props) {
 	let registerLink = '';
 	if (clientIsAuthenticated) {
 		logoutLink = (
-			<div className={paddingRule + ' ' + logoutFlexRowRule}>
-				<IconButton
-					onClick={() => dispatch(attemptClientLogout())}
-				>
-					<ExitToAppIcon />
-				</IconButton>
+			<div className={paddingRule + ' ' + logoutFlexRowRule} onClick={() => dispatch(attemptClientLogout())}>
+				<IconButton><ExitToAppIcon /></IconButton>
 				<Typography variant="body1" color="textPrimary" component="span">
 					<Translate value="common:logout" />
 				</Typography>
