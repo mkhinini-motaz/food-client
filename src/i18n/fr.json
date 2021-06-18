@@ -13,6 +13,7 @@
     "common:register": "Inscription",
     "common:register:description": "Inscrivez vous dans notre plateforme pour profiter de notre programme de fidélité",
     "common:install": "Installer",
+    "common:home": "Acceuil",
     "common:welcome:title": "Bienvenue",
     "common:welcome:message": "Inscription effectué avec succés",
 

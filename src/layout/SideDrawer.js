@@ -4,8 +4,9 @@ import PersonIcon from "@material-ui/icons/Person";
 import PersonAddIcon from '@material-ui/icons/PersonAdd';
 import ExitToAppIcon from "@material-ui/icons/ExitToApp";
 import ShoppingCartOutlinedIcon from "@material-ui/icons/ShoppingCartOutlined";
-import { useDispatch, useSelector } from "react-redux";
+import { Home } from "@material-ui/icons";
 import { Link } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
 
 import { closeSideDrawer } from "../store/actions/sideDrawer";
 import { COLOR_PRIMARY } from "../constants";
@@ -15,15 +16,17 @@ import { attemptClientLogout } from "../store/actions";
 export default function SideDrawer(props) {
 	const dispatch = useDispatch();
 	const isOpen = useSelector(state => state.SideDrawerReducer.isOpen);
-	const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
 	const authClient = useSelector(state => state.AuthReducer.authClient);
 	const clientIsAuthenticated = !!localStorage.getItem("client_access_token") && !!authClient.id;
+	const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
+	const paddingRule = selectedLangWriteFrom === 'left' ? 'pr-4' : 'pl-4 text-right';
+	const flexRowRule = selectedLangWriteFrom === 'left' ? '' : 'd-inline-flex flex-row-reverse align-items-center';
 
 	let logoutLink = '';
 	let registerLink = '';
 	if (clientIsAuthenticated) {
 		logoutLink = (
-			<div className="pr-4">
+			<div className={paddingRule + ' ' + flexRowRule}>
 				<IconButton
 					onClick={() => dispatch(attemptClientLogout())}
 				>
@@ -36,8 +39,8 @@ export default function SideDrawer(props) {
 		);
 	} else {
 		registerLink = (
-			<div className="pr-4">
-				<Link to="/register">
+			<div className={paddingRule}>
+				<Link to="/register" className={flexRowRule}>
 					<IconButton><PersonAddIcon /></IconButton>
 					<Typography variant="body1" color="textPrimary" component="span">
 						<Translate value="common:register" />
@@ -61,8 +64,17 @@ export default function SideDrawer(props) {
 			</div>
 			<Divider />
 
-			<div className="pr-4">
-				<Link to={clientIsAuthenticated ? "/profile" : "/login"}>
+			<div className={paddingRule}>
+				<Link to="/" className={flexRowRule}>
+					<IconButton><Home /></IconButton>
+					<Typography variant="body1" color="textPrimary" component="span">
+						<Translate value="common:home" />
+					</Typography>
+				</Link>
+			</div>
+
+			<div className={paddingRule}>
+				<Link to={clientIsAuthenticated ? "/profile" : "/login"} className={flexRowRule}>
 					<IconButton><PersonIcon /></IconButton>
 					<Typography variant="body1" color="textPrimary" component="span">
 						<Translate value={'common:' + (clientIsAuthenticated ? "profile" : "login")} />
@@ -71,15 +83,15 @@ export default function SideDrawer(props) {
 			</div>
 			{registerLink}
 
-			<div className="pr-4">
-				<Link to="/cart">
+			<div className={paddingRule}>
+				<Link to="/cart" className={flexRowRule}>
 					<IconButton>
 						<ShoppingCartOutlinedIcon />
 						{! props.cartCount ? "" : (
 							<Badge
 								badgeContent={props.cartCount}
 								color="secondary"
-								style={{ left: "3px" }}
+								style={{ [selectedLangWriteFrom]: "3px" }}
 							/>
 						)}
 					</IconButton>
