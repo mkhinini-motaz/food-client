@@ -13,8 +13,6 @@ export default function LoyaltyActions() {
     const loyaltyActions           = useSelector(state => state.LoyaltyReducer.loyaltyActions.data);
     const selectedLangWriteFrom    = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
     const loyaltyActionsAreLoading = useSelector(state => state.LoyaltyReducer.loyaltyActionsAreLoading);
-const aaa           = useSelector(state => state.LoyaltyReducer.loyaltyActions);
-console.log({loyaltyActions, aaa})
 
     const textAlign        = selectedLangWriteFrom === 'right' ? 'text-right' : '';
     const flexRowClassName = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');

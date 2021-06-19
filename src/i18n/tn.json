@@ -61,10 +61,13 @@
     "validation:phone:used": "Noumrou telifoun dèjà mosta3mal",
     "validation:password:confirmation": "Mot de passe mouch kif kif",
 
-    "profile:loyalty_points": "Point fidélité",
+    "profile:loyalty_points": "Poinet fidélité",
     "profile:invite_url:copied:title": "Lien copié",
     "profile:invite_url:copied:message": "Lien d'invitation copié",
     "profile:invite_url:description": "Ab3ath lien li s7abek bech t'invitehom w erba7 poinet fidélité",
 
-    "client:need_login": "Connecti se3a bech tnajam tkamal"
+    "client:need_login": "Connecti se3a bech tnajam tkamal",
+
+    "loyalty_action:type1": "Inscription",
+    "loyalty_action:type2": "Invitation ami"
 }

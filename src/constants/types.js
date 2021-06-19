@@ -12,3 +12,10 @@ export const INGREDIENT = {
 
     DEFAULT_QUANTITY: 2,
 };
+
+export const LOYALTY_ACTION = {
+    TYPES: {
+        TYPE_REGISTRATION: 1,
+        TYPE_FRIEND_INVITE: 2,
+    }
+};

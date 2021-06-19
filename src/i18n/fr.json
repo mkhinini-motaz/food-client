@@ -68,5 +68,6 @@
 
     "client:need_login": "Veuillez vous connecter avant de continuer",
 
-    "loyalty_action:type1": "Inscription"
+    "loyalty_action:type1": "Inscription",
+    "loyalty_action:type2": "Invitation ami"
 }

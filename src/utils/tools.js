@@ -51,3 +51,49 @@ export function shortPhone(phone) {
 export function clientAccessToken() {
     return 'Bearer ' + (localStorage.getItem('client_access_token') || '');
 }
+
+
+/**
+ * Formats a timestamp to be shown in the following format ('d.m.y') in client timezone
+ *
+ * @param timestamp {int}
+ *
+ * @returns {string} formatted date
+ */
+export function formatDate (timestamp) {
+    const date = (new Date(timestamp * 1000));
+    const day = date.getDate().toString().length > 1 ? date.getDate() : '0' + date.getDate();
+    let month = date.getMonth() + 1;
+    month = month.toString().length > 1 ? month : '0' + month;
+
+    return day + '/' + month + '/' + date.getFullYear().toString();
+}
+
+/**
+ * Formats a timestamp to be shown in the following format ('H\hi') in client timezone
+ *
+ * @param timestamp {int}
+ *
+ * @returns {string} formatted date
+ */
+export function formatTime (timestamp) {
+    const date = (new Date(timestamp * 1000));
+    let hours = date.getHours();
+    hours = hours.toString().length > 1 ? hours : '0' + hours;
+    let  minutes = date.getMinutes();
+    minutes = minutes.toString().length > 1 ? minutes : '0' + minutes;
+
+    return hours + ':' + minutes;
+}
+
+/**
+ * Formats a timestamp to be shown in the following format ('d.m.y H\hi') in client timezone
+ *
+ * @param timestamp {int}
+ *
+ * @returns {string} formatted date
+ */
+export function formatDateTime (timestamp)
+{
+    return formatDate(timestamp) + ' ' + formatTime(timestamp);
+}

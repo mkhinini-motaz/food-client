@@ -5,7 +5,6 @@ export const initialSideDrawerReducerState = {
 };
 
 export default (state = initialSideDrawerReducerState, action) => {
-console.log('side drawer reducer : ', action.type)
     if (action.type === OPEN_SIDE_DRAWER) {
         return { ...state, isOpen: true }
     }

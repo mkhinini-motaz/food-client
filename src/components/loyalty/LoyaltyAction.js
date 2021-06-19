@@ -3,11 +3,13 @@ import { useDispatch, useSelector } from 'react-redux'
 import {Collapse, ListItem, ListItemText, Typography} from '@material-ui/core';
 import Translate from "../common/Translate";
 import {COLOR_PRIMARY, COLOR_SECONDARY} from "../../constants";
+import {formatDateTime} from "../../utils";
 
 export default function LoyaltyAction(props) {
     const [ isShown, setIsShown ] = React.useState(false);
     setTimeout(() => { setIsShown(() => true); }, 500 + props.showDelay);
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
+    const loyaltyActionCreatedAt = new Date(props.loyaltyAction.created_at * 1000);
 
     const textAlignRule    =  selectedLangWriteFrom === 'right' ? 'text-right' : '';
     const flexRowClassName = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
@@ -26,6 +28,9 @@ export default function LoyaltyAction(props) {
                 <ListItemText className={textAlignRule}
                     primary={<Translate value={'loyalty_action:type' + props.loyaltyAction.type}/>}
                 />
+                <Typography variant="body2" >
+                    {formatDateTime(props.loyaltyAction.created_at)}
+                </Typography>
             </ListItem>
         </Collapse>
     );

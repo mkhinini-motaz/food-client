@@ -6,7 +6,6 @@ export const initialLoyaltyReducerState = {
 };
 
 export default (state = initialLoyaltyReducerState, action) => {
-    console.log('loyalty reduce : ', action)
     if (action.type === SET_LOYALTY_ACTIONS) {
         return { ...state, loyaltyActions: action.payload };
     }

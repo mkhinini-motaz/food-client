@@ -67,5 +67,8 @@
     "profile:invite_url:copied:message": "تم نسخ رابط الدعوة",
     "profile:invite_url:description": "قم بدعوة أصدقائك من خلال مشاركة هذا الرابط واكسب نقاط الولاء",
 
-    "client:need_login": "الرجاء تسجيل الدخول قبل المتابعة"
+    "client:need_login": "الرجاء تسجيل الدخول قبل المتابعة",
+
+    "loyalty_action:type1": "تسجيل",
+    "loyalty_action:type2": "دعوة صديق"
 }

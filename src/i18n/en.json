@@ -66,5 +66,8 @@
     "profile:invite_url:copied:message": "Invitation link copied",
     "profile:invite_url:description": "Invite your friends by sharing this link and earn loyalty points",
 
-    "client:need_login": "Please login before continuing"
+    "client:need_login": "Please login before continuing",
+
+    "loyalty_action:type1": "Registration",
+    "loyalty_action:type2": "Friend invitation"
 }
