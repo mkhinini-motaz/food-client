@@ -1,12 +1,12 @@
 import React, {useEffect} from 'react';
 import { useDispatch, useSelector } from 'react-redux'
-import { List, ListItem, ListItemIcon, ListItemText } from '@material-ui/core';
+import {List, Typography} from '@material-ui/core';
 
 import Loader from "../common/Loader";
 import LoyaltyAction from "./LoyaltyAction";
-import {BOX_SHADOW_CSS_RULE, COLOR_PRIMARY, COMPONENT_SHOW_DELAY} from '../../constants';
+import {BOX_SHADOW_CSS_RULE, COMPONENT_SHOW_DELAY} from '../../constants';
 import { fetchLoyaltyActions } from "../../store/actions/loyalty";
-import ProductCard from "../product/ProductCard";
+import Translate from "../common/Translate";
 
 export default function LoyaltyActions() {
     const dispatch = useDispatch();
@@ -20,14 +20,9 @@ export default function LoyaltyActions() {
     useEffect(() => dispatch(fetchLoyaltyActions({})) , []);
 
     if (loyaltyActionsAreLoading) {
-        return <div className={'row p-2 ' + flexRowClassName}>
-            <div className="col-12 col-sm-6 px-3 px-sm-2 py-2 py-sm-0 w-md-75 w-sm-100">
-                <div className={'bg-white p-4 border_radius_15 text-center'} style={{ boxShadow: BOX_SHADOW_CSS_RULE }} >
-                    <Loader size={70} />;
-                </div>
-            </div>
-        </div>;
-
+        return <LoyaltyActionsWrapper textAlign={textAlign} flexRowClassName={flexRowClassName}>
+            <Loader size={70} />
+        </LoyaltyActionsWrapper>;
     }
 
     let loyaltyActionsComponents = [];
@@ -40,14 +35,27 @@ export default function LoyaltyActions() {
     }
 
     return (
-        <div className={'row p-2 ' + flexRowClassName}>
-            <div className="col-12 col-sm-6 px-3 px-sm-2 py-2 py-sm-0 w-md-75 w-sm-100">
-                <div className={'bg-white p-4 border_radius_15 ' + textAlign} style={{ boxShadow: BOX_SHADOW_CSS_RULE }} >
-                    <List >
-                        {loyaltyActionsComponents}
-                    </List>
-                </div>
-            </div>
-        </div>
+        <LoyaltyActionsWrapper textAlign={textAlign} flexRowClassName={flexRowClassName}>
+            <List >
+                {loyaltyActionsComponents}
+            </List>
+        </LoyaltyActionsWrapper>
     );
+}
+
+/**
+ *
+ * @param props {object}
+ * @returns React.Component
+ * @constructor
+ */
+function LoyaltyActionsWrapper(props) {
+    return <div className={"col-12 col-sm-6 px-3 px-sm-2 py-2 py-sm-0 w-md-75 w-sm-100 " + props.flexRowClassName}>
+        <div className={'bg-white p-4 border_radius_15 ' + props.textAlign} style={{ boxShadow: BOX_SHADOW_CSS_RULE }} >
+            <Typography variant="h3" component="body1" color="primary" >
+                <Translate value="loyalty:history" />
+            </Typography>
+            {props.children}
+        </div>
+    </div>
 }
