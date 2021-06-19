@@ -1,16 +1,15 @@
 import React from 'react';
-import { useDispatch, useSelector } from 'react-redux'
+import { useSelector } from 'react-redux'
 import {Collapse, ListItem, ListItemText, Typography} from '@material-ui/core';
 import Translate from "../common/Translate";
-import {COLOR_PRIMARY, COLOR_SECONDARY} from "../../constants";
-import {formatDateTime} from "../../utils";
+import { COLOR_PRIMARY } from "../../constants";
+import { formatDateTime } from "../../utils";
 
 export default function LoyaltyAction(props) {
     const [ isShown, setIsShown ] = React.useState(false);
     const { created_at, points_rewarded, type } = props.loyaltyAction;
     setTimeout(() => { setIsShown(() => true); }, 500 + props.showDelay);
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
-    const loyaltyActionCreatedAt = new Date(created_at * 1000);
 
     const textAlignRule    =  selectedLangWriteFrom === 'right' ? 'text-right' : '';
     const flexRowClassName = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');

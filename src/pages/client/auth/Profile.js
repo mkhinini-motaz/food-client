@@ -2,8 +2,8 @@ import React from 'react';
 import { useDispatch, useSelector } from 'react-redux'
 import { Typography } from '@material-ui/core';
 
-import { showSnackbar, updateClientProfile } from '../../../store/actions'
-import { COLOR_PRIMARY, FORM_FIELD_TYPE_PHONE, FORM_FIELD_TYPE_PASSWORD, FORM_FIELD_TYPE_SUBMIT, BOX_SHADOW_CSS_RULE, COLOR_SECONDARY, } from '../../../constants';
+import { updateClientProfile } from '../../../store/actions'
+import { COLOR_PRIMARY, FORM_FIELD_TYPE_PHONE, FORM_FIELD_TYPE_PASSWORD, FORM_FIELD_TYPE_SUBMIT, BOX_SHADOW_CSS_RULE, } from '../../../constants';
 import Form from '../../../components/common/form/Form';
 import Translate from '../../../components/common/Translate';
 

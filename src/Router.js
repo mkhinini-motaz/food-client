@@ -1,6 +1,6 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
-import { Route, BrowserRouter, Redirect, useParams } from 'react-router-dom';
+import { Route, BrowserRouter, Redirect, } from 'react-router-dom';
 
 import Layout from "./layout/Layout";
 import Home from "./pages/client/Home";
