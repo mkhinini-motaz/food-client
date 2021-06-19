@@ -31,7 +31,7 @@ function Router(props) {
 function clientRoutes(authClient) {
     const clientIsAuthenticated = !!localStorage.getItem('client_access_token') && !!authClient.id;
 
-    const routes = [
+    return [
         <Route key="client-route-home" exact path="/" >
             <Layout><Home /></Layout>
         </Route>,
@@ -66,16 +66,14 @@ function clientRoutes(authClient) {
                    <Layout><Register inviteCode={props.match.params.inviteCode} /></Layout>
                }
         />,
+        <Route key="client-route-loyalty-program" exact
+               path="/loyalty"
+               component={(props) => ! clientIsAuthenticated ?
+                   <Redirect to="/login" /> :
+                   <Layout><LoyaltyProgram /></Layout>
+               }
+        />
     ];
-
-    if (clientIsAuthenticated) {
-        routes.push(
-            <Route key="client-route-loyalty-program" exact path="/loyalty" >
-                <Layout><LoyaltyProgram /></Layout>
-            </Route>
-        );
-    }
-    return routes;
 }
 
 /**

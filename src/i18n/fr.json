@@ -66,5 +66,7 @@
     "profile:invite_url:copied:message": "Le lien d'invitation est copié",
     "profile:invite_url:description": "Inviter vos amis en partageant ce lien et gagner des points de fidélité",
 
-    "client:need_login": "Veuillez vous connecter avant de continuer"
+    "client:need_login": "Veuillez vous connecter avant de continuer",
+
+    "loyalty_action:type1": "Inscription"
 }
