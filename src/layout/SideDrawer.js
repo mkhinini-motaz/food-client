@@ -40,7 +40,7 @@ export default function SideDrawer(props) {
 		);
 		loyaltyProgramLink = (
             <div className={paddingRule} style={currentPath === '/loyalty' ? activeLinkStyle : {}} >
-                <Link to="/loyalty" className={flexRowRule}>
+                <Link to="/loyalty" className={flexRowRule + ' d-block'}>
                     <IconButton><LoyaltyIcon /></IconButton>
                     <Typography variant="body1" color="textPrimary" component="span">
                         <Translate value="common:loyalty_program" />
@@ -51,7 +51,7 @@ export default function SideDrawer(props) {
 	} else {
 		registerLink = (
 			<div className={paddingRule} style={currentPath === '/register' ? activeLinkStyle : {}}>
-				<Link to="/register" className={flexRowRule}>
+				<Link to="/register" className={flexRowRule + ' d-block'}>
 					<IconButton><PersonAddIcon /></IconButton>
 					<Typography variant="body1" color="textPrimary" component="span">
 						<Translate value="common:register" />
@@ -76,7 +76,7 @@ export default function SideDrawer(props) {
 			<Divider />
 
 			<div className={'mt-3 ' + paddingRule} style={currentPath === '/' ? activeLinkStyle : {}}>
-				<Link to="/" className={flexRowRule}>
+				<Link to="/" className={flexRowRule + ' d-block'}>
 					<IconButton><Home /></IconButton>
 					<Typography variant="body1" color="textPrimary" component="span">
 						<Translate value="common:home" />
@@ -85,7 +85,7 @@ export default function SideDrawer(props) {
 			</div>
 
 			<div className={paddingRule} style={currentPath === '/cart' ? activeLinkStyle : {}}>
-				<Link to="/cart" className={flexRowRule}>
+				<Link to="/cart" className={flexRowRule + ' d-block'}>
 					<IconButton>
 						<ShoppingCart />
 						{! props.cartCount ? "" : (
@@ -103,7 +103,7 @@ export default function SideDrawer(props) {
 			</div>
 
 			<div className={paddingRule} style={currentPath === (clientIsAuthenticated ? "/profile" : "/login") ? activeLinkStyle : {}}>
-				<Link to={clientIsAuthenticated ? "/profile" : "/login"} className={flexRowRule}>
+				<Link to={clientIsAuthenticated ? "/profile" : "/login"} className={flexRowRule + ' d-block'}>
 					<IconButton><PersonIcon /></IconButton>
 					<Typography variant="body1" color="textPrimary" component="span">
 						<Translate value={'common:' + (clientIsAuthenticated ? "profile" : "login")} />
