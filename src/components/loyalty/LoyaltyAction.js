@@ -7,9 +7,10 @@ import {formatDateTime} from "../../utils";
 
 export default function LoyaltyAction(props) {
     const [ isShown, setIsShown ] = React.useState(false);
+    const { created_at, points_rewarded, type } = props.loyaltyAction;
     setTimeout(() => { setIsShown(() => true); }, 500 + props.showDelay);
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
-    const loyaltyActionCreatedAt = new Date(props.loyaltyAction.created_at * 1000);
+    const loyaltyActionCreatedAt = new Date(created_at * 1000);
 
     const textAlignRule    =  selectedLangWriteFrom === 'right' ? 'text-right' : '';
     const flexRowClassName = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
@@ -22,14 +23,14 @@ export default function LoyaltyAction(props) {
                      style={{ backgroundColor: COLOR_PRIMARY }}
                 >
                     <Typography variant="h6" component="body1" color="secondary" >
-                        {props.loyaltyAction.points_rewarded}
+                        {(points_rewarded > 0 ? '+' : '') + points_rewarded}
                     </Typography>
                 </div>
                 <ListItemText className={textAlignRule}
-                    primary={<Translate value={'loyalty_action:type' + props.loyaltyAction.type}/>}
+                    primary={<Translate value={'loyalty_action:type' + type}/>}
                 />
                 <Typography variant="body2" >
-                    {formatDateTime(props.loyaltyAction.created_at)}
+                    {formatDateTime(created_at)}
                 </Typography>
             </ListItem>
         </Collapse>
