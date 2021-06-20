@@ -68,6 +68,7 @@
 
     "client:need_login": "Please login before continuing",
 
+    "loyalty:history": "History",
     "loyalty_action:type1": "Registration",
     "loyalty_action:type2": "Friend invitation"
 }

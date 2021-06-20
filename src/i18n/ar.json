@@ -69,6 +69,7 @@
 
     "client:need_login": "الرجاء تسجيل الدخول قبل المتابعة",
 
+    "loyalty:history": "التاريخ",
     "loyalty_action:type1": "تسجيل",
     "loyalty_action:type2": "دعوة صديق"
 }

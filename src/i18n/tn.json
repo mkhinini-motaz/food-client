@@ -68,6 +68,7 @@
 
     "client:need_login": "Connecti se3a bech tnajam tkamal",
 
+    "loyalty:history": "Historique",
     "loyalty_action:type1": "Inscription",
     "loyalty_action:type2": "Invitation ami"
 }
