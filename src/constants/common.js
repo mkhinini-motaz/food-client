@@ -16,4 +16,4 @@ export const IMAGE_WITH_TEXT_TINT = "linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0
 
 export const SELECTED_LANG_NAME_IN_WINDOW = "selected_lang";
 export const MAP_BOX_API_KEY = "REDACTED";
-export const GOOGLE_MAP_API_KEY = "REDACTED";
+export const GOOGLE_MAP_API_KEY = process.env.REACT_APP_GOOGLE_MAP_API_KEY;
