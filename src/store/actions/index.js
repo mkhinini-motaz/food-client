@@ -5,5 +5,7 @@ export * from './cart';
 export * from './confirmDialog';
 export * from './productDialog';
 export * from './auth/client';
+export * from './loyalty';
+export * from './shop';
 export * from './i18n';
 export * from './snackbar';

@@ -1,7 +1,7 @@
-import React, {useState} from 'react';
-import { GoogleMap, Marker, LoadScript } from '@react-google-maps/api';
+import React, { useState } from 'react';
+import { GoogleMap, Marker, LoadScript, Polygon } from '@react-google-maps/api';
 
-import { GOOGLE_MAP_API_KEY } from "../../../constants";
+import { COLOR_PRIMARY, COLOR_SECONDARY, GOOGLE_MAP_API_KEY } from "../../../constants";
 
 export default function GoogleMapField(props) {
     const containerStyle = {
@@ -18,11 +18,12 @@ export default function GoogleMapField(props) {
         props.onChange(location);
         setPosition(location);
     };
+
     navigator.geolocation.getCurrentPosition((position) => {
         const currentPosition = { lat: position.coords.latitude, lng: position.coords.longitude };
         props.onChange(currentPosition);
         setPosition(currentPosition);
-        setTimeout(() => { // TODO: change into if mapIsShown execute function
+        setTimeout(() => {
             setCenter(currentPosition);
             setZoom(15);
         }, 1500);
@@ -43,6 +44,10 @@ export default function GoogleMapField(props) {
                 onClick={onClick}
             >
                 <Marker position={position} />
+                <Polygon onClick={onClick}
+                         path={props.polygon}
+                         options={{ strokeColor: COLOR_SECONDARY + '55', fillColor: COLOR_PRIMARY + '66' }}
+                />
             </GoogleMap>
         </LoadScript>
     );

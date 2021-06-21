@@ -10,6 +10,7 @@ import I18nReducer from './I18nReducer';
 import SnackbarReducer from './SnackbarReducer';
 import SideDrawerReducer from './SideDrawerReducer';
 import LoyaltyReducer from './LoyaltyReducer';
+import ShopReducer from './ShopReducer';
 
 export default combineReducers({
     CategoryReducer,
@@ -22,4 +23,5 @@ export default combineReducers({
     SnackbarReducer,
     SideDrawerReducer,
     LoyaltyReducer,
+    ShopReducer,
 })

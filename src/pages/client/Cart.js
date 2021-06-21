@@ -3,7 +3,7 @@ import { connect } from  'react-redux'
 
 import '../../App.css';
 
-import { fetchProducts } from '../../store/actions';
+import { fetchProducts, getServiceArea } from '../../store/actions';
 import { SHOP_ID } from '../../constants';
 import Loader from '../../components/common/Loader';
 import ProductList from '../../components/cart/ProductList'
@@ -15,6 +15,7 @@ class Cart extends React.Component {
             productIds: this.props.productsInfo.map(productInfo => productInfo.product_id),
             perPage: this.props.productsInfo.length
         });
+        this.props.getServiceArea();
     }
 
     render() {
@@ -49,7 +50,8 @@ const mapStateToProps = state => {
 };
 const mapDispatchToProps = (dispatch, ownProps) => {
     return {
-        fetchProducts: (payload) => dispatch(fetchProducts(payload))
+        fetchProducts: (payload) => dispatch(fetchProducts(payload)),
+        getServiceArea: () => dispatch(getServiceArea()),
     };
 };
 
