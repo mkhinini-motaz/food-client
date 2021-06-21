@@ -1,18 +1,9 @@
 import React from "react";
 import { IconButton, Grid, Divider } from "@material-ui/core";
+import { Facebook as FacebookIcon, Twitter as TwitterIcon, Instagram as InstagramIcon, LinkedIn as LinkedInIcon } from "@material-ui/icons";
+
+import { TWITTER_URL, INSTAGRAM_URL, FACEBOOK_URL, LINKEDIN_URL, } from "../constants";
 import Translate from "../components/common/Translate";
-import {
-	Facebook as FacebookIcon,
-	Twitter as TwitterIcon,
-	Instagram as InstagramIcon,
-	LinkedIn as LinkedInIcon
-} from "@material-ui/icons";
-import {
-	TWITTER_URL,
-	INSTAGRAM_URL,
-	FACEBOOK_URL,
-	LINKEDIN_URL,
-} from "../constants";
 
 export default function Footer() {
 	return (

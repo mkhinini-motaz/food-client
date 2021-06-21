@@ -8,7 +8,6 @@ import ProductCreateDialog from "../components/product/ProductCreateDialog";
 import ProductDeleteDialog from "../components/product/ProductDeleteDialog";
 import Snackbar from "../components/common/Snackbar";
 import { COLOR_PRIMARY } from "../constants";
-import InstallPwa from "../components/common/InstallPwa";
 import SideDrawer from "./SideDrawer";
 
 class Layout extends React.Component {
@@ -65,9 +64,6 @@ class Layout extends React.Component {
 				/>
 
                 <Snackbar />
-                <div className="text-center pb-5">
-                	<InstallPwa />
-				</div>
             </div>
 		);
 	}

@@ -65,7 +65,15 @@ export default (state = initialCartReducerState, action) => {
     return state;
 };
 
-
+/**
+ *
+ * @param products       {array}
+ * @param address        {object}
+ * @param promoCode      {object}
+ * @param additionalNote {string}
+ *
+ * @returns {{ delivery_latitude: float, delivery_longitude: float }}
+ */
 export const cartReducerDataToOrderSubmitData = ({ products, address, promoCode, additionalNote }) => {
     const data = {
         delivery_latitude: address.lat,
