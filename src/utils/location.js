@@ -68,5 +68,3 @@ export function pointInPolygon (point, polygon, start, end) {
     }
     return pointInPolygonFlat(point, polygon, start, end);
 }
-
-window.pointInPolygon = pointInPolygon;

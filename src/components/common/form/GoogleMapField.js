@@ -13,6 +13,11 @@ export default function GoogleMapField(props) {
     const [position, setPosition] = useState({ lat:0, lng: 0 });
     const [zoom, setZoom] = useState(props.zoom || 13);
 
+    const onClick = event => {
+        const location = { lat: event.latLng.lat(), lng: event.latLng.lng() };
+        props.onChange(location);
+        setPosition(location);
+    };
     navigator.geolocation.getCurrentPosition((position) => {
         const currentPosition = { lat: position.coords.latitude, lng: position.coords.longitude };
         props.onChange(currentPosition);
@@ -35,7 +40,7 @@ export default function GoogleMapField(props) {
                     streetViewControl: false,
                     fullscreenControl: false
                 }}
-                onClick={event => setPosition({ lat: event.latLng.lat(), lng: event.latLng.lng() })}
+                onClick={onClick}
             >
                 <Marker position={position} />
             </GoogleMap>
