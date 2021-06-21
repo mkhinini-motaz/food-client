@@ -86,7 +86,17 @@ export function submitOrder(cartReducerData) {
                 if (error.response.status === 403) {
                     dispatch(attemptClientLogout());
                     window.location.pathname = 'login';
-                    dispatch(showSnackbar({ message: 'client:need_login' }));
+                    dispatch(showSnackbar({ message: 'client:need_login', severity: 'error' }));
+                }
+
+                if (error.response.status === 422) {
+                    const errors = error.response.data.errors;
+                    const locationErrors = (errors.delivery_latitude || errors.delivery_longitude);
+                    const locationIsNotInServiceArea = locationErrors[0] === 'delivery_latitude.location_not_served' ||
+                        locationErrors[0] === 'delivery_longitude.location_not_served';
+                    if (locationIsNotInServiceArea) {
+                        dispatch(showSnackbar({ message: 'cart:location:not_served', severity: 'error' }));
+                    }
                 }
 
             })

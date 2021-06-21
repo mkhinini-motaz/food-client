@@ -50,6 +50,7 @@
     "cart:order:submit": "تأكيد الطلب",
     "cart:order:submit:success": "تم تسجيل طلبك",
     "cart:order:submit:error": "كان هناك خطأ في معالجة طلبك",
+    "cart:location:not_served": "نحن لا نقوم بالتوصيل إلى موقعك بعد",
 
     "lang:fr": "فرنسية",
     "lang:en": "إنجليزية",

@@ -50,6 +50,7 @@
     "cart:order:submit": "Valider commande",
     "cart:order:submit:success": "Votre commande a été enregistré",
     "cart:order:submit:error": "Il y a eu une erreur lors du traitement de votre commande",
+    "cart:location:not_served": "Nous ne livrons pas encore à votre localisation",
 
     "lang:fr": "Français",
     "lang:en": "Anglais",
