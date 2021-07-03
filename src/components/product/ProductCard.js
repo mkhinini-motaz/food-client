@@ -1,16 +1,35 @@
 import React from 'react';
 import { useSelector, useDispatch } from 'react-redux'
-import { Typography } from '@material-ui/core';
+import { Typography, makeStyles } from '@material-ui/core';
 
 import Card from '../common/Card';
 import QuantityActionButton from '../common/QuantityActionButton';
 import MoneyFormatter from "../common/MoneyFormatter";
 import { setCartProductTypeFixed } from '../../store/actions'
-import { BASE_BACKEND_URL, PRODUCT } from '../../constants'
+import { BASE_BACKEND_URL, PRODUCT, COLOR_PRIMARY } from '../../constants'
 import {showProductCreateDialog, showProductDeleteDialog} from "../../store/actions/productDialog";
 import TranslateField from "../common/TranslateField";
 
 export default function ProductCard(props) {
+    const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
+    const classes = makeStyles({
+        loyaltyPoints: {
+            backgroundColor: COLOR_PRIMARY,
+            position: "absolute",
+            color: 'white',
+            zIndex: 3,
+            textAlign: 'center',
+            textTransform: 'uppercase',
+            padding: 5,
+            top: 0,
+            [selectedLangWriteFrom === 'left' ? 'right' : 'left']: 0,
+            minWidth: '35px',
+            fontSize: '17px',
+            fontWeight: '500',
+            borderRadius: selectedLangWriteFrom === 'left' ? '0 15px 0 15px' : '15px 0 15px 0',
+        },
+    })();
+
     const dispatch = useDispatch();
     const { product } = props;
     const productCountInCart = useSelector(state => {
@@ -35,9 +54,8 @@ export default function ProductCard(props) {
         }
     });
 
-    const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
-    const cardActionsClassName  = selectedLangWriteFrom === 'right' ? 'flex-row-reverse mr_12px' : '';
-    const flexRowClassName      = selectedLangWriteFrom === 'right' ? 'd-flex flex-row-reverse justify-content-end' : '';
+    const flexRowClassName     = selectedLangWriteFrom === 'right' ? 'd-flex flex-row-reverse justify-content-end' : '';
+    const cardActionsClassName = selectedLangWriteFrom === 'right' ? 'flex-row-reverse mr_12px' : '';
 
     const quantityButtonOnClick = (newValue, addedValue) => {
         if (product.type === PRODUCT.TYPE_FIXED) {
@@ -72,6 +90,9 @@ export default function ProductCard(props) {
             disabled
             style={{backgroundColor: "#f5952f"}}
         >
+            {! product.added_loyalty_points ? '' :
+                <div className={classes.loyaltyPoints}><span>+ {product.added_loyalty_points}</span></div>
+            }
             <Typography variant="body1" color="textSecondary" component="p">
                 <TranslateField value={product} field="description" />
             </Typography>
