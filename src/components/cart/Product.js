@@ -5,7 +5,12 @@ import DeleteIcon from '@material-ui/icons/Delete';
 
 import QuantityActionButton from '../common/QuantityActionButton';
 import Translate from "../common/Translate";
-import {deleteCartProductTypeWithOptions, setCartProductTypeFixed, showConfirmDialog} from '../../store/actions';
+import {
+    deleteCartProductTypeWithOptions,
+    setCartProductTypeFixed,
+    showConfirmDialog,
+    showSnackbar
+} from '../../store/actions';
 import { PRODUCT } from "../../constants";
 import TranslateField from "../common/TranslateField";
 import { translate, translateField } from "../../i18n";
@@ -14,9 +19,13 @@ export default function Product(props) {
     const dispatch = useDispatch();
     const { product, hideDivider } = props;
     const [ isShown, setIsShown ] = React.useState(false);
-    const selectedLang = useSelector(state => state.I18nReducer.selectedLang);
+
+    const orderInProgress       = useSelector(state => state.CartReducer.orderInProgress);
+    const selectedLang          = useSelector(state => state.I18nReducer.selectedLang);
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
+
     setTimeout(() => { setIsShown((previousIsShown) => true); }, 500 + props.showDelay);
+
     const flexRowClassName = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
     const quantityActionButtonFlexRowClassName = selectedLangWriteFrom === 'right' ? 'd-flex flex-row-reverse justify-content-end' : '';
     const deleteIconTextAlign = selectedLangWriteFrom === 'right' ? 'text-left' : 'text-right';
@@ -24,6 +33,11 @@ export default function Product(props) {
         (product.type === PRODUCT.TYPE_WITH_OPTIONS ? '-' + Math.random() : '');
 
     const quantityActionButtonOnClick = newValue => {
+        if (orderInProgress) {
+            dispatch(showSnackbar({ message: 'cart:order:in_progress', severity: 'error' }));
+            return;
+        }
+
         if (product.type !== PRODUCT.TYPE_FIXED) {
             return;
         }

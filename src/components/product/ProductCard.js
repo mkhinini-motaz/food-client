@@ -5,9 +5,9 @@ import { Typography, makeStyles } from '@material-ui/core';
 import Card from '../common/Card';
 import QuantityActionButton from '../common/QuantityActionButton';
 import MoneyFormatter from "../common/MoneyFormatter";
-import { setCartProductTypeFixed } from '../../store/actions'
 import { BASE_BACKEND_URL, PRODUCT, COLOR_PRIMARY } from '../../constants'
-import {showProductCreateDialog, showProductDeleteDialog} from "../../store/actions/productDialog";
+import { setCartProductTypeFixed, showSnackbar } from '../../store/actions'
+import { showProductCreateDialog, showProductDeleteDialog } from "../../store/actions/productDialog";
 import TranslateField from "../common/TranslateField";
 
 export default function ProductCard(props) {
@@ -54,10 +54,15 @@ export default function ProductCard(props) {
         }
     });
 
-    const flexRowClassName     = selectedLangWriteFrom === 'right' ? 'd-flex flex-row-reverse justify-content-end' : '';
-    const cardActionsClassName = selectedLangWriteFrom === 'right' ? 'flex-row-reverse mr_12px' : '';
+    const orderInProgress       = useSelector(state => state.CartReducer.orderInProgress);
+    const flexRowClassName      = selectedLangWriteFrom === 'right' ? 'd-flex flex-row-reverse justify-content-end' : '';
+    const cardActionsClassName  = selectedLangWriteFrom === 'right' ? 'flex-row-reverse mr_12px' : '';
 
     const quantityButtonOnClick = (newValue, addedValue) => {
+        if (orderInProgress) {
+            dispatch(showSnackbar({ message: 'cart:order:in_progress', severity: 'error' }));
+            return;
+        }
         if (product.type === PRODUCT.TYPE_FIXED) {
             return dispatch(setCartProductTypeFixed({ product_id: product.id, product_count: newValue }));
         }

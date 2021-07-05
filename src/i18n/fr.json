@@ -49,6 +49,7 @@
     "cart:additional_note:label": "Note supplémentaire",
     "cart:order:submit": "Valider commande",
     "cart:order:submit:success": "Votre commande a été enregistré",
+    "cart:order:in_progress": "Vous ne pouvez pas ajouter des produits tant que vous avez déjà une commande en cours",
     "cart:order:submit:error": "Il y a eu une erreur lors du traitement de votre commande",
     "cart:location:not_served": "Nous ne livrons pas encore à votre localisation",
 

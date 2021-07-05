@@ -45,6 +45,7 @@
     "cart:delivery:label": "Livraison",
     "cart:order:submit": "3addi commande",
     "cart:order:submit:success": "Commande t3adet",
+    "cart:order:in_progress": "Ma tnajamch tzid produiét medem 3andek cmanda en cours",
     "cart:order:submit:error": "Saret mochkla fi traitement mta3 commande",
     "cart:location:not_served": "Mezelna ma nwaslouch win enti taw",
 

@@ -49,6 +49,7 @@
     "cart:additional_note:label": "Additional note",
     "cart:order:submit": "Submit order",
     "cart:order:submit:success": "Your order has been saved",
+    "cart:order:in_progress": "You cannot add products as long as you already have an order in progress",
     "cart:order:submit:error": "There was an error while processing your order",
     "cart:location:not_served": "We do not deliver to your location yet",
 

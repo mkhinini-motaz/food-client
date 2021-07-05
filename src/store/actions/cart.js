@@ -1,7 +1,7 @@
 import axios from "axios";
 
 import { BASE_CLIENT_API_URL } from "../../constants";
-import { SET_CART_PRODUCT_TYPE_FIXED, CREATE_CART_PRODUCT_WITH_INGREDIENTS, SET_CART_PRODUCTS, SET_CART_ADDRESS, SET_CART_PROMO_CODE, SET_CART_PROMO_CODE_IS_LOADING, DELETE_CART_PRODUCT_WITH_INGREDIENTS, SET_ADDITIONAL_NOTE, SET_ORDER_SUBMIT_IS_LOADING, ORDER_SUCCESS } from './types';
+import { SET_CART_PRODUCT_TYPE_FIXED, CREATE_CART_PRODUCT_WITH_INGREDIENTS, SET_CART_PRODUCTS, SET_CART_ADDRESS, SET_CART_PROMO_CODE, SET_CART_PROMO_CODE_IS_LOADING, DELETE_CART_PRODUCT_WITH_INGREDIENTS, SET_ADDITIONAL_NOTE, SET_ORDER_SUBMIT_IS_LOADING, SET_ORDER_IN_PROGRESS } from './types';
 import {attemptClientLogout} from "./auth/client";
 import {showSnackbar} from "./snackbar";
 import {cartReducerDataToOrderSubmitData} from "../reducers/CartReducer";
@@ -42,8 +42,12 @@ export function setAdditionalNote(additionalNote) {
     return { type: SET_ADDITIONAL_NOTE, payload: additionalNote };
 }
 
-export function orderSuccess() {
-    return { type: ORDER_SUCCESS };
+export function setOrderInProgress(orderIsInProgress) {
+    return { type: SET_ORDER_IN_PROGRESS, payload: orderIsInProgress, };
+}
+
+export function emptyCart(orderIsInProgress) {
+    return setCartProducts([]);
 }
 
 export function getPromoCode(code) {
@@ -75,7 +79,7 @@ export function submitOrder(cartReducerData) {
 
         axios.post(url, data)
             .then(response => {
-                dispatch(orderSuccess());
+                dispatch(setOrderInProgress(true));
                 dispatch(showSnackbar({ message: 'cart:order:submit:success' }));
                 dispatch(setOrderSubmitIsLoading(false));
             })
