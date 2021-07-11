@@ -23,6 +23,7 @@ render = "no data"; // TODO: implement
 		} else {
 			render = <CategoryCardList categories={this.props.categories} />;
 		}
+		// TODO: welcome msg
 		return <div className="text-center">{render}</div>;
 	}
 }

@@ -11,17 +11,12 @@ export default function About(props) {
     const logoContainerStyleRight = { position: 'absolute', bottom: 0, [selectedLangWriteFrom === 'left' ? 'right' : 'left']: 0 };
 
     return (
-        <div className={'row p-3 bg-white border_radius_15'} style={{ boxShadow: BOX_SHADOW_CSS_RULE }}>
+        <div className={'row p-3 mx-2 bg-white border_radius_15'} style={{ boxShadow: BOX_SHADOW_CSS_RULE }}>
             <div className='col-12 text-justify' style={{ position: 'relative' }}>
                 <div className="mb-2 d-flex justify-content-center">
                     <Typography className="d-flex align-items-center text-center" variant="h3" component="h1" color="primary" >
                         Ghostchef
                     </Typography>
-                    <div style={logoContainerStyleRight}>
-                        <div className="d-inline-block p-2" style={{ backgroundColor: '#666', borderRadius: '50%' }}>
-                            <img width="100px" height="80px" src="/img/ghost1.svg" alt="logo"/>
-                        </div>
-                    </div>
                 </div>
                 <Typography component="p" variant="body1" color="textPrimary" className={paragraphClassName} >
                     <Translate value="about:page_content:1" />
@@ -38,9 +33,14 @@ export default function About(props) {
                 <Typography component="p" variant="body1" color="textPrimary" className={paragraphClassName} >
                     <Translate value="about:page_content:5" />
                 </Typography>
-                <Typography component="p" variant="body1" color="textPrimary" className={paragraphClassName} >
-                    <Translate value="about:page_content:welcome" />
-                </Typography>
+                <div className={'my-3 d-flex justify-content-between align-items-center '+  flexRowClassName}>
+                    <Typography component="p" variant="body1" color="textPrimary" className={'d-inline-block text-' + selectedLangWriteFrom} >
+                        <Translate value="about:page_content:welcome" />
+                    </Typography>
+                    <div className="d-inline-block p-2" style={{ backgroundColor: '#666', borderRadius: '50%', marginTop: '-0.8rem' }}>
+                        <img width="100px" height="60px" src="/img/ghost1.svg" alt="logo"/>
+                    </div>
+                </div>
             </div>
         </div>
     );
