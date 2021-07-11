@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { GoogleMap, Marker, LoadScript, Polygon } from '@react-google-maps/api';
 
 import { COLOR_PRIMARY, COLOR_SECONDARY, GOOGLE_MAP_API_KEY } from "../../../constants";
+import LoadGoogleScript from "../LoadGoogleScript";
 
 export default function GoogleMapField(props) {
     const containerStyle = {
@@ -31,7 +32,7 @@ export default function GoogleMapField(props) {
     });
 
     return (
-        <LoadScript googleMapsApiKey={GOOGLE_MAP_API_KEY} >
+        <LoadGoogleScript googleMapsApiKey={GOOGLE_MAP_API_KEY} >
             <GoogleMap
                 mapContainerStyle={containerStyle}
                 center={center}
@@ -49,6 +50,6 @@ export default function GoogleMapField(props) {
                          options={{ strokeColor: COLOR_SECONDARY + '55', fillColor: COLOR_PRIMARY + '66' }}
                 />
             </GoogleMap>
-        </LoadScript>
+        </LoadGoogleScript>
     );
 }
