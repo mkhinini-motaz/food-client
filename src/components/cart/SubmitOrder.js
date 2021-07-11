@@ -1,11 +1,11 @@
-import { Collapse } from '@material-ui/core';
 import React, { useEffect } from 'react';
+import { Button, Collapse } from '@material-ui/core';
 import { useDispatch, useSelector } from "react-redux";
 
-import SubmitButton from "../common/form/SubmitButton";
 import Translate from "../common/Translate";
-import { BOX_SHADOW_CSS_RULE, COLOR_PRIMARY } from "../../constants";
-import { submitOrder } from "../../store/actions";
+import Loader from "../common/Loader";
+import { emptyCart, submitOrder } from "../../store/actions";
+import { BOX_SHADOW_CSS_RULE, COMPONENT_SHOW_DELAY } from "../../constants";
 
 export default function SubmitOrder(props) {
     const dispatch = useDispatch();
@@ -19,14 +19,18 @@ export default function SubmitOrder(props) {
 
     return (
         <Collapse in={isShown}>
-                <SubmitButton
-                    color={'white'}
-                    backgroundColor={COLOR_PRIMARY}
-                    label={<Translate value="cart:order:submit" />}
-                    isLoading={orderSubmitIsLoading}
-                    onClick={() => dispatch(submitOrder(cartReducerData))}
-                />
             <div className={props.className + ' bg-white my-2 py-3 border_radius_15'} style={{ boxShadow: BOX_SHADOW_CSS_RULE }}>
+                {orderSubmitIsLoading ?
+                    <Loader size={40} /> :
+                    <div>
+                        <Button variant="contained" color="secondary" className="mr-4" onClick={() => dispatch(emptyCart())} >
+                            <Translate value="cart:empty:action" />
+                        </Button>
+                        <Button variant="contained" color="primary" className="ml-4 color_white" onClick={() => dispatch(submitOrder(cartReducerData))} >
+                            <Translate value="cart:order:submit" />
+                        </Button>
+                    </div>
+                }
             </div>
         </Collapse>
     );

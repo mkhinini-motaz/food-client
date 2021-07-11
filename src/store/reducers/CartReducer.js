@@ -1,4 +1,4 @@
-import { SET_CART_PRODUCT_TYPE_FIXED, SET_CART_PRODUCTS, SET_CART_ADDRESS, PERSIST_REHYDRATE, CREATE_CART_PRODUCT_WITH_INGREDIENTS, DELETE_CART_PRODUCT_WITH_INGREDIENTS, SET_CART_PROMO_CODE, SET_CART_PROMO_CODE_IS_LOADING, SET_ADDITIONAL_NOTE, SET_ORDER_IN_PROGRESS, } from '../actions';
+import { SET_CART_PRODUCT_TYPE_FIXED, SET_CART_PRODUCTS, SET_CART_ADDRESS, PERSIST_REHYDRATE, CREATE_CART_PRODUCT_WITH_INGREDIENTS, DELETE_CART_PRODUCT_WITH_INGREDIENTS, SET_CART_PROMO_CODE, SET_CART_PROMO_CODE_IS_LOADING, SET_ADDITIONAL_NOTE, SET_ORDER_IN_PROGRESS, EMPTY_CART, } from '../actions';
 
 export const initialCartReducerState = {
     products: [ ],
@@ -6,7 +6,7 @@ export const initialCartReducerState = {
     promoCode: null,
     promoCodeIsLoading: false,
     orderSubmitIsLoading: false,
-    orderInProgress: true,
+    orderInProgress: false,
     additionalNote: '',
 };
 
@@ -65,6 +65,10 @@ export default (state = initialCartReducerState, action) => {
 
     if (action.type === SET_ORDER_IN_PROGRESS) {
         return { ...state, orderInProgress: action.payload};
+    }
+
+    if (action.type === EMPTY_CART) {
+        return { ...initialCartReducerState };
     }
 
     return state;
