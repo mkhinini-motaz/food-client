@@ -12,7 +12,7 @@ export default function About(props) {
 
     return (
         <div className={'row p-3 bg-white border_radius_15'} style={{ boxShadow: BOX_SHADOW_CSS_RULE }}>
-            <div className='col-12' style={{ position: 'relative' }}>
+            <div className='col-12 text-justify' style={{ position: 'relative' }}>
                 <div className="mb-2 d-flex justify-content-center">
                     <Typography className="d-flex align-items-center text-center" variant="h3" component="h1" color="primary" >
                         Ghostchef
