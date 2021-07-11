@@ -233,6 +233,14 @@
     color: white !important;
 }
 
+.side_drawer .MuiTypography-root {
+    margin-right: 3px;
+}
+
+.side_drawer .MuiTypography-root {
+    margin-left: 3px;
+}
+
 .side_drawer a:hover {
     text-decoration: none;
 }

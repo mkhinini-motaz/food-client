@@ -10,6 +10,7 @@ import Login from "./pages/client/auth/Login";
 import Profile from "./pages/client/auth/Profile";
 import Register from "./pages/client/auth/Register";
 import LoyaltyProgram from "./pages/client/LoyaltyProgram";
+import About from "./pages/client/About";
 
 function Router(props) {
     let authClient   = useSelector(state => state.AuthReducer.authClient);
@@ -54,7 +55,7 @@ function clientRoutes(authClient) {
 
         <Route key="client-route-login" exact path="/login" >
             {clientIsAuthenticated ?
-                <Redirect to="/profile" /> :
+                <Redirect to="/" /> :
                 <Layout><Login /></Layout>
             }
         </Route>,
@@ -72,7 +73,10 @@ function clientRoutes(authClient) {
                    <Redirect to="/login" /> :
                    <Layout><LoyaltyProgram /></Layout>
                }
-        />
+        />,
+        <Route key="client-route-about" exact path="/about" >
+            <Layout><About /></Layout>
+        </Route>,
     ];
 }
 

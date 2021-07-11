@@ -15,6 +15,7 @@
     "common:register:description": "Od5ol m3ana fi plateforme bech testanfa3 bi programme de fidélité",
     "common:install": "Installer",
     "common:home": "Acceuil",
+    "common:about": "À propos de nous",
     "common:loyalty_program": "Program fidélité",
     "common:welcome:title": "Mar7bé",
     "common:welcome:message": "Inscription mrigla",
@@ -48,6 +49,9 @@
     "cart:order:in_progress": "Ma tnajamch tzid produiét medem 3andek cmanda en cours",
     "cart:order:submit:error": "Saret mochkla fi traitement mta3 commande",
     "cart:location:not_served": "Mezelna ma nwaslouch win enti taw",
+    "cart:empty:title": "Panier feragh",
+    "cart:empty:description": "Panier feragh, emchi lil page d'accueil bech tabda t3abbi fih",
+    "cart:empty:action": "Farragh panier",
 
     "ingredient:quantity:1": "Chwaya",
     "ingredient:quantity:2":  "3adi",
@@ -72,5 +76,12 @@
 
     "loyalty:history": "Historique",
     "loyalty_action:type1": "Inscription",
-    "loyalty_action:type2": "Invitation ami"
+    "loyalty_action:type2": "Invitation ami",
+
+    "about:page_content:1": "Restaurant fast food i9admelkom barcha mekla bnina kima sandwichet, pizza, tacos w barcha 7wayej o5rin. Mawjoudin fil 7ay tijari fi M'saken, n7ebou nwafrou mekla w service de qualité fi bledna.",
+    "about:page_content:2": "A7na awal service de livraison en ligne fi M'saken, elhadaf mta3na tal9aw façon jdida w sem7a bech tekmandiw mekla. Livreuret mta3na 3nd'hom application mobile tsahlelhom tandhim livraison de vos commandes bech testanew a9al.",
+    "about:page_content:3": "3anna program fidélité i5allik terba7 poinet ella tnajam techri behom des codes promos. Tnajam terba7 poinet fidélité ki t'inviti s7abek wala ki techri produiét mou3aynin, tal9ah maktoub 3al produit 9adech irab7ek men point.",
+    "about:page_content:4": "Elpoinet li terbe7hom tnajam tbadalhom bi des codes promos ella fehom de remises 3al cmandet.",
+    "about:page_content:5": "Raykom mouhem barcha, madhabina nasm3ou 3ala tajrbetkom m3ana.",
+    "about:page_content:welcome": "Mar7bé bikom fi Ghostchef"
 }

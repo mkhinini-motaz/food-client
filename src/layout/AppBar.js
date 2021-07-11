@@ -7,6 +7,8 @@ import PersonAddIcon from '@material-ui/icons/PersonAdd';
 import ExitToAppIcon from "@material-ui/icons/ExitToApp";
 import ShoppingCart from "@material-ui/icons/ShoppingCart";
 import MenuIcon from '@material-ui/icons/Menu';
+import InfoIcon from '@material-ui/icons/Info';
+import { Home } from "@material-ui/icons";
 
 import { attemptClientLogout } from "../store/actions";
 import BackToTop from "../components/common/BackToTop";
@@ -72,6 +74,14 @@ export default function AppBar(props) {
 			</IconButton>
 
 			<MenuItem className={'menu-item ' + marginRule}>
+				<Tooltip title={<Translate value="common:home" />} >
+					<IconButton to="/" component={Link} >
+						<Home />
+					</IconButton>
+				</Tooltip>
+			</MenuItem>
+
+			<MenuItem className={'menu-item'}>
 				<Tooltip title={<Translate value={clientIsAuthenticated ? "common:profile" : "common:login"} />} >
 					<IconButton
 						to={clientIsAuthenticated ? "/profile" : "/login"}
@@ -84,6 +94,14 @@ export default function AppBar(props) {
 
 			<MenuItem className="menu-item">
 				<I18nSelect />
+			</MenuItem>
+
+			<MenuItem className={'menu-item'}>
+				<Tooltip title={<Translate value="common:about" />} >
+					<IconButton to="about" component={Link} >
+						<InfoIcon />
+					</IconButton>
+				</Tooltip>
 			</MenuItem>
 
 			{logoutButton}
