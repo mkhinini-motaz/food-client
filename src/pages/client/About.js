@@ -1,5 +1,6 @@
 import React from 'react';
-import {useSelector} from "react-redux";
+import { useSelector } from "react-redux";
+
 import Translate from "../../components/common/Translate";
 import { Typography } from "@material-ui/core";
 import { BOX_SHADOW_CSS_RULE } from "../../constants";
@@ -8,7 +9,6 @@ export default function About(props) {
     const selectedLangWriteFrom   = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
     const flexRowClassName        = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
     const paragraphClassName      = 'my-3 d-flex ' + flexRowClassName;
-    const logoContainerStyleRight = { position: 'absolute', bottom: 0, [selectedLangWriteFrom === 'left' ? 'right' : 'left']: 0 };
 
     return (
         <div className={'row p-3 mx-2 bg-white border_radius_15'} style={{ boxShadow: BOX_SHADOW_CSS_RULE }}>
