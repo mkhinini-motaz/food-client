@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useSelector } from "react-redux";
 import { Collapse, Typography } from '@material-ui/core';
 
@@ -12,15 +12,18 @@ export default function Total(props) {
     const [ isShown, setIsShown ] = React.useState(false);
     const flexRowClassName = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
 
-    setTimeout(() => { setIsShown((previousIsShown) => true); }, 500 + props.showDelay);
     let total = props.value - (promoCode ? promoCode.reduction_amount : 0) + 2000;
     if (total <= 0) {
         total = 0;
     }
 
+    useEffect(() => {
+        setTimeout(() => { setIsShown(() => true); }, 500 + props.showDelay);
+    }, []);
+
     return (
         <Collapse in={isShown}>
-            <div className={props.className + ' bg-white my-2 p-3'} style={{ boxShadow: BOX_SHADOW_CSS_RULE }}>
+            <div className={props.className + ' bg-white my-2 p-3 border_radius_15'} style={{ boxShadow: BOX_SHADOW_CSS_RULE }}>
                 <Typography
                     component="span"
                     variant="body1"

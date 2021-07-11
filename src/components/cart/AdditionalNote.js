@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useSelector, useDispatch } from "react-redux";
 import { Collapse } from '@material-ui/core';
 
@@ -23,7 +23,10 @@ export default function AdditionalNote(props) {
         }
     ];
 
-    setTimeout(() => { setIsShown(previousIsShown => true); }, 500 + props.showDelay);
+    useEffect(() => {
+        setTimeout(() => { setIsShown(() => true); }, 500 + props.showDelay);
+    }, []);
+
     const onChange = (newValue) => {
         setTimeoutId(previousTimeoutId => {
             clearTimeout(previousTimeoutId);
@@ -36,7 +39,7 @@ export default function AdditionalNote(props) {
 
     return (
         <Collapse in={isShown}>
-            <div className={props.className + ' ' + flexRowClassName + ' row mx-0 bg-white my-2 py-2 px-3 text-left'}
+            <div className={props.className + ' ' + flexRowClassName + ' row mx-0 bg-white my-2 py-2 px-3 text-left border_radius_15'}
                  style={{ boxShadow: BOX_SHADOW_CSS_RULE }}
             >
                 <Form

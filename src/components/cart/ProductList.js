@@ -1,14 +1,15 @@
 import React from 'react';
+import { useDispatch, useSelector } from "react-redux";
 import { List } from '@material-ui/core';
 
-import {BASE_BACKEND_URL, BOX_SHADOW_CSS_RULE, COMPONENT_SHOW_DELAY, PRODUCT} from '../../constants';
+import { BASE_BACKEND_URL, BOX_SHADOW_CSS_RULE, COMPONENT_SHOW_DELAY, PRODUCT } from '../../constants';
 import Product from './Product';
-import MoneyFormatter from '../common/MoneyFormatter';
 import PromoCode from "./PromoCode";
 import Total from "./Total";
 import SubmitOrder from "./SubmitOrder";
 import Map from "./Map";
 import AdditionalNote from "./AdditionalNote";
+import MoneyFormatter from '../common/MoneyFormatter';
 
 function productInfoForCartItem(product, productCartInfo) {
     return {
@@ -48,8 +49,8 @@ export default function ProductList(props) {
     }
 
     return (
-        <div>
-            <List className="bg-white mb-2" style={{ boxShadow: BOX_SHADOW_CSS_RULE }}>
+        <div style={{ position: 'relative' }}>
+            <List className="bg-white mb-2 border_radius_15" style={{ boxShadow: BOX_SHADOW_CSS_RULE }}>
                 {productCartItemComponents}
             </List>
             <PromoCode showDelay={showDelay + COMPONENT_SHOW_DELAY * 2} />
@@ -57,7 +58,6 @@ export default function ProductList(props) {
             <Map showDelay={showDelay + COMPONENT_SHOW_DELAY * 4} />
             <AdditionalNote showDelay={showDelay + COMPONENT_SHOW_DELAY * 5} />
             <SubmitOrder showDelay={showDelay + COMPONENT_SHOW_DELAY * 6} />
-
         </div>
     );
 }

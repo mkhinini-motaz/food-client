@@ -1,5 +1,5 @@
-import React from 'react';
 import { Collapse } from '@material-ui/core';
+import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from "react-redux";
 
 import SubmitButton from "../common/form/SubmitButton";
@@ -13,11 +13,12 @@ export default function SubmitOrder(props) {
     const cartReducerData = useSelector(state => state.CartReducer);
     const orderSubmitIsLoading = cartReducerData.orderSubmitIsLoading;
 
-    setTimeout(() => { setIsShown((previousIsShown) => true); }, 500 + props.showDelay);
+    useEffect(() => {
+        setTimeout(() => { setIsShown(() => true); }, 500 + props.showDelay);
+    }, []);
 
     return (
         <Collapse in={isShown}>
-            <div className={props.className + ' bg-white my-2 py-2'} style={{ boxShadow: BOX_SHADOW_CSS_RULE }}>
                 <SubmitButton
                     color={'white'}
                     backgroundColor={COLOR_PRIMARY}
@@ -25,6 +26,7 @@ export default function SubmitOrder(props) {
                     isLoading={orderSubmitIsLoading}
                     onClick={() => dispatch(submitOrder(cartReducerData))}
                 />
+            <div className={props.className + ' bg-white my-2 py-3 border_radius_15'} style={{ boxShadow: BOX_SHADOW_CSS_RULE }}>
             </div>
         </Collapse>
     );

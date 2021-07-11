@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useSelector, useDispatch } from "react-redux";
 import { Collapse, Typography } from '@material-ui/core';
 import DoneIcon from '@material-ui/icons/Done';
@@ -13,13 +13,16 @@ export default function PromoCode(props) {
     const dispatch = useDispatch();
     const [ timeoutId, setTimeoutId ] = React.useState(0);
     const [ isShown, setIsShown ] = React.useState(false);
+
     const promoCodeIsLoading = useSelector(state => state.CartReducer.promoCodeIsLoading);
     const promoCode = useSelector(state => state.CartReducer.promoCode);
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
+
     const flexRowClassName = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
     const textAlignClassName = selectedLangWriteFrom === 'right' ? 'text-right' : '';
     const checkIconClassName = selectedLangWriteFrom === 'right' ? 'mr-auto ml-2' : 'pl-0';
     const iconStyle = selectedLangWriteFrom === 'right' ? { marginRight: '-40px' } : { marginLeft: '-40px' };
+
     const formDescription = [
         {
             name: 'code',
@@ -28,7 +31,9 @@ export default function PromoCode(props) {
         }
     ];
 
-    setTimeout(() => { setIsShown(previousIsShown => true); }, 500 + props.showDelay);
+    useEffect(() => {
+        setTimeout(() => { setIsShown(() => true); }, 500 + props.showDelay);
+    }, []);
 
     const onChange = (newValue) => {
         setTimeoutId(previousTimeoutId => {
@@ -42,7 +47,7 @@ export default function PromoCode(props) {
 
     return (
         <Collapse in={isShown}>
-            <div className={props.className + ' ' + flexRowClassName + ' row mx-0 bg-white my-2 py-2 text-left'}
+            <div className={props.className + ' ' + flexRowClassName + ' row mx-0 bg-white my-2 py-2 text-left border_radius_15'}
                  style={{ boxShadow: BOX_SHADOW_CSS_RULE }}
             >
                 <div className="col-12" >
