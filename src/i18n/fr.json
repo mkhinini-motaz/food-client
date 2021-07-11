@@ -78,9 +78,9 @@
     "loyalty_action:type1": "Inscription",
     "loyalty_action:type2": "Invitation ami",
 
-    "home:welcome:text": "Notre site est encore en développement, les produits et les prix ne sont pas encore réels, mais vous pouvez avoir un aperçu de votre future expérience de commande de nourriture en ajoutant des sandwichs, des pizzas ou tout autre produit à votre panier",
+    "home:welcome:text": "Notre site est encore en cours de développement, les produits et les prix ne sont pas encore réels, mais vous pouvez avoir un aperçu de votre future expérience de commande de repas en ajoutant des sandwichs, des pizzas ou tout autre produit à votre panier",
 
-    "about:page_content:1": "Un restaurant fast food qui offre une variété de délicieux sandwichs, pizzas, tacos et encore plus. Situé dans le quartier commercial de M'saken, nous nous efforçons d'apporter une nourriture et un service de qualité à notre communauté",
+    "about:page_content:1": "Un restaurant fast food qui offre une variété de délicieux sandwichs, pizzas, tacos et encore plus. Situé dans le quartier commercial de M'saken, nous nous efforçons d'apporter une nourriture et un service de qualité à notre communauté. Notre site est disponible en plusieurs langues, vous pouvez le modifier à l'aide de l'icone dans la barre de navigation",
     "about:page_content:2": "Nous sommes les premiers à offrir un service de livraison en ligne à M'saken, notre objectif est de fournir une façon unique et amusante pour commander vos plats préférés. Nous offrons à nos livreurs les meilleures conditions de travail en mettant à leur disposition une application mobile les aidant à organiser la livraison de vos commandes pour réduire le temps d'attente",
     "about:page_content:3": "Nous avons un programme de fidélité disponible qui vous permet de gagner des points que vous pouvez utiliser pour acheter des codes promos. Vous gagnez des points de fidélité en invitant vos amis ou lors de l'achat de certains produits, le nombre de points que vous pouvez gagner est affiché sur le produit",
     "about:page_content:4": "Vos points gagnés sont échangeables contre des codes promos contenant des remises de différents montants sur vos commandes",
