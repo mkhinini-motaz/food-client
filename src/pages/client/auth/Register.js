@@ -1,11 +1,11 @@
-import React, {useEffect} from 'react';
+import React, { useEffect } from 'react';
 import { Collapse, Slide, Typography } from '@material-ui/core';
 import { BOX_SHADOW_CSS_RULE, COMPONENT_SHOW_DELAY, FORM_FIELD_TYPE_OTP } from "../../../constants";
 import { useDispatch, useSelector} from "react-redux";
 import Translate from "../../../components/common/Translate";
 import { COLOR_PRIMARY, FORM_FIELD_TYPE_PASSWORD, FORM_FIELD_TYPE_PHONE, FORM_FIELD_TYPE_SUBMIT } from "../../../constants";
 import Form from "../../../components/common/form/Form";
-import { clientRegister, requestOtp } from "../../../store/actions";
+import { clientRegister, requestOtp, showSnackbar } from "../../../store/actions";
 
 export default function Register(props) {
     const dispatch = useDispatch();
@@ -19,6 +19,9 @@ export default function Register(props) {
     const textAlignClassName = selectedLangWriteFrom === 'right' ? 'text-right' : '';
 
     const onRegistrationSubmitForm = formData => {
+dispatch(showSnackbar({ message: 'registration:closed', severity: 'error' }));
+return; // TODO: get isRegistrationClosed from api
+
         setMainFormIsShown(false);
         setTimeout(() => { setPhoneConfirmationIsShown((previousIsShown) => true); }, COMPONENT_SHOW_DELAY);
         setRegistrationFormData(formData);

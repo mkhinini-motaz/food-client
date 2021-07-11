@@ -85,5 +85,7 @@
     "about:page_content:3": "We have a loyalty program available that allows you to win points that you can use to buy promo codes. You earn loyalty points by inviting your friends or when buying certain products, the number of points you can earn are displayed on the product",
     "about:page_content:4": "Your earned points are exchangeable for promo codes containing discounts with various amounts on your orders",
     "about:page_content:5": "Your feedback is important to us, we would be happy to hear about your experiences with us",
-    "about:page_content:welcome": "Welcome to Ghostchef"
+    "about:page_content:welcome": "Welcome to Ghostchef",
+
+    "registration:closed": "Registration is closed at the moment"
 }

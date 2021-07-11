@@ -85,5 +85,7 @@
     "about:page_content:3": "Nous avons un programme de fidélité disponible qui vous permet de gagner des points que vous pouvez utiliser pour acheter des codes promos. Vous gagnez des points de fidélité en invitant vos amis ou lors de l'achat de certains produits, le nombre de points que vous pouvez gagner est affiché sur le produit",
     "about:page_content:4": "Vos points gagnés sont échangeables contre des codes promos contenant des remises de différents montants sur vos commandes",
     "about:page_content:5": "Vos commentaires sont importants pour nous, nous serions heureux de connaître vos expériences avec nous.",
-    "about:page_content:welcome": "Bienvenue chez Ghostchef"
+    "about:page_content:welcome": "Bienvenue chez Ghostchef",
+
+    "registration:closed": "L'inscription est fermé pour le moment"
 }
