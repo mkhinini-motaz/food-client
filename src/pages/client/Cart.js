@@ -1,5 +1,5 @@
-import React from 'react';
-import { connect } from  'react-redux'
+import React, { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux'
 
 import '../../App.css';
 
@@ -7,52 +7,42 @@ import { fetchProducts, getServiceArea } from '../../store/actions';
 import { SHOP_ID } from '../../constants';
 import Loader from '../../components/common/Loader';
 import ProductList from '../../components/cart/ProductList'
+import EmptyCart from "../../components/cart/EmptyCart";
 
-class Cart extends React.Component {
-    componentDidMount() {
-        this.props.fetchProducts({
+export default function Cart(props) {
+    const dispatch = useDispatch();
+    const productsInfo = useSelector(state => state.CartReducer.products);
+    const products = useSelector(state => state.ProductReducer.products.data);
+    const productsAreLoading = useSelector(state => state.ProductReducer.productsAreLoading);
+
+    useEffect(() => {
+        dispatch(fetchProducts({
             shopId: SHOP_ID,
-            productIds: this.props.productsInfo.map(productInfo => productInfo.product_id),
-            perPage: this.props.productsInfo.length
-        });
-        this.props.getServiceArea();
-    }
+            productIds: productsInfo.map(productInfo => productInfo.product_id),
+            perPage: productsInfo.length
+        }));
+        dispatch(getServiceArea());
+    }, []);
 
-    render() {
-        if (this.props.productsAreLoading) {
-            return (
-                <div className={'text-center my-3 mx-auto w-md-75 w-sm-100'}>
-                    <Loader />
-                </div>
-            );
-        }
-
-        if (! this.props.productsAreLoading && this.props.products.length === 0) {
-            return 'no data'; // TODO: implement
-        }
-
+    if (productsAreLoading) {
         return (
             <div className={'text-center my-3 mx-auto w-md-75 w-sm-100'}>
-                <ProductList products={this.props.products} productsInfo={this.props.productsInfo} />
+                <Loader />
             </div>
         );
     }
+
+    if (! productsAreLoading && productsInfo.length === 0) {
+        return (
+            <div className={'text-center my-3 mx-auto w-md-75 w-sm-100'}>
+                <EmptyCart />
+            </div>
+        );
+    }
+
+    return (
+        <div className={'text-center my-3 mx-auto w-md-75 w-sm-100'}>
+            <ProductList products={products} productsInfo={productsInfo} />
+        </div>
+    );
 }
-
-const mapStateToProps = state => {
-    return {
-        productsInfo: state.CartReducer.products,
-        products: state.ProductReducer.products.data,
-        currentPage: state.ProductReducer.products.current_page,
-        lastPage: state.ProductReducer.products.last_page,
-        productsAreLoading: state.ProductReducer.productsAreLoading,
-    };
-};
-const mapDispatchToProps = (dispatch, ownProps) => {
-    return {
-        fetchProducts: (payload) => dispatch(fetchProducts(payload)),
-        getServiceArea: () => dispatch(getServiceArea()),
-    };
-};
-
-export default connect(mapStateToProps, mapDispatchToProps)(Cart);
