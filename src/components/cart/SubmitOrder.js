@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from "react-redux";
 import Translate from "../common/Translate";
 import Loader from "../common/Loader";
 import { emptyCart, submitOrder } from "../../store/actions";
-import { BOX_SHADOW_CSS_RULE, COMPONENT_SHOW_DELAY } from "../../constants";
+import { BOX_SHADOW_CSS_RULE } from "../../constants";
 
 export default function SubmitOrder(props) {
     const dispatch = useDispatch();

@@ -1,6 +1,7 @@
 {
     "common:copyright":"حقوق النشر © 2021 GhostChef",
     "common:cancel": "إلغاء",
+    "common:close": "غلق",
     "common:copy": "نسخ",
     "common:confirm": "تأكيد",
     "common:save": "حفظ",
@@ -27,6 +28,7 @@
     "otp:submit": "إرسال",
 
     "product:choose:items": "إنشاء وجبة",
+    "product:delete:type_with_ingredients": "حذف منتج",
     "product:delete:confirm:title": "تأكيد حذف المنتج",
     "product:delete:confirm:content": "ستتم إزالة هذا المنتج من سلة التسوق الخاصة بك ، هل تريد المتابعة ؟",
 

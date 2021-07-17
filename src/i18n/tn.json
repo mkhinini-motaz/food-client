@@ -1,6 +1,7 @@
 {
     "common:copyright":"Copyright © 2021 GhostChef",
     "common:cancel": "Annuler",
+    "common:close": "Fermer",
     "common:copy": "Copier",
     "common:confirm": "Confirmer",
     "common:save": "Sajjal",
@@ -27,6 +28,7 @@
     "otp:submit": "Envoyer",
 
     "product:choose:items": "Création plat",
+    "product:delete:type_with_ingredients": "Tafsi5 produit",
     "product:delete:confirm:title": "Confirmation ten7it produit",
     "product:delete:confirm:content": "Produit hadha bech yetna7a mel panier",
 

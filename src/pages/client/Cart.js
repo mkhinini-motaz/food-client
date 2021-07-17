@@ -6,7 +6,7 @@ import '../../App.css';
 import { fetchProducts, getServiceArea } from '../../store/actions';
 import { SHOP_ID } from '../../constants';
 import Loader from '../../components/common/Loader';
-import ProductList from '../../components/cart/ProductList'
+import CartContents from '../../components/cart/CartContents'
 import EmptyCart from "../../components/cart/EmptyCart";
 
 export default function Cart(props) {
@@ -42,7 +42,7 @@ export default function Cart(props) {
 
     return (
         <div className={'text-center my-3 mx-auto w-md-75 w-sm-100'}>
-            <ProductList products={products} productsInfo={productsInfo} />
+            <CartContents products={products} productsInfo={productsInfo} />
         </div>
     );
 }

@@ -1,6 +1,7 @@
 {
     "common:copyright":"Copyright © 2021 GhostChef",
     "common:cancel": "Cancel",
+    "common:close": "Close",
     "common:copy": "Copy",
     "common:confirm": "Confirm",
     "common:save": "Save",
@@ -27,6 +28,7 @@
     "otp:submit": "Send",
 
     "product:choose:items": "Meal creation",
+    "product:delete:type_with_ingredients": "Product delete",
     "product:delete:confirm:title": "Product delete confirmation",
     "product:delete:confirm:content": "This product will be deleted from your car, continue ?",
 

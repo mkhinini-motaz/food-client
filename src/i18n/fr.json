@@ -1,6 +1,7 @@
 {
     "common:copyright":"Copyright © 2021 GhostChef",
     "common:cancel": "Annuler",
+    "common:close": "Fermer",
     "common:copy": "Copier",
     "common:confirm": "Confirmer",
     "common:save": "Enregistrer",
@@ -27,6 +28,7 @@
     "otp:submit": "Envoyer",
 
     "product:choose:items": "Création plat",
+    "product:delete:type_with_ingredients": "Supression produit",
     "product:delete:confirm:title": "Confirmation suppression produit",
     "product:delete:confirm:content": "Ce produit sera supprimé de votre panier, continuer ?",
 
