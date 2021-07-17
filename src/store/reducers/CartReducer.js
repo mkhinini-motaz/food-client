@@ -1,4 +1,4 @@
-import { SET_CART_PRODUCT_TYPE_FIXED, SET_CART_PRODUCTS, SET_CART_ADDRESS, PERSIST_REHYDRATE, CREATE_CART_PRODUCT_WITH_INGREDIENTS, DELETE_CART_PRODUCT_WITH_INGREDIENTS, SET_CART_PROMO_CODE, SET_CART_PROMO_CODE_IS_LOADING, SET_ADDITIONAL_NOTE, SET_ORDER_IN_PROGRESS, EMPTY_CART, } from '../actions';
+import { SET_CART_PRODUCT_TYPE_FIXED, SET_CART_PRODUCTS, SET_CART_ADDRESS, PERSIST_REHYDRATE, CREATE_CART_PRODUCT_WITH_INGREDIENTS, DELETE_CART_PRODUCT_WITH_INGREDIENTS, SET_CART_PROMO_CODE, SET_CART_PROMO_CODE_IS_LOADING, SET_ADDITIONAL_NOTE, SET_ORDER_IN_PROGRESS, EMPTY_CART, UPDATE_COUNT_CART_PRODUCT_WITH_INGREDIENTS } from '../actions';
 
 export const initialCartReducerState = {
     products: [ ],
@@ -12,7 +12,7 @@ export const initialCartReducerState = {
 
 export default (state = initialCartReducerState, action) => {
     if (action.type === PERSIST_REHYDRATE) {
-        return action.payload ? action.payload.CartReducer : state;
+        return action.payload?.CartReducer || state;
     }
 
     if (action.type === SET_CART_PRODUCTS) {
@@ -47,6 +47,17 @@ export default (state = initialCartReducerState, action) => {
         return { ...state, products: cartProducts };
     }
 
+    if (action.type === UPDATE_COUNT_CART_PRODUCT_WITH_INGREDIENTS) {
+        const cartProducts = state.products.map(productInfo => {
+            if (productInfo.id_in_cart === action.payload.product_id_in_cart) {
+                productInfo.product_count = action.payload.product_count;
+            }
+
+            return productInfo;
+        });
+        return { ...state, products: cartProducts };
+    }
+
     if (action.type === SET_CART_ADDRESS) {
         return { ...state, address: action.payload};
     }
@@ -72,50 +83,4 @@ export default (state = initialCartReducerState, action) => {
     }
 
     return state;
-};
-
-/**
- *
- * @param products       {array}
- * @param address        {object}
- * @param promoCode      {object}
- * @param additionalNote {string}
- *
- * @returns {{ delivery_latitude: float, delivery_longitude: float }}
- */
-export const cartReducerDataToOrderSubmitData = ({ products, address, promoCode, additionalNote }) => {
-    const data = {
-        delivery_latitude: address.lat,
-        delivery_longitude: address.lng,
-    };
-
-    if (additionalNote) {
-        data.additional_note = additionalNote;
-    }
-    if (promoCode) {
-        data.promo_code_id = promoCode.id;
-    }
-
-    const productsToSubmit = [];
-    let productToSubmit;
-    for (let product of products) {
-        productToSubmit = {
-            id: product.product_id,
-            product_count: product.product_count,
-        };
-
-        if (product.ingredients) {
-            productToSubmit.ingredients = [];
-            for (let ingredient of product.ingredients) {
-                productToSubmit.ingredients.push({
-                    id: ingredient.id,
-                    quantity: ingredient.quantity,
-                });
-            }
-        }
-
-        productsToSubmit.push(product);
-    }
-    data.products = productsToSubmit;
-    return data;
 };

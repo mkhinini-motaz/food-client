@@ -1,6 +1,6 @@
 import React from 'react';
-import { LOCAL_CURRENCY, LOCAL } from '../constants';
-import { translate, defaultLang } from '../i18n';
+import {LOCAL, LOCAL_CURRENCY} from '../constants';
+import {defaultLang, translate} from '../i18n';
 
 /**
  * @param {int} amount
@@ -97,3 +97,49 @@ export function formatDateTime (timestamp)
 {
     return formatDate(timestamp) + ' ' + formatTime(timestamp);
 }
+
+/**
+ *
+ * @param products       {array}
+ * @param address        {object}
+ * @param promoCode      {object}
+ * @param additionalNote {string}
+ *
+ * @returns {{ delivery_latitude: float, delivery_longitude: float }}
+ */
+export const cartReducerDataToOrderSubmitData = ({products, address, promoCode, additionalNote}) => {
+    const data = {
+        delivery_latitude: address.lat,
+        delivery_longitude: address.lng,
+    };
+
+    if (additionalNote) {
+        data.additional_note = additionalNote;
+    }
+    if (promoCode) {
+        data.promo_code_id = promoCode.id;
+    }
+
+    const productsToSubmit = [];
+    let productToSubmit;
+    for (let product of products) {
+        productToSubmit = {
+            id: product.product_id,
+            product_count: product.product_count,
+        };
+
+        if (product.ingredients) {
+            productToSubmit.ingredients = [];
+            for (let ingredient of product.ingredients) {
+                productToSubmit.ingredients.push({
+                    id: ingredient.id,
+                    quantity: ingredient.quantity,
+                });
+            }
+        }
+
+        productsToSubmit.push(product);
+    }
+    data.products = productsToSubmit;
+    return data;
+};

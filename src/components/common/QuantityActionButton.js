@@ -2,7 +2,7 @@ import React from 'react';
 import { IconButton, Icon } from '@material-ui/core';
 
 export default function QuantityActionButton(props) {
-    let icons = [];
+    const icons = [];
     if (props.count > 0) {
         icons.push((
             <IconButton
@@ -28,7 +28,7 @@ export default function QuantityActionButton(props) {
     let rootClasses = 'w-100 text-' + (props.textAlign || 'center') +
         ' ' + (props.classes && props.classes.root ? props.classes.root : '');
     return (
-        <div className={rootClasses}>
+        <div className={rootClasses} style={props.style} >
             {icons}
             <IconButton
                 key="quantity-action-button-plus"

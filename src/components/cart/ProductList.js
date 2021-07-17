@@ -33,7 +33,7 @@ export default function ProductList(props) {
     const lastProductInCartIndex = props.productsInfo.length - 1;
     for (let [index, productCartInfo] of props.productsInfo.entries()) {
         product = props.products.filter(product => product.id === productCartInfo.product_id).shift();
-        if (!product) {
+        if (! product) {
             continue;
         }
 

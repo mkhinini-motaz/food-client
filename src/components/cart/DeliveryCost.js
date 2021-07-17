@@ -9,6 +9,8 @@ export default function DeliveryCost(props) {
     const [ isShown, setIsShown ] = React.useState(false);
     setTimeout(() => { setIsShown((previousIsShown) => true); }, 500 + props.showDelay);
 
+    // TODO: implement
+
     return (
         <Collapse in={isShown}>
             <div className={props.className + ' bg-white my-2 p-3 text-left'} style={{ boxShadow: BOX_SHADOW_CSS_RULE }}>

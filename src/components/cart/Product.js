@@ -1,18 +1,12 @@
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux'
 import { Avatar, Collapse, Divider, ListItem, ListItemText, ListItemAvatar, Typography } from '@material-ui/core';
-import DeleteIcon from '@material-ui/icons/Delete';
 
 import QuantityActionButton from '../common/QuantityActionButton';
 import Translate from "../common/Translate";
-import {
-    deleteCartProductTypeWithOptions,
-    setCartProductTypeFixed,
-    showConfirmDialog,
-    showSnackbar
-} from '../../store/actions';
-import { PRODUCT } from "../../constants";
 import TranslateField from "../common/TranslateField";
+import { updateCountCartProductTypeWithOptions, deleteCartProductTypeWithOptions, setCartProductTypeFixed, showConfirmDialog, showSnackbar, } from '../../store/actions';
+import { PRODUCT } from "../../constants";
 import { translate, translateField } from "../../i18n";
 
 export default function Product(props) {
@@ -38,45 +32,34 @@ export default function Product(props) {
             return;
         }
 
-        if (product.type !== PRODUCT.TYPE_FIXED) {
-            return;
-        }
-
         if (newValue === 0) {
             return dispatch(showConfirmDialog({
                 title: <Translate value="product:delete:confirm:title"/>,
                 content: <Translate value="product:delete:confirm:content"/>,
                 onConfirm: () => {
+                    // TODO: handle product type with ingredients case
+                    if (product.type === PRODUCT.TYPE_WITH_OPTIONS) {
+                        return dispatch(deleteCartProductTypeWithOptions(product.id_in_cart));
+                    }
+
                     return dispatch(setCartProductTypeFixed({ product_id: product.id, product_count: newValue }));
                 },
             }));
         }
+        if (product.type === PRODUCT.TYPE_WITH_OPTIONS) {
+            return dispatch(updateCountCartProductTypeWithOptions({ product_id_in_cart: product.id_in_cart, product_count: newValue }))
+        }
         return dispatch(setCartProductTypeFixed({ product_id: product.id, product_count: newValue }))
     };
 
-    const deleteIconOnClick = () => {
-        return dispatch(showConfirmDialog({
-            title: <Translate value="product:delete:confirm:title"/>,
-            content: <Translate value="product:delete:confirm:content"/>,
-            onConfirm: () => {
-                return dispatch(deleteCartProductTypeWithOptions(product.id_in_cart));
-            },
-        }));
-    }
-
-    const productButtons = product.type === PRODUCT.TYPE_FIXED ?
-        <QuantityActionButton
-            key={productKey}
-            classes={{ root: quantityActionButtonFlexRowClassName }}
-            count={product.product_count}
-            hideCount
-            textAlign={selectedLangWriteFrom === 'left' ? 'right' : 'left'}
-            onClick={quantityActionButtonOnClick}
-        /> :
-        <DeleteIcon
-            color="secondary"
-            fontSize="large"
-            onClick={deleteIconOnClick}/>;
+    const productButtons = <QuantityActionButton
+        key={productKey}
+        classes={{ root: quantityActionButtonFlexRowClassName }}
+        count={product.product_count}
+        hideCount
+        textAlign={selectedLangWriteFrom === 'left' ? 'right' : 'left'}
+        onClick={quantityActionButtonOnClick}
+    />;
 
     return (
         <Collapse in={isShown}>
@@ -131,4 +114,3 @@ export default function Product(props) {
       </Collapse>
     );
 }
-// TODO: add confirmation to quantityActionButton on click callback
