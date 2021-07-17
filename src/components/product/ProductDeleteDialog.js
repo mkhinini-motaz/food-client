@@ -36,7 +36,7 @@ export default function ProductDeleteDialog(props) {
         >
             <DialogTitle className={textAlign}>
                 <Typography variant="h4" component="span" color="primary">
-                    <Translate value="product:delete"/>
+                    <Translate value="product:delete:type_with_ingredients"/>
                 </Typography>
             </DialogTitle>
 
