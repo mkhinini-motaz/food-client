@@ -8,8 +8,10 @@ import Grow from "@material-ui/core/Grow/Grow";
 import { BASE_BACKEND_URL, COLOR_PRIMARY, COLOR_SECONDARY, FORM_FIELD_TYPE_SLIDER, IMAGE_WITH_TEXT_TINT, INGREDIENT } from "../../constants";
 import TranslateField from "../common/TranslateField";
 import Form from "../common/form/Form";
+import MoneyFormatter from "../common/MoneyFormatter";
 
 export default function Ingredient(props) {
+    const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
     const classes = makeStyles({
         root: {
             position: 'relative',
@@ -21,7 +23,7 @@ export default function Ingredient(props) {
         checkboxContainer: {
             position: 'absolute',
             width: '100%',
-            textAlign: 'right',
+            textAlign:  selectedLangWriteFrom === 'left' ? 'right' : 'left',
         },
         title: {
             color: 'white',
@@ -59,12 +61,26 @@ export default function Ingredient(props) {
                 outlineOffset: 2,
             },
         },
+        ingredientPrice: {
+            backgroundColor: COLOR_PRIMARY,
+            position: "absolute",
+            color: 'white',
+            zIndex: 3,
+            textAlign: 'center',
+            textTransform: 'uppercase',
+            padding: 5,
+            top: 0,
+            [selectedLangWriteFrom === 'left' ? 'left' : 'right']: 0,
+            minWidth: '40px',
+            fontSize: '17px',
+            fontWeight: '500',
+            borderRadius: selectedLangWriteFrom === 'right' ? '0 15px 0 15px' : '15px 0 15px 0',
+        },
     })();
     const [ isShown, setIsShown ] = React.useState(false);
     const [ isSelected, setIsSelected ] = React.useState(false);
     setTimeout(() => { setIsShown((previousIsShown) => true); }, 500 + props.showDelay);
 
-    const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
     const writeFromCssRule      = selectedLangWriteFrom === 'right' ? 'flex-row-reverse' : '';
 
     const formDescription = [
@@ -87,6 +103,12 @@ export default function Ingredient(props) {
         <Grow in={isShown}>
             <div className={classes.root + ' ' + writeFromCssRule + ' my-2 mx-2 row'}>
                 <div className={classes.media} />
+                {! props.ingredient.price ? '' :
+                    <div className={classes.ingredientPrice}>
+                        <span className="mx-1">+</span>
+                        <MoneyFormatter value={props.ingredient.price} inline />
+                    </div>
+                }
 
                 <Typography className={classes.title} variant="h6" component="h4">
                     <TranslateField value={props.ingredient} field="name" />

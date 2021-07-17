@@ -15,8 +15,9 @@ export default function MoneyFormatter(props) {
     });
 
     if (selectedLangWriteFrom === 'right') {
+        const className = 'd-' + (props.inline ? 'inline-' : '') + 'flex flex-row-reverse';
         return (
-            <span className="d-flex flex-row-reverse">
+            <span className={className}>
                 <span>
                     {formatter.format(props.value / 1000).replace(LOCAL_CURRENCY, '')}
                 </span>

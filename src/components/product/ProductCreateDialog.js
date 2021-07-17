@@ -34,6 +34,7 @@ export default function ProductCreateDialog(props) {
                 <Typography variant="h4" component="span" color="primary" classes={{ h2: 'd-flex' }} style={{ flexGrow: 3 }}>
                     <TranslateField value={product} field="name" />
                 </Typography>
+                {/* TODO: display price */}
                 <QuantityActionButton classes={{ root: "d-inline" }}
                                       count={productCount} minimumCount={1}
                                       onClick={productCountOnChange}
