@@ -13,15 +13,15 @@ export default function ProductDeleteDialog(props) {
     const dispatch = useDispatch();
 
     const products              = useSelector(state => state.ProductReducer.products.data);
-    const productsInfo          = useSelector(state => state.CartReducer.products);
     const productsAreLoading    = useSelector(state => state.ProductReducer.productsAreLoading);
+    const productsInfoOriginal  = useSelector(state => state.CartReducer.products);
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
 
+    const productsInfo = productsInfoOriginal.filter(productInfo => productInfo.product_id === product.id);
     useEffect(() => {
         dispatch(fetchProducts({
             shopId: SHOP_ID,
-            productIds: productsInfo.filter(productInfo => productInfo.id === product.id)
-                .map(productInfo => productInfo.product_id),
+            productIds: productsInfo.map(productInfo => productInfo.product_id),
             perPage: productsInfo.length
         }));
     }, []);

@@ -6,25 +6,30 @@ import QuantityActionButton from '../common/QuantityActionButton';
 import Translate from "../common/Translate";
 import TranslateField from "../common/TranslateField";
 import { updateCountCartProductTypeWithOptions, deleteCartProductTypeWithOptions, setCartProductTypeFixed, showConfirmDialog, showSnackbar, } from '../../store/actions';
-import { PRODUCT } from "../../constants";
-import { translate, translateField } from "../../i18n";
+import {BASE_BACKEND_URL, PRODUCT} from "../../constants";
+import MoneyFormatter from "../common/MoneyFormatter";
+import {ingredientOutput, productPrice} from "../../utils";
 
 export default function Product(props) {
     const dispatch = useDispatch();
-    const { product, hideDivider } = props;
+    const product  = productInfoForCartItem(props.product, props.productCartInfo);
     const [ isShown, setIsShown ] = React.useState(false);
 
     const orderInProgress       = useSelector(state => state.CartReducer.orderInProgress);
     const selectedLang          = useSelector(state => state.I18nReducer.selectedLang);
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
 
-    setTimeout(() => { setIsShown((previousIsShown) => true); }, 500 + props.showDelay);
+    setTimeout(() => { setIsShown(() => true); }, 500 + props.showDelay);
 
     const flexRowClassName = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
     const quantityActionButtonFlexRowClassName = selectedLangWriteFrom === 'right' ? 'd-flex flex-row-reverse justify-content-end' : '';
     const deleteIconTextAlign = selectedLangWriteFrom === 'right' ? 'text-left' : 'text-right';
     const productKey = 'product-cart-item-' + product.id + '-quantity-action-button' +
         (product.type === PRODUCT.TYPE_WITH_OPTIONS ? '-' + Math.random() : '');
+
+    const ingredientsOutput = product.ingredients
+        .map(ingredient => ingredientOutput(ingredient, selectedLang, selectedLangWriteFrom))
+        .join(', ');
 
     const quantityActionButtonOnClick = newValue => {
         if (orderInProgress) {
@@ -68,40 +73,38 @@ export default function Product(props) {
                     {!product.photo ? <span></span> : <Avatar alt="product" src={product.photo} />}
                 </ListItemAvatar>
                 <ListItemText
-                primary={<TranslateField value={product} field="name" />}
-                className={'d-inline text-' + selectedLangWriteFrom + ' ' + flexRowClassName}
-                secondary={
-                    <span>
-                        <Typography
-                            component="span"
-                            variant="body2"
-                            color="textPrimary"
-                            className={'d-flex ' + flexRowClassName}
-                        >
-                            <span>{product.ingredients.map(element => {
-                                if (element.quantity) {
-                                    return translateField(element, 'name', selectedLang, true) +
-                                        ' (' + translate('ingredient:quantity:' + element.quantity, selectedLang, true) +
-                                        ')'
-                                }
-                                return translateField(element, 'name', selectedLang, true);
-                            }).join(', ')}</span>
-                        </Typography>
-                        <Typography
-                            component="span"
-                            variant="body2"
-                            color="textPrimary"
-                            className={'d-flex ' + flexRowClassName}
-                        >
-                            {! product.product_count ? '' : <span>{product.product_count}</span>}
-                            {! product.product_count ? '' : <span className="mx-1">-</span>}
-                            <span>{product.total}</span>
-                        </Typography>
-                    </span>
-                }
+                    className={'d-inline text-' + selectedLangWriteFrom + ' ' + flexRowClassName}
+                    primary={
+                        <span className={'d-flex ' + flexRowClassName}>
+                            <TranslateField value={product} field="name" />
+                            <span className="mx-1"></span>
+                            <MoneyFormatter value={product.price} />
+                        </span>
+                    }
+                    secondary={
+                        <span>
+                            <Typography
+                                component="span"
+                                variant="body2"
+                                color="textPrimary"
+                                className={'d-flex ' + flexRowClassName}
+                            >
+                                {ingredientsOutput}
+                            </Typography>
+                            <Typography
+                                component="span"
+                                variant="body2"
+                                color="textPrimary"
+                                className={'d-flex ' + flexRowClassName}
+                            >
+                                {! product.product_count ? '' : <span>{product.product_count}</span>}
+                                {! product.product_count ? '' : <span className="mx-1">-</span>}
+                                <span>{product.total}</span>
+                            </Typography>
+                        </span>
+                    }
                 />
 
-                {/* display trash for product with options instead of quantity button */}
                 {! product.photo ? '' :
                     <ListItemText
                         className={deleteIconTextAlign}
@@ -110,7 +113,22 @@ export default function Product(props) {
                     />
                 }
             </ListItem>
-            {hideDivider ? '' : <Divider variant="inset" component="li" />}
+
+            {props.hideDivider ? '' : <Divider variant="inset" component="li" />}
       </Collapse>
     );
+}
+
+function productInfoForCartItem(product, productCartInfo) {
+    return {
+        id: product.id,
+        id_in_cart: productCartInfo.id_in_cart,
+        name: product.name,
+        type: product.type,
+        price: product.price,
+        product_count: productCartInfo.product_count,
+        ingredients: productCartInfo.ingredients || [],
+        photo: BASE_BACKEND_URL + product.photo,
+        total: <MoneyFormatter value={productPrice(product, productCartInfo)} />,
+    };
 }

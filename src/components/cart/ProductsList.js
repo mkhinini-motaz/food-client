@@ -5,25 +5,25 @@ import Product from "./Product";
 import MoneyFormatter from "../common/MoneyFormatter";
 
 export default function ProductsList(props) {
-    let productCartItemComponents = [];
-    let showDelay = 0;
-    let totalPrice = 0;
     let product;
-    const lastProductInCartIndex = props.productsInfo.length - 1;
+    let productKey;
+    let showDelay                 = 0;
+    let productCartItemComponents = [];
+    const lastProductInCartIndex  = props.productsInfo.length - 1;
+
     for (let [index, productCartInfo] of props.productsInfo.entries()) {
         product = props.products.filter(product => product.id === productCartInfo.product_id).shift();
         if (! product) {
             continue;
         }
 
-        productCartItemComponents.push(<Product
-            key={'product-cart-item-' + product.id + (product.type === PRODUCT.TYPE_WITH_OPTIONS ? '-' + productCartInfo.id_in_cart : '')}
-            showDelay={showDelay}
-            product={productInfoForCartItem(product, productCartInfo)}
-            hideDivider={index === lastProductInCartIndex}
+        productKey = 'product-cart-item-' + product.id + (product.type === PRODUCT.TYPE_WITH_OPTIONS ? '-' + productCartInfo.id_in_cart : '');
+        productCartItemComponents.push(<Product key={productKey} showDelay={showDelay}
+                                                product={product}
+                                                productCartInfo={productCartInfo}
+                                                hideDivider={index === lastProductInCartIndex}
         />);
 
-        totalPrice += product.price * productCartInfo.product_count;
         showDelay += COMPONENT_SHOW_DELAY;
     }
 
@@ -32,18 +32,4 @@ export default function ProductsList(props) {
             {productCartItemComponents}
         </List>
     );
-}
-
-function productInfoForCartItem(product, productCartInfo) {
-    return {
-        id: product.id,
-        id_in_cart: productCartInfo.id_in_cart,
-        name: product.name,
-        type: product.type,
-        product_count: productCartInfo.product_count,
-        ingredients: productCartInfo.ingredients || [],
-        photo: BASE_BACKEND_URL + product.photo,
-        price: <MoneyFormatter value={product.price} />,
-        total: <MoneyFormatter value={product.price * productCartInfo.product_count} />,
-    };
 }

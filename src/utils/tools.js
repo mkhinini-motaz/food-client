@@ -1,10 +1,11 @@
 import React from 'react';
-import {LOCAL, LOCAL_CURRENCY} from '../constants';
-import {defaultLang, translate} from '../i18n';
+import { LOCAL, LOCAL_CURRENCY, PRODUCT } from '../constants';
+import { defaultLang, translate, translateField } from '../i18n';
 
 /**
- * @param {int} amount
- * @param {string} selectedLang
+ * @param amount                {number}
+ * @param selectedLang          {string}
+ * @param selectedLangWriteFrom {string}
  *
  * @returns {string}
  */
@@ -15,23 +16,11 @@ export function formatMoneyDisplay(amount, selectedLang = defaultLang.code, sele
     });
 
     if (selectedLangWriteFrom === 'right') {
-        return (
-            <span className="d-flex flex-row-reverse">
-                <span>
-                    {formatter.format(amount / 1000).replace(LOCAL_CURRENCY, '')}
-                </span>
-                <span>
-                    {translate(LOCAL_CURRENCY, selectedLang, true)}
-                </span>
-            </span>
-        )
+        return formatter.format(amount / 1000).replace(LOCAL_CURRENCY, '') + ' ' +
+            translate(LOCAL_CURRENCY, selectedLang, true);
     }
 
-    return (
-        <span>
-            {formatter.format(amount / 1000).replace(LOCAL_CURRENCY, '') + ' ' + translate(LOCAL_CURRENCY, selectedLang, true)}
-        </span>
-    );
+    return formatter.format(amount / 1000).replace(LOCAL_CURRENCY, '') + ' ' + translate(LOCAL_CURRENCY, selectedLang, true);
 }
 
 /**
@@ -99,7 +88,6 @@ export function formatDateTime (timestamp)
 }
 
 /**
- *
  * @param products       {array}
  * @param address        {object}
  * @param promoCode      {object}
@@ -142,4 +130,39 @@ export const cartReducerDataToOrderSubmitData = ({products, address, promoCode, 
     }
     data.products = productsToSubmit;
     return data;
+};
+
+/**
+ * @param product         {object}
+ * @param productCartInfo {object}
+ *
+ * @returns {number}
+ */
+export const productPrice = (product, productCartInfo) => {
+    let price = product.price;
+    if (product.type === PRODUCT.TYPE_WITH_OPTIONS) {
+        for (let ingredient of productCartInfo.ingredients) {
+            price += ingredient.price;
+        }
+    }
+
+    return price * productCartInfo.product_count;
+};
+
+/**
+ * @param ingredient            {object}
+ * @param selectedLang          {string}
+ * @param selectedLangWriteFrom {string}
+ *
+ * @returns {string}
+ */
+export const ingredientOutput = (ingredient, selectedLang, selectedLangWriteFrom) => {
+    let ingredientOutput = translateField(ingredient, 'name', selectedLang, true);
+    if (ingredient.quantity) {
+        ingredientOutput += ' (' + translate('ingredient:quantity:' + ingredient.quantity, selectedLang, true) + ')';
+    }
+    if (ingredient.price) {
+        ingredientOutput += ' (+' + formatMoneyDisplay(ingredient.price, selectedLang, selectedLangWriteFrom) + ')';
+    }
+    return ingredientOutput;
 };
