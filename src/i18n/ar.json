@@ -58,6 +58,8 @@
     "cart:empty:title": "عربة التسوق فارغة",
     "cart:empty:description": "عربة التسوق الخاصة بك فارغة ، ابدأ في ملئها من خلال الذهاب إلى الصفحة الرئيسية",
     "cart:empty:action": "إفراغ عربة التسوق",
+    "cart:empty:action:content": "هل أنت متأكد أنك تريد إفراغ عربة التسوق ؟",
+    "cart:order:submit:content": "لن تتمكن من تعديل طلبك بعد تأكيده",
 
     "lang:fr": "فرنسية",
     "lang:en": "إنجليزية",

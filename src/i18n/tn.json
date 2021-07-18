@@ -54,6 +54,8 @@
     "cart:empty:title": "Panier feragh",
     "cart:empty:description": "Panier feragh, emchi lil page d'accueil bech tabda t3abbi fih",
     "cart:empty:action": "Farragh panier",
+    "cart:empty:action:content": "Mthabat t7eb tfaragh panier ?",
+    "cart:order:submit:content": "Ma 3adch tnajam tbadal fi cmanda mta3ek ba3d ma tvalidaha",
 
     "ingredient:quantity:1": "Chwaya",
     "ingredient:quantity:2":  "3adi",

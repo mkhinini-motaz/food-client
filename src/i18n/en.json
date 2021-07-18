@@ -58,6 +58,8 @@
     "cart:empty:title": "Empty cart",
     "cart:empty:description": "Your cart is empty, start filling it out by accessing the home page",
     "cart:empty:action": "Empty cart",
+    "cart:empty:action:content": "Are you sure you want to empty the shopping cart ?",
+    "cart:order:submit:content": "You will no longer be able to modify your order after validation",
 
     "lang:fr": "French",
     "lang:en": "English",

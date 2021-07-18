@@ -58,6 +58,8 @@
     "cart:empty:title": "Panier vide",
     "cart:empty:description": "Votre panier est vide, commencez à le remplir en accédant à la page d'accueil",
     "cart:empty:action": "Vider panier",
+    "cart:empty:action:content": "Voulez-vous vraiment vider le panier ?",
+    "cart:order:submit:content": "Vous ne serez plus capable de modifier votre commande après la validation",
 
     "lang:fr": "Français",
     "lang:en": "Anglais",

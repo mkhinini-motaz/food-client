@@ -2,9 +2,9 @@ import React, { useEffect } from 'react';
 import { useDispatch, useSelector} from "react-redux";
 import { Collapse } from '@material-ui/core';
 
-import { BOX_SHADOW_CSS_RULE } from "../../constants";
-import { setCartAddress, showSnackbar } from "../../store/actions";
 import GoogleMapField from "../common/form/GoogleMapField";
+import { BOX_SHADOW_CSS_RULE } from "../../constants";
+import { setCartAddress } from "../../store/actions";
 import { arrayPolygonToObjects } from "../../utils";
 
 export default function Map(props) {

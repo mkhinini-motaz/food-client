@@ -1,6 +1,5 @@
 import React from "react";
-import { connect, useSelector } from "react-redux";
-import Grow from "@material-ui/core/Grow/Grow";
+import { connect } from "react-redux";
 
 import { fetchCategories } from "../../store/actions";
 import Loader from "../../components/common/Loader";

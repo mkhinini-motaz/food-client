@@ -26,7 +26,7 @@ export default function ConfirmDialog(props) {
                 <Button onClick={props.onCancel} color="primary">
                     <Translate value="common:cancel" />
                 </Button>
-                <Button variant="contained" onClick={props.onConfirm} color="primary">
+                <Button className="color_white" variant="contained" onClick={props.onConfirm} color="primary">
                     <Translate value="common:confirm" />
                 </Button>
             </DialogActions>

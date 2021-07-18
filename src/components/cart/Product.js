@@ -21,8 +21,8 @@ export default function Product(props) {
 
     setTimeout(() => { setIsShown(() => true); }, 500 + props.showDelay);
 
-    const flexRowClassName = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
-    const quantityActionButtonFlexRowClassName = selectedLangWriteFrom === 'right' ? 'd-flex flex-row-reverse justify-content-end' : '';
+    const flexRowClassName = ' flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse ' : '');
+    const quantityActionButtonFlexRowClassName = selectedLangWriteFrom === 'right' ? ' d-flex flex-row-reverse justify-content-end ' : '';
     const deleteIconTextAlign = selectedLangWriteFrom === 'right' ? 'text-left' : 'text-right';
     const productKey = 'product-cart-item-' + product.id + '-quantity-action-button' +
         (product.type === PRODUCT.TYPE_WITH_OPTIONS ? '-' + Math.random() : '');
@@ -42,7 +42,6 @@ export default function Product(props) {
                 title: <Translate value="product:delete:confirm:title"/>,
                 content: <Translate value="product:delete:confirm:content"/>,
                 onConfirm: () => {
-                    // TODO: handle product type with ingredients case
                     if (product.type === PRODUCT.TYPE_WITH_OPTIONS) {
                         return dispatch(deleteCartProductTypeWithOptions(product.id_in_cart));
                     }
@@ -52,7 +51,7 @@ export default function Product(props) {
             }));
         }
         if (product.type === PRODUCT.TYPE_WITH_OPTIONS) {
-            return dispatch(updateCountCartProductTypeWithOptions({ product_id_in_cart: product.id_in_cart, product_count: newValue }))
+            return dispatch(updateCountCartProductTypeWithOptions({ product_id_in_cart: product.id_in_cart, product_count: newValue }));
         }
         return dispatch(setCartProductTypeFixed({ product_id: product.id, product_count: newValue }))
     };
@@ -70,12 +69,12 @@ export default function Product(props) {
         <Collapse in={isShown}>
             <ListItem className={flexRowClassName + ' ' + props.className}>
                 <ListItemAvatar>
-                    {!product.photo ? <span></span> : <Avatar alt="product" src={product.photo} />}
+                    {! product.photo ? <span></span> : <Avatar alt="product" src={product.photo} />}
                 </ListItemAvatar>
                 <ListItemText
-                    className={'d-inline text-' + selectedLangWriteFrom + ' ' + flexRowClassName}
+                    className={'d-inline mx-1 text-' + selectedLangWriteFrom + flexRowClassName}
                     primary={
-                        <span className={'d-flex ' + flexRowClassName}>
+                        <span className={'d-flex align-items-center ' + flexRowClassName}>
                             <TranslateField value={product} field="name" />
                             <span className="mx-1"></span>
                             <MoneyFormatter value={product.price} />
@@ -83,20 +82,10 @@ export default function Product(props) {
                     }
                     secondary={
                         <span>
-                            <Typography
-                                component="span"
-                                variant="body2"
-                                color="textPrimary"
-                                className={'d-flex ' + flexRowClassName}
-                            >
+                            <Typography className={'d-flex ' + flexRowClassName} component="span" variant="body2" color="textPrimary" >
                                 {ingredientsOutput}
                             </Typography>
-                            <Typography
-                                component="span"
-                                variant="body2"
-                                color="textPrimary"
-                                className={'d-flex ' + flexRowClassName}
-                            >
+                            <Typography className={'d-flex ' + flexRowClassName} component="span" variant="body2" color="textPrimary" >
                                 {! product.product_count ? '' : <span>{product.product_count}</span>}
                                 {! product.product_count ? '' : <span className="mx-1">-</span>}
                                 <span>{product.total}</span>
@@ -106,11 +95,7 @@ export default function Product(props) {
                 />
 
                 {! product.photo ? '' :
-                    <ListItemText
-                        className={deleteIconTextAlign}
-                        style={{ minWidth: '22%' }}
-                        primary={productButtons}
-                    />
+                    <ListItemText primary={productButtons} className={deleteIconTextAlign} style={{ minWidth: '22%' }} />
                 }
             </ListItem>
 

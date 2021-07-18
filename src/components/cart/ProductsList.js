@@ -1,8 +1,7 @@
 import React from 'react';
-import { BASE_BACKEND_URL, BOX_SHADOW_CSS_RULE, COMPONENT_SHOW_DELAY, PRODUCT } from "../../constants";
+import { BOX_SHADOW_CSS_RULE, COMPONENT_SHOW_DELAY, PRODUCT } from "../../constants";
 import { List } from "@material-ui/core";
 import Product from "./Product";
-import MoneyFormatter from "../common/MoneyFormatter";
 
 export default function ProductsList(props) {
     let product;
