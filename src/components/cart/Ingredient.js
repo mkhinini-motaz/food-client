@@ -120,7 +120,7 @@ export default function Ingredient(props) {
                             props.onChange(event.target.checked);
                         }}
                         color="primary"
-                        style={{ transform: "scale(1.2)" }}
+                        style={{ transform: "scale(1.8)" }}
                         className={classes.checkbox}
                         checked={props.isSelected}
                     />
