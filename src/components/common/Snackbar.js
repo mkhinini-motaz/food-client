@@ -28,7 +28,7 @@ export default function Snackbar(props) {
         >
             <Alert onClose={hideSnackbarAction} severity={severity}>
                 <AlertTitle><Translate value={title}/></AlertTitle>
-                {<Translate value={message}/>}
+                <Translate value={message}/>
             </Alert>
         </BaseSnackbar>
 	);

@@ -78,10 +78,9 @@ export default function Ingredient(props) {
         },
     })();
     const [ isShown, setIsShown ] = React.useState(false);
-    const [ isSelected, setIsSelected ] = React.useState(false);
     setTimeout(() => { setIsShown((previousIsShown) => true); }, 500 + props.showDelay);
 
-    const writeFromCssRule      = selectedLangWriteFrom === 'right' ? 'flex-row-reverse' : '';
+    const writeFromCssRule = selectedLangWriteFrom === 'right' ? 'flex-row-reverse' : '';
 
     const formDescription = [
         {
@@ -115,10 +114,7 @@ export default function Ingredient(props) {
                 </Typography>
                 <div className={classes.checkboxContainer}>
                     <Checkbox
-                        onChange={(event) => {
-                            setIsSelected(event.target.checked);
-                            props.onChange(event.target.checked);
-                        }}
+                        onChange={(event) => props.onChange(event.target.checked)}
                         color="primary"
                         style={{ transform: "scale(1.8)" }}
                         className={classes.checkbox}
@@ -126,7 +122,7 @@ export default function Ingredient(props) {
                     />
                 </div>
 
-                <Zoom in={props.isQuantifiable && isSelected}>
+                <Zoom in={props.isQuantifiable && props.isSelected}>
                     <div className={classes.sliderFormContainer + ' px-3'}>
                         <Form
                             initialValue={{ quantity: INGREDIENT.DEFAULT_QUANTITY}}
