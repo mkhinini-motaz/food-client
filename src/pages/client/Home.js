@@ -38,9 +38,6 @@ render = "no data"; // TODO: implement
 						</Typography>
 					</div>
 					<Typography component="p" variant="body1" color="textPrimary" className={paragraphClassName} >
-						<Translate value="about:page_content:1" />
-					</Typography>
-					<Typography component="p" variant="body1" color="textPrimary" className={paragraphClassName} >
 						<Translate value="home:welcome:text" />
 					</Typography>
 					<Typography component="p" variant="body1" color="textPrimary" className={paragraphClassName} >
