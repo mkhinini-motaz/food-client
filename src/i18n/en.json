@@ -45,6 +45,8 @@
     "ingredient:quantity:1": "A little",
     "ingredient:quantity:2":  "Medium",
     "ingredient:quantity:3": "Extra",
+    "ingredient:min:count": "You must select at least ${ingredientCount} ${ingredientCategoryName}",
+    "ingredient:max:count": "You can't select more than ${ingredientCount} ${ingredientCategoryName}",
 
     "cart:promo_code:label": "Promo Code",
     "cart:promo_code:free_delivery": "Free delivery with the promo code",

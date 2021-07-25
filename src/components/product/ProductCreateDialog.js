@@ -8,7 +8,7 @@ import TranslateField from "../common/TranslateField";
 import QuantityActionButton from "../common/QuantityActionButton";
 import MoneyFormatter from "../common/MoneyFormatter";
 import {setCartProductTypeWithOptions, hideProductCreateDialog, showSnackbar} from "../../store/actions";
-import { productPrice } from "../../utils";
+import {indexIngredientsByCategory, productPrice} from "../../utils";
 import { COLOR_PRIMARY } from "../../constants";
 
 export default function ProductCreateDialog(props) {
@@ -30,25 +30,32 @@ export default function ProductCreateDialog(props) {
 
     const productCountOnChange = newCount => { setProductCount(newCount > 0 ? newCount : 1); };
     const onConfirm = () => {
-        let indexedIngredients = {};
-        for (let ingredient of ingredientChoices) {
-            if (Array.isArray(indexedIngredients[ingredient.ingredient_category_id])) {
-                indexedIngredients[ingredient.ingredient_category_id].push(ingredient);
-            } else {
-                indexedIngredients[ingredient.ingredient_category_id] = [ ingredient ];
-            }
-        }
-
+        const indexedIngredients = indexIngredientsByCategory(ingredientChoices);
         let ingredientsForCategory;
+
         for (let ingredientCategory of product.ingredient_categories) {
             ingredientsForCategory = indexedIngredients[ingredientCategory.id] || [];
             if (ingredientsForCategory.length < ingredientCategory.min_ingredients) {
-                dispatch(showSnackbar({ message: 'ingredient:min:count', severity: 'error' })); // TODO: translations with placeholders
+                dispatch(showSnackbar({
+                    message: 'ingredient:min:count',
+                    messageParams: {
+                        ingredientCount: ingredientCategory.min_ingredients,
+                        ingredientCategoryName: ingredientCategory.name,
+                    },
+                    severity: 'error'
+                }));
                 return;
             }
 
             if (ingredientsForCategory.length > ingredientCategory.max_ingredients) {
-                dispatch(showSnackbar({ message: 'ingredient:max:count', severity: 'error' })); // TODO: translations with placeholders
+                dispatch(showSnackbar({
+                    message: 'ingredient:max:count',
+                    messageParams: {
+                        ingredientCount: ingredientCategory.max_ingredients,
+                        ingredientCategoryName: ingredientCategory.name,
+                    },
+                    severity: 'error'
+                }));
                 return;
             }
         }
@@ -70,7 +77,7 @@ export default function ProductCreateDialog(props) {
             <DialogTitle>
                 <div className={textAlign + flexRowClassName + " d-flex align-items-center justify-content-between"}>
                     <Typography className={flexRowClassName + " d-flex align-items-center"} variant="h4" component="span" color="primary" >
-                        <TranslateField value={product} field="name" />
+                        <TranslateField value={product.name} />
                     </Typography>
                     <span className="pt-1 px-2 color_white" style={{ backgroundColor: COLOR_PRIMARY, borderRadius: 50, }} >
                         <MoneyFormatter value={productChoicesPrice}/>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { LOCAL, LOCAL_CURRENCY, PRODUCT } from '../constants';
-import { defaultLang, translate, translateField } from '../i18n';
+import { defaultLang, translate, translateFromObject } from '../i18n';
 
 /**
  * @param amount                {number}
@@ -157,7 +157,7 @@ export const productPrice = (product, productCartInfo) => {
  * @returns {string}
  */
 export const ingredientOutput = (ingredient, selectedLang, selectedLangWriteFrom) => {
-    let ingredientOutput = translateField(ingredient, 'name', selectedLang, true);
+    let ingredientOutput = translateFromObject(ingredient.name, selectedLang, true);
     if (ingredient.quantity) {
         ingredientOutput += ' ' + '+'.repeat(ingredient.quantity);
     }
@@ -165,4 +165,20 @@ export const ingredientOutput = (ingredient, selectedLang, selectedLangWriteFrom
         ingredientOutput += ' (+' + formatMoneyDisplay(ingredient.price, selectedLang, selectedLangWriteFrom) + ')';
     }
     return ingredientOutput;
+};
+
+/**
+ * @param ingredients {array}
+ */
+export const indexIngredientsByCategory = ingredients => {
+    const indexedIngredients = {};
+    for (let ingredient of ingredients) {
+        if (Array.isArray(indexedIngredients[ingredient.ingredient_category_id])) {
+            indexedIngredients[ingredient.ingredient_category_id].push(ingredient);
+        } else {
+            indexedIngredients[ingredient.ingredient_category_id] = [ ingredient ];
+        }
+    }
+
+    return indexedIngredients;
 };

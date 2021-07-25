@@ -60,6 +60,8 @@
     "ingredient:quantity:1": "Chwaya",
     "ingredient:quantity:2":  "3adi",
     "ingredient:quantity:3": "Bzayed",
+    "ingredient:min:count": "Lazmek te5ter au moins ${ingredientCount} ${ingredientCategoryName}",
+    "ingredient:max:count": "Ma tnajamch te5ter akthar men ${ingredientCount} ${ingredientCategoryName}",
 
     "lang:fr": "Français",
     "lang:en": "Anglais",

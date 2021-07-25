@@ -75,7 +75,7 @@ export default function Product(props) {
                     className={'d-inline mx-1 text-' + selectedLangWriteFrom + flexRowClassName}
                     primary={
                         <span className={'d-flex align-items-center ' + flexRowClassName}>
-                            <TranslateField value={product} field="name" />
+                            <TranslateField value={product.name} />
                             <span className="mx-1"></span>
                             <MoneyFormatter value={product.price} />
                         </span>

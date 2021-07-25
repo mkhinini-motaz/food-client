@@ -86,7 +86,7 @@ export default function ProductCard(props) {
     ];
     return (
         <Card
-            title={<TranslateField value={product} field="name" />}
+            title={<TranslateField value={product.name} />}
             image={BASE_BACKEND_URL + product.photo}
             actions={actions}
             showDelay={props.showDelay}
@@ -99,7 +99,7 @@ export default function ProductCard(props) {
                 <div className={classes.loyaltyPoints}><span>+ {product.added_loyalty_points}</span></div>
             }
             <Typography variant="body1" color="textSecondary" component="p">
-                <TranslateField value={product} field="description" />
+                <TranslateField value={product.description} />
             </Typography>
         </Card>
     );

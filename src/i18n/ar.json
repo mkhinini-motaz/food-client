@@ -45,6 +45,8 @@
     "ingredient:quantity:1": "قليل",
     "ingredient:quantity:2": "عادي",
     "ingredient:quantity:3": "إكسترا",
+    "ingredient:min:count": "يجب أن تختار على الأقل ${ingredientCount} ${ingredientCategoryName}",
+    "ingredient:max:count": "لا تستطيع أن تختار أكثر من ${ingredientCount} ${ingredientCategoryName}",
 
     "cart:promo_code:label": "برومو كود",
     "cart:promo_code:free_delivery": "توصيل مجاني مع البرومو كود",

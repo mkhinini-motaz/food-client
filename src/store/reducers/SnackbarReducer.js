@@ -9,7 +9,7 @@ export const initialSnackbarReducerState = {
 
 export default (state = initialSnackbarReducerState, action) => {
     if (action.type === SHOW_SNACKBAR) {
-        return { isOpen: true, title: action.payload.title, message: action.payload.message, severity: action.payload.severity };
+        return { isOpen: true, title: action.payload.title, message: action.payload.message, messageParams: action.payload.messageParams, severity: action.payload.severity };
     }
 
     if (action.type === HIDE_SNACKBAR) {

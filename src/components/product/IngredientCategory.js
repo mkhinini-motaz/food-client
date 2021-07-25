@@ -25,7 +25,7 @@ export default function IngredientCategory(props) {
         <div className="p-2 my-2" style={{ backgroundColor: '#f5f6f6', borderRadius: '15px', }}>
             <div className="w-100 text-center">
                 <Typography variant="h6" component="h4" color="primary">
-                    <TranslateField value={props.ingredientCategory} field="name" />
+                    <TranslateField value={props.ingredientCategory.name} />
                 </Typography>
             </div>
             <div>

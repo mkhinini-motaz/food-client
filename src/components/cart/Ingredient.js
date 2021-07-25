@@ -110,7 +110,7 @@ export default function Ingredient(props) {
                 }
 
                 <Typography className={classes.title} variant="h6" component="h4">
-                    <TranslateField value={props.ingredient} field="name" />
+                    <TranslateField value={props.ingredient.name} />
                 </Typography>
                 <div className={classes.checkboxContainer}>
                     <Checkbox

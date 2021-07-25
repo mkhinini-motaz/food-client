@@ -17,6 +17,7 @@ export default function Snackbar(props) {
 	const isOpen = useSelector((state) => state.SnackbarReducer.isOpen);
 	const title = useSelector((state) => state.SnackbarReducer.title);
 	const message = useSelector((state) => state.SnackbarReducer.message);
+	const messageParams = useSelector((state) => state.SnackbarReducer.messageParams);
 	const severity = useSelector((state) => state.SnackbarReducer.severity);
 	const hideSnackbarAction = () => dispatch(hideSnackbar());
 
@@ -28,7 +29,7 @@ export default function Snackbar(props) {
         >
             <Alert onClose={hideSnackbarAction} severity={severity}>
                 <AlertTitle><Translate value={title}/></AlertTitle>
-                <Translate value={message}/>
+                <Translate value={message} params={messageParams} />
             </Alert>
         </BaseSnackbar>
 	);
