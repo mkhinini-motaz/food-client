@@ -1,14 +1,14 @@
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux'
-import { Avatar, Collapse, Divider, ListItem, ListItemText, ListItemAvatar, Typography } from '@material-ui/core';
+import { Avatar, Collapse, Divider, ListItem, ListItemText, ListItemAvatar, Typography, } from '@material-ui/core';
 
+import MoneyFormatter from "../common/MoneyFormatter";
 import QuantityActionButton from '../common/QuantityActionButton';
 import Translate from "../common/Translate";
 import TranslateField from "../common/TranslateField";
 import { updateCountCartProductTypeWithOptions, deleteCartProductTypeWithOptions, setCartProductTypeFixed, showConfirmDialog, showSnackbar, } from '../../store/actions';
-import {BASE_BACKEND_URL, PRODUCT} from "../../constants";
-import MoneyFormatter from "../common/MoneyFormatter";
-import {ingredientOutput, productPrice} from "../../utils";
+import { BASE_BACKEND_URL, COLOR_PRIMARY, PRODUCT, } from "../../constants";
+import { ingredientOutput, productPrice } from "../../utils";
 
 export default function Product(props) {
     const dispatch = useDispatch();
@@ -85,10 +85,12 @@ export default function Product(props) {
                             <Typography className={'d-flex ' + flexRowClassName} component="span" variant="body2" color="textPrimary" >
                                 {ingredientsOutput}
                             </Typography>
-                            <Typography className={'d-flex ' + flexRowClassName} component="span" variant="body2" color="textPrimary" >
-                                {! product.product_count ? '' : <span>{product.product_count}</span>}
-                                {! product.product_count ? '' : <span className="mx-1">-</span>}
-                                <span>{product.total}</span>
+                            <Typography className={'d-flex ' + flexRowClassName} component="span" variant="body1" color="textPrimary" >
+                                <span className="mt-1 pt-1 px-2" style={{ backgroundColor: COLOR_PRIMARY, borderRadius: 50, }} >
+                                    {! product.product_count ? '' : <span>{product.product_count}</span>}
+                                    {! product.product_count ? '' : <span className="mx-1">-</span>}
+                                    <span>{product.total}</span>
+                                </span>
                             </Typography>
                         </span>
                     }

@@ -47,11 +47,14 @@ export default function ProductCreateDialog(props) {
                     <Typography className={flexRowClassName + " d-flex align-items-center"} variant="h4" component="span" color="primary" >
                         <TranslateField value={product} field="name" />
                     </Typography>
-                    <MoneyFormatter value={productChoicesPrice}/>
+                    <span className="pt-1 px-2 color_white" style={{ backgroundColor: COLOR_PRIMARY, borderRadius: 50, }} >
+                        <MoneyFormatter value={productChoicesPrice}/>
+                    </span>
                 </div>
-                <div className={textAlign}>
+                <div className={textAlignReversed}>
                     <QuantityActionButton classes={{ root: "d-inline" }}
-                                          count={productCount} minimumCount={1}
+                                          count={productCount}
+                                          minimumCount={1}
                                           onClick={productCountOnChange}
                                           style={{ flexGrow: 1 }}
                     />
