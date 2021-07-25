@@ -159,7 +159,7 @@ export const productPrice = (product, productCartInfo) => {
 export const ingredientOutput = (ingredient, selectedLang, selectedLangWriteFrom) => {
     let ingredientOutput = translateField(ingredient, 'name', selectedLang, true);
     if (ingredient.quantity) {
-        ingredientOutput += ' (' + translate('ingredient:quantity:' + ingredient.quantity, selectedLang, true) + ')';
+        ingredientOutput += ' ' + '+'.repeat(ingredient.quantity);
     }
     if (ingredient.price) {
         ingredientOutput += ' (+' + formatMoneyDisplay(ingredient.price, selectedLang, selectedLangWriteFrom) + ')';

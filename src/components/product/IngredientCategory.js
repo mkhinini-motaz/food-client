@@ -1,7 +1,7 @@
 import React from 'react';
 import { Typography } from "@material-ui/core";
 
-import Ingredient from "./Ingredient";
+import Ingredient from "../cart/Ingredient";
 import TranslateField from "../common/TranslateField";
 import { COMPONENT_SHOW_DELAY } from "../../constants";
 
@@ -15,7 +15,7 @@ export default function IngredientCategory(props) {
             showDelay={showDelay}
             ingredient={ingredient}
             isSelected={!! props.defaultChoices.filter(element => element.id === ingredient.id).length}
-            isQuantifiable={!! props.ingredientCategory.pivot.ingredients_are_quantifiable}
+            isQuantifiable={!! props.ingredientCategory.ingredients_are_quantifiable}
             key={'ingredient_' + ingredient.id}
         />);
         showDelay += COMPONENT_SHOW_DELAY;

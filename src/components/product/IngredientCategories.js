@@ -31,17 +31,15 @@ export default function IngredientCategories(props) {
 
         const existingIngredientsForCategory = ingredients.filter(element => element.ingredient_category_id === ingredient.ingredient_category_id);
         let newIngredients = ingredients;
-//                if (ingredientCategory.max_ingredients) { // TODO: uncomment after updating db
-console.log(existingIngredientsForCategory, ingredients, ' ||||| ', existingIngredientsForCategory.length, ' >= ', ingredientCategory.pivot.max_ingredients, ' = ', existingIngredientsForCategory.length >= ingredientCategory.pivot.max_ingredients)
-        if (existingIngredientsForCategory.length >= ingredientCategory.pivot.max_ingredients) {
+        if (existingIngredientsForCategory.length >= ingredientCategory.max_ingredients) {
             dispatch(showSnackbar({ message: 'ingredient:max:count', severity: 'error' })); // TODO: translations with placeholders
             return;
         }
 
-//                if (ingredientCategory.ingredients_are_quantifiable) { // TODO: uncomment after updating db
-        if (ingredientCategory.pivot.ingredients_are_quantifiable) {
+        if (ingredientCategory.ingredients_are_quantifiable) {
             ingredient.quantity = INGREDIENT.DEFAULT_QUANTITY;
         }
+
 // TODO: sort ingredients by ingredientCategory order
         newIngredients.push(ingredient);
         setIngredients(newIngredients);

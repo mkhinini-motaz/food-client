@@ -3,12 +3,13 @@ import { useSelector, useDispatch } from 'react-redux'
 import { Button, Dialog, DialogActions, DialogContent, DialogTitle, Typography } from '@material-ui/core';
 
 import Translate from '../common/Translate';
-import IngredientCategories from "../cart/IngredientCategories";
+import IngredientCategories from "./IngredientCategories";
 import TranslateField from "../common/TranslateField";
 import QuantityActionButton from "../common/QuantityActionButton";
 import MoneyFormatter from "../common/MoneyFormatter";
-import { setCartProductTypeWithOptions, hideProductCreateDialog } from "../../store/actions";
+import {setCartProductTypeWithOptions, hideProductCreateDialog, showSnackbar} from "../../store/actions";
 import { productPrice } from "../../utils";
+import { COLOR_PRIMARY } from "../../constants";
 
 export default function ProductCreateDialog(props) {
     const dispatch = useDispatch();
@@ -23,12 +24,36 @@ export default function ProductCreateDialog(props) {
         { ingredients: ingredientChoices, product_count: productCount }
     );
 
-    const textAlign        = selectedLangWriteFrom === 'right' ? ' text-right ' : '';
-    const flexRowClassName = selectedLangWriteFrom === 'right' ? ' flex-row-reverse ' : '';
+    const textAlign         = selectedLangWriteFrom === 'right' ? ' text-right ' : '';
+    const flexRowClassName  = selectedLangWriteFrom === 'right' ? ' flex-row-reverse ' : '';
+    const textAlignReversed = selectedLangWriteFrom === 'left' ? ' text-right ' : '';
 
     const productCountOnChange = newCount => { setProductCount(newCount > 0 ? newCount : 1); };
     const onConfirm = () => {
-        dispatch(setCartProductTypeWithOptions({ product_id: product.id, product_count: productCount, ingredients: ingredientChoices }));
+        let indexedIngredients = {};
+        for (let ingredient of ingredientChoices) {
+            if (Array.isArray(indexedIngredients[ingredient.ingredient_category_id])) {
+                indexedIngredients[ingredient.ingredient_category_id].push(ingredient);
+            } else {
+                indexedIngredients[ingredient.ingredient_category_id] = [ ingredient ];
+            }
+        }
+
+        let ingredientsForCategory;
+        for (let ingredientCategory of product.ingredient_categories) {
+            ingredientsForCategory = indexedIngredients[ingredientCategory.id] || [];
+            if (ingredientsForCategory.length < ingredientCategory.min_ingredients) {
+                dispatch(showSnackbar({ message: 'ingredient:min:count', severity: 'error' })); // TODO: translations with placeholders
+                return;
+            }
+
+            if (ingredientsForCategory.length > ingredientCategory.max_ingredients) {
+                dispatch(showSnackbar({ message: 'ingredient:max:count', severity: 'error' })); // TODO: translations with placeholders
+                return;
+            }
+        }
+
+            dispatch(setCartProductTypeWithOptions({ product_id: product.id, product_count: productCount, ingredients: ingredientChoices }));
         dispatch(hideProductCreateDialog());
     };
 
