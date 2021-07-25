@@ -38,9 +38,7 @@ export function translate(translationKey, languageCode, textOnly = false, params
         return translationKey;
     }
 
-console.log({params})
     for (let [paramName, paramI18n] of Object.entries(params)) {
-console.log({paramName, paramI18n})
         if (typeof paramI18n === 'object') {
             translatedValue = translatedValue.replace('${' + paramName + '}', translateFromObject(paramI18n, languageCode, true));
             continue;

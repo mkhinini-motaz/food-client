@@ -182,3 +182,33 @@ export const indexIngredientsByCategory = ingredients => {
 
     return indexedIngredients;
 };
+
+/**
+ * @param ingredientCategory {object}
+ *
+ * @returns {{severity: string, messageParams: {ingredientCategoryName: *, ingredientCount: *}, message: string}}
+ * @constructor
+ */
+export const SnackBarErrorMinIngredients = ingredientCategory => ({
+    message: 'ingredient:min:count',
+    messageParams: {
+        ingredientCount: ingredientCategory.min_ingredients,
+        ingredientCategoryName: ingredientCategory.name,
+    },
+    severity: 'error'
+});
+
+/**
+ * @param ingredientCategory {object}
+ *
+ * @returns {{severity: string, messageParams: {ingredientCategoryName: *, ingredientCount: *}, message: string}}
+ * @constructor
+ */
+export const SnackBarErrorMaxIngredients = ingredientCategory => ({
+    message: 'ingredient:max:count',
+    messageParams: {
+        ingredientCount: ingredientCategory.max_ingredients,
+        ingredientCategoryName: ingredientCategory.name,
+    },
+    severity: 'error'
+});

@@ -3,7 +3,8 @@ import { useDispatch } from "react-redux";
 
 import IngredientCategory from './IngredientCategory';
 import { COMPONENT_SHOW_DELAY, INGREDIENT } from "../../constants";
-import {showSnackbar} from "../../store/actions";
+import { showSnackbar } from "../../store/actions";
+import { SnackBarErrorMaxIngredients } from "../../utils";
 
 export default function IngredientCategories(props) {
     const dispatch = useDispatch();
@@ -32,7 +33,7 @@ export default function IngredientCategories(props) {
         const existingIngredientsForCategory = ingredients.filter(element => element.ingredient_category_id === ingredient.ingredient_category_id);
         let newIngredients = ingredients;
         if (existingIngredientsForCategory.length >= ingredientCategory.max_ingredients) {
-            dispatch(showSnackbar({ message: 'ingredient:max:count', severity: 'error' })); // TODO: translations with placeholders
+            dispatch(showSnackbar(SnackBarErrorMaxIngredients(ingredientCategory)));
             return;
         }
 

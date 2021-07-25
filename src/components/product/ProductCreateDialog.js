@@ -7,8 +7,8 @@ import IngredientCategories from "./IngredientCategories";
 import TranslateField from "../common/TranslateField";
 import QuantityActionButton from "../common/QuantityActionButton";
 import MoneyFormatter from "../common/MoneyFormatter";
-import {setCartProductTypeWithOptions, hideProductCreateDialog, showSnackbar} from "../../store/actions";
-import {indexIngredientsByCategory, productPrice} from "../../utils";
+import { setCartProductTypeWithOptions, hideProductCreateDialog, showSnackbar } from "../../store/actions";
+import { indexIngredientsByCategory, productPrice, SnackBarErrorMaxIngredients, SnackBarErrorMinIngredients } from "../../utils";
 import { COLOR_PRIMARY } from "../../constants";
 
 export default function ProductCreateDialog(props) {
@@ -36,26 +36,12 @@ export default function ProductCreateDialog(props) {
         for (let ingredientCategory of product.ingredient_categories) {
             ingredientsForCategory = indexedIngredients[ingredientCategory.id] || [];
             if (ingredientsForCategory.length < ingredientCategory.min_ingredients) {
-                dispatch(showSnackbar({
-                    message: 'ingredient:min:count',
-                    messageParams: {
-                        ingredientCount: ingredientCategory.min_ingredients,
-                        ingredientCategoryName: ingredientCategory.name,
-                    },
-                    severity: 'error'
-                }));
+                dispatch(showSnackbar(SnackBarErrorMinIngredients(ingredientCategory)));
                 return;
             }
 
             if (ingredientsForCategory.length > ingredientCategory.max_ingredients) {
-                dispatch(showSnackbar({
-                    message: 'ingredient:max:count',
-                    messageParams: {
-                        ingredientCount: ingredientCategory.max_ingredients,
-                        ingredientCategoryName: ingredientCategory.name,
-                    },
-                    severity: 'error'
-                }));
+                dispatch(showSnackbar(SnackBarErrorMaxIngredients(ingredientCategory)));
                 return;
             }
         }
