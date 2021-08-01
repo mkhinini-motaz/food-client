@@ -83,14 +83,14 @@
     }
 }
 
-.translated_ar {
+.translated_ar, .translated_tnar {
     text-align: right;
     font-family: 'Amiri';
     font-size: 18px;
     line-height: 1.5;
 }
 
-.profile_loyalty_points .translated_ar {
+.profile_loyalty_points .translated_ar, .translated_tnar {
     line-height: 1.8;
 }
 

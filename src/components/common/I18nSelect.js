@@ -31,7 +31,7 @@ export default function I18nSelect(props) {
 				>
 					<LanguageIcon />
 					<span className="d-none d-sm-inline language-abv">
-						<Translate value={selectedLang} />
+						{availableLangs[selectedLang].code}
 					</span>
 				</IconButton>
 			</Tooltip>

@@ -2,16 +2,18 @@ import React from 'react';
 
 import fr from './fr.json'
 import en from './en.json'
-import tn from './tn.json'
+import tnar from './tnar.json'
+import tnfr from './tnfr.json'
 import ar from './ar.json'
 
-export const i18n = { fr, en, tn, ar, };
+export const i18n = { fr, en, tnar, tnfr, ar, };
 
 export const availableLangs = {
-    fr: { name: 'Français', code: 'fr', writeFrom: 'left' },
-    en: { name: 'English', code: 'en', writeFrom: 'left' },
-    tn: { name: 'Tounsi',  code: 'tn', writeFrom: 'left' },
-    ar: { name: 'عربى',    code: 'ar', writeFrom: 'right' },
+    fr: { code: 'fr', writeFrom: 'left' },
+    en: { code: 'en', writeFrom: 'left' },
+    tnar: { code: 'tn-ar', writeFrom: 'right' },
+    tnfr: { code: 'tn-fr', writeFrom: 'left' },
+    ar: { code: 'ar', writeFrom: 'right' },
 };
 
 const navigatorLang = window.navigator.language.substr(0, 2);
@@ -29,11 +31,13 @@ export const defaultLang = availableLangs[navigatorLang] || availableLangs.fr;
  */
 export function translate(translationKey, languageCode, textOnly = false, params = {}) {
     const translations = i18n[languageCode];
+console.log({i18n, languageCode});
     if (! translations || typeof translations !== 'object') {
         return translationKey;
     }
 
     let translatedValue = translations[translationKey];
+console.log('111', {translatedValue, translations, languageCode })
     if (! translatedValue || typeof translatedValue !== 'string') {
         return translationKey;
     }
@@ -46,7 +50,7 @@ export function translate(translationKey, languageCode, textOnly = false, params
 
         translatedValue = translatedValue.replace('${' + paramName + '}', paramI18n);
     }
-
+console.log({translatedValue})
     if (textOnly) {
         return translatedValue;
     }

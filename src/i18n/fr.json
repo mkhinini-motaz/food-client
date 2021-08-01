@@ -27,7 +27,6 @@
     "otp:request:error:message": "Il y a eu une erreur lors de l'envoi de votre code de confirmation sms, nous sommes en train de corriger le problème, veuillez réessayer plus tard.",
     "otp:submit": "Envoyer",
 
-    "product:choose:items": "Création plat",
     "product:delete:type_with_ingredients": "Supression produit",
     "product:delete:confirm:title": "Confirmation suppression produit",
     "product:delete:confirm:content": "Ce produit sera supprimé de votre panier, continuer ?",
@@ -65,7 +64,8 @@
 
     "lang:fr": "Français",
     "lang:en": "Anglais",
-    "lang:tn": "Tunisien",
+    "lang:tnar": "Tunisien en arabe",
+    "lang:tnfr": "Tunisien en français",
     "lang:ar": "Arabe",
 
     "validation:required": "Ce champ est obligatoire",
