@@ -65,7 +65,7 @@ export default function ProductCreateDialog(props) {
                     <Typography className={flexRowClassName + " d-flex align-items-center"} variant="h4" component="span" color="primary" >
                         <TranslateField value={product.name} />
                     </Typography>
-                    <span className="pt-1 px-2 color_white" style={{ backgroundColor: COLOR_PRIMARY, borderRadius: 50, }} >
+                    <span className="pt-1 px-2 text-center color_white" style={{ backgroundColor: COLOR_PRIMARY, borderRadius: 50, }} >
                         <MoneyFormatter value={productChoicesPrice}/>
                     </span>
                 </div>
