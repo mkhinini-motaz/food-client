@@ -31,13 +31,11 @@ export const defaultLang = availableLangs[navigatorLang] || availableLangs.fr;
  */
 export function translate(translationKey, languageCode, textOnly = false, params = {}) {
     const translations = i18n[languageCode];
-console.log({i18n, languageCode});
     if (! translations || typeof translations !== 'object') {
         return translationKey;
     }
 
     let translatedValue = translations[translationKey];
-console.log('111', {translatedValue, translations, languageCode })
     if (! translatedValue || typeof translatedValue !== 'string') {
         return translationKey;
     }
@@ -50,7 +48,7 @@ console.log('111', {translatedValue, translations, languageCode })
 
         translatedValue = translatedValue.replace('${' + paramName + '}', paramI18n);
     }
-console.log({translatedValue})
+
     if (textOnly) {
         return translatedValue;
     }

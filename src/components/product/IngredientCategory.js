@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Typography } from "@material-ui/core";
 
 import Ingredient from "../cart/Ingredient";
@@ -7,6 +7,7 @@ import { COLOR_PRIMARY, COMPONENT_SHOW_DELAY } from "../../constants";
 
 export default function IngredientCategory(props) {
     const ingredients = [];
+    const ingredientsSelectedByDefault = [];
     let showDelay = props.showDelay;
     for (let ingredient of props.ingredientCategory.ingredients) {
         ingredients.push(<Ingredient
@@ -19,7 +20,15 @@ export default function IngredientCategory(props) {
             key={'ingredient_' + ingredient.id}
         />);
         showDelay += COMPONENT_SHOW_DELAY;
+
+        if (ingredient.is_by_default_selected) {
+            ingredientsSelectedByDefault.push(ingredient);
+        }
     }
+
+    useEffect(() => {
+        ingredientsSelectedByDefault.forEach(ingredient => props.onChange(ingredient, true));
+    }, []);
 
     return (
         <div className="p-2 my-2" style={{ backgroundColor: '#f5f6f6', borderRadius: '15px', }}>

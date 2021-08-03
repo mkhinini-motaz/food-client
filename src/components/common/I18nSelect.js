@@ -15,7 +15,7 @@ export default function I18nSelect(props) {
 	let menuItems = [];
 	for (let lang in availableLangs) {
 		menuItems.push(
-			<MenuItem key={"i18n-select-item-" + lang} value={lang}>
+			<MenuItem key={"i18n-select-item-" + lang} className="justify-content-center" value={lang}>
 				<Translate value={"lang:" + lang} />
 			</MenuItem>
 		);

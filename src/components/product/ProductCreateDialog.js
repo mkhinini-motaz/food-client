@@ -83,9 +83,7 @@ export default function ProductCreateDialog(props) {
                 <IngredientCategories
                     ingredientCategories={product.ingredient_categories}
                     defaultChoices={ingredientChoices}
-                    onChange={(ingredientChoicesNewValue) => {
-                        setIngredientChoices([ ...ingredientChoicesNewValue ]);
-                    }}
+                    onChange={(ingredientChoicesNewValue) =>  setIngredientChoices([ ...ingredientChoicesNewValue ])}
                 />
             </DialogContent>
 
