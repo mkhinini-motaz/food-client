@@ -3,7 +3,7 @@ import { Typography } from "@material-ui/core";
 
 import Ingredient from "../cart/Ingredient";
 import TranslateField from "../common/TranslateField";
-import { COMPONENT_SHOW_DELAY } from "../../constants";
+import { COLOR_PRIMARY, COMPONENT_SHOW_DELAY } from "../../constants";
 
 export default function IngredientCategory(props) {
     const ingredients = [];
@@ -23,8 +23,8 @@ export default function IngredientCategory(props) {
 
     return (
         <div className="p-2 my-2" style={{ backgroundColor: '#f5f6f6', borderRadius: '15px', }}>
-            <div className="w-100 text-center">
-                <Typography variant="h6" component="h4" color="primary">
+            <div className="text-center mx-2" style={{ backgroundColor: COLOR_PRIMARY, borderRadius: '15px', }}>
+                <Typography variant="h4" component="h3" color="secondary">
                     <TranslateField value={props.ingredientCategory.name} />
                 </Typography>
             </div>
