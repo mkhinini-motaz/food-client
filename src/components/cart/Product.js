@@ -85,8 +85,8 @@ export default function Product(props) {
                             <Typography className={'d-flex ' + flexRowClassName} component="span" variant="body2" color="textPrimary" >
                                 {ingredientsOutput}
                             </Typography>
-                            <Typography className={'d-flex ' + flexRowClassName} component="span" variant="body1" color="textPrimary" >
-                                <span className="mt-1 pt-1 px-2" style={{ backgroundColor: COLOR_PRIMARY, borderRadius: 50, }} >
+                            <Typography component="span" variant="body1" color="textPrimary" >
+                                <span className={'mt-1 pt-1 px-2 d-inline-flex ' + flexRowClassName} style={{ backgroundColor: COLOR_PRIMARY, borderRadius: 50, }} >
                                     {! product.product_count ? '' : <span>{product.product_count}</span>}
                                     {! product.product_count ? '' : <span className="mx-1">-</span>}
                                     <span>{product.total}</span>
