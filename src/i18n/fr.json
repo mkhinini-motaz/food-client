@@ -81,6 +81,10 @@
     "client:need_login": "Veuillez vous connecter avant de continuer",
 
     "loyalty:history": "Historique",
+    "loyalty:promo_code_shop": "Boutique codes promo",
+    "loyalty:points": "Points",
+    "loyalty:your_promo_codes": "Vos codes promo",
+    "loyalty:your_promo_codes:empty": "Vous n'avez aucun code promo utilisable pour le moment",
     "loyalty_action:type1": "Inscription",
     "loyalty_action:type2": "Invitation ami",
 

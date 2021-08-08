@@ -81,6 +81,10 @@
     "client:need_login": "Please login before continuing",
 
     "loyalty:history": "History",
+    "loyalty:promo_code_shop": "Promo codes shop",
+    "loyalty_:points": "Points",
+    "loyalty:your_promo_codes": "Your promo codes",
+    "loyalty:your_promo_codes:empty": "You have no usable promo codes at the moment",
     "loyalty_action:type1": "Registration",
     "loyalty_action:type2": "Friend invitation",
 

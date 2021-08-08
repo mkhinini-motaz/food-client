@@ -7,7 +7,7 @@ import { showSnackbar } from '../../store/actions'
 import { COLOR_PRIMARY, BOX_SHADOW_CSS_RULE, COLOR_SECONDARY, } from '../../constants';
 import Translate from '../../components/common/Translate';
 
-export default function LoyaltyPoints () {
+export default function LoyaltyPoints(props) {
     const dispatch = useDispatch();
     const authClient = useSelector(state => state.AuthReducer.authClient);
     const inviteUrl = window.location.origin + '/register/' + authClient.invite_code;
@@ -24,7 +24,7 @@ export default function LoyaltyPoints () {
     };
 
     return (
-        <div className={"col-12 col-sm-6 px-3 px-sm-2 py-2 py-sm-0 w-md-75 w-sm-100 " + flexRowClassName}>
+        <div className={"px-3 px-sm-2 py-2 py-sm-0 " + flexRowClassName + ' ' + props.className}>
             <div className={'bg-white p-4 border_radius_15 ' + textAlign} style={{ boxShadow: BOX_SHADOW_CSS_RULE }} >
                 <div>
                     <div className={'profile_loyalty_points border_radius_30 align-items-center p-2 mb-2 d-inline-flex ' + flexRowClassName}

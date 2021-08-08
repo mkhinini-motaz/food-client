@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from 'react-redux'
 
 import '../../App.css';
 
-import { fetchProducts, getServiceArea } from '../../store/actions';
+import { fetchProducts } from '../../store/actions';
 import { SHOP_ID } from '../../constants';
 import Loader from '../../components/common/Loader';
 import CartContents from '../../components/cart/CartContents'
@@ -21,8 +21,7 @@ export default function Cart(props) {
             productIds: productsInfo.map(productInfo => productInfo.product_id),
             perPage: productsInfo.length
         }));
-        dispatch(getServiceArea());
-    }, []);
+    }, [dispatch]);
 
     if (productsAreLoading) {
         return (

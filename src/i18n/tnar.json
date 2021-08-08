@@ -82,6 +82,10 @@
     "client:need_login": "كونكتى ساعة بش تنجم تكمل",
 
     "loyalty:history": "التاريخ",
+    "loyalty:promo_code_shop": "متجر الكود برومو",
+    "loyalty:points": "نقطة",
+    "loyalty:your_promo_codes": "كودات البرومو",
+    "loyalty:your_promo_codes:empty": "مازال ماعندك حتى كود برومو متاح",
     "loyalty_action:type1": "تسجيل",
     "loyalty_action:type2": "دعوة صديق",
 

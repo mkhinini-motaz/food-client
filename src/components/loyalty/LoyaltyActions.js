@@ -7,6 +7,7 @@ import Translate from "../common/Translate";
 import LoyaltyAction from "./LoyaltyAction";
 import { fetchLoyaltyActions } from "../../store/actions/loyalty";
 import { BOX_SHADOW_CSS_RULE, COMPONENT_SHOW_DELAY } from '../../constants';
+import Card from "../common/Card";
 
 export default function LoyaltyActions() {
     const dispatch = useDispatch();
@@ -20,7 +21,7 @@ export default function LoyaltyActions() {
     useEffect(() => dispatch(fetchLoyaltyActions({})) , []);
 
     if (loyaltyActionsAreLoading) {
-        return <LoyaltyActionsWrapper textAlign={textAlign} flexRowClassName={flexRowClassName}>
+        return <LoyaltyActionsWrapper textAlign="text-center" flexRowClassName={flexRowClassName}>
             <Loader size={70} />
         </LoyaltyActionsWrapper>;
     }

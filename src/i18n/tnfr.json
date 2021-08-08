@@ -81,6 +81,10 @@
     "client:need_login": "Connecti se3a bech tnajam tkamal",
 
     "loyalty:history": "Historique",
+    "loyalty:promo_code_shop": "Boutique codes promo",
+    "loyalty:points": "Points",
+    "loyalty:your_promo_codes": "Codet promo",
+    "loyalty:your_promo_codes:empty": "Mezel ma 3andek 7atta code promo utilisable",
     "loyalty_action:type1": "Inscription",
     "loyalty_action:type2": "Invitation ami",
 

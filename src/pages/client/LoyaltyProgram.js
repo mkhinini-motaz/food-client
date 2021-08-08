@@ -1,7 +1,9 @@
 import React from 'react';
+import { useSelector } from "react-redux";
+
 import LoyaltyPoints from "../../components/loyalty/LoyaltyPoints";
-import LoyaltyActions from "../../components/loyalty/LoyaltyActions";
-import {useSelector} from "react-redux";
+import PromoCodeShop from "../../components/loyalty/PromoCodeShop";
+import AvailablePromoCodes from "../../components/loyalty/AvailablePromoCodes";
 
 export default function LoyaltyProgram(props) {
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
@@ -9,8 +11,11 @@ export default function LoyaltyProgram(props) {
 
     return (
         <div className={'row p-2 ' + flexRowClassName}>
-            <LoyaltyPoints />
-            <LoyaltyActions />
+            <div className="col-12 col-sm-6 px-0">
+                <LoyaltyPoints className="col-12" />
+                <PromoCodeShop className="col-12 col-sm-12 mt-1 mt-sm-3"/>
+            </div>
+            <AvailablePromoCodes />
         </div>
     );
 }

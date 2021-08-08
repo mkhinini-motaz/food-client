@@ -82,6 +82,10 @@
     "client:need_login": "الرجاء تسجيل الدخول قبل المتابعة",
 
     "loyalty:history": "التاريخ",
+    "loyalty:promo_code_shop": "متجر البرومو كود",
+    "loyalty:points": "نقطة",
+    "loyalty:your_promo_codes": "كودات البرومو الخاصة بك",
+    "loyalty:your_promo_codes:empty": "ليس لديك برومو كود متاح في الوقت الحالي",
     "loyalty_action:type1": "تسجيل",
     "loyalty_action:type2": "دعوة صديق",
 
