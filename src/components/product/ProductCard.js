@@ -2,7 +2,7 @@ import React from 'react';
 import { useSelector, useDispatch } from 'react-redux'
 import { Typography, makeStyles } from '@material-ui/core';
 
-import Card from '../common/Card';
+import CardWithImage from '../common/CardWithImage';
 import QuantityActionButton from '../common/QuantityActionButton';
 import MoneyFormatter from "../common/MoneyFormatter";
 import { BASE_BACKEND_URL, PRODUCT, COLOR_PRIMARY } from '../../constants'
@@ -85,7 +85,7 @@ export default function ProductCard(props) {
         />
     ];
     return (
-        <Card
+        <CardWithImage
             title={<TranslateField value={product.name} />}
             image={BASE_BACKEND_URL + product.photo}
             actions={actions}
@@ -101,6 +101,6 @@ export default function ProductCard(props) {
             <Typography variant="body1" color="textSecondary" component="p">
                 <TranslateField value={product.description} />
             </Typography>
-        </Card>
+        </CardWithImage>
     );
 }

@@ -1,17 +1,20 @@
-import {SET_SERVICE_AREA, SET_SERVICE_AREA_IS_LOADING,} from '../actions';
+
+import { SET_SHOP, SET_SHOP_IS_LOADING } from '../actions';
 
 export const initialShopReducerState = {
-    serviceArea: [],
-    serviceAreaIsLoading: false,
+    shop: { service_area: [], promo_code_shop_items: {} },
+    shopIsLoading: false,
+    availablePromoCodes: [],
+    availablePromoCodesAreLoading: false,
 };
 
 export default (state = initialShopReducerState, action) => {
-    if (action.type === SET_SERVICE_AREA) {
-        return { ...state, serviceArea: action.payload};
+    if (action.type === SET_SHOP) {
+        return { ...state, shop: action.payload };
     }
 
-    if (action.type === SET_SERVICE_AREA_IS_LOADING) {
-        return { ...state, serviceAreaIsLoading: action.payload};
+    if (action.type === SET_SHOP_IS_LOADING) {
+        return { ...state, shopIsLoading: action.payload };
     }
 
     return state;
