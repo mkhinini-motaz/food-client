@@ -23,9 +23,9 @@ export default function SideDrawer(props) {
 	const authClient = useSelector(state => state.AuthReducer.authClient);
 	const clientIsAuthenticated = !!localStorage.getItem("client_access_token") && !!authClient.id;
 	const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
-	const paddingRule = selectedLangWriteFrom === 'left' ? 'pr-4' : 'pl-4 text-right';
-	const flexRowRule = selectedLangWriteFrom === 'left' ? '' : 'd-flex flex-row-reverse align-items-center';
-	const logoutFlexRowRule = selectedLangWriteFrom === 'left' ? '' : 'd-flex flex-row-reverse align-items-center';
+	const paddingRule = selectedLangWriteFrom === 'left' ? 'pr-4' : ' pl-4 text-right ';
+	const flexRowRule = selectedLangWriteFrom === 'left' ? '' : ' d-flex flex-row-reverse align-items-center ';
+	const logoutFlexRowRule = selectedLangWriteFrom === 'left' ? '' : ' d-flex flex-row-reverse align-items-center ';
 	const activeLinkStyle = { backgroundColor: COLOR_PRIMARY + '77' };
 
 	let logoutLink = '';
@@ -33,7 +33,7 @@ export default function SideDrawer(props) {
 	let loyaltyProgramLink = '';
 	if (clientIsAuthenticated) {
 		logoutLink = (
-			<div className={paddingRule + ' ' + logoutFlexRowRule} onClick={() => dispatch(attemptClientLogout())}>
+			<div className={paddingRule + logoutFlexRowRule} onClick={() => dispatch(attemptClientLogout())}>
 				<IconButton><ExitToAppIcon fontSize="large"/></IconButton>
 				<Typography variant="body1" color="textPrimary" component="span">
 					<Translate value="common:logout" />
@@ -41,8 +41,8 @@ export default function SideDrawer(props) {
 			</div>
 		);
 		loyaltyProgramLink = (
-			<Link to="/loyalty" className={flexRowRule}>
-            	<div className={paddingRule} style={currentPath === '/loyalty' ? activeLinkStyle : {}} >
+			<Link to="/loyalty">
+            	<div className={paddingRule + flexRowRule} style={currentPath === '/loyalty' ? activeLinkStyle : {}} >
                     <IconButton><LoyaltyIcon fontSize="large"/></IconButton>
                     <Typography variant="body1" color="textPrimary" component="span">
                         <Translate value="common:loyalty_program" />
@@ -52,8 +52,8 @@ export default function SideDrawer(props) {
         );
 	} else {
 		registerLink = (
-			<Link to="/register" className={flexRowRule}>
-				<div className={paddingRule} style={currentPath === '/register' ? activeLinkStyle : {}}>
+			<Link to="/register" >
+				<div className={paddingRule + flexRowRule} style={currentPath === '/register' ? activeLinkStyle : {}}>
 					<IconButton><PersonAddIcon fontSize="large"/></IconButton>
 					<Typography variant="body1" color="textPrimary" component="span">
 						<Translate value="common:register" />
@@ -77,8 +77,8 @@ export default function SideDrawer(props) {
 			</div>
 			<Divider />
 
-			<Link to="/" className={flexRowRule}>
-				<div className={'mt-3 ' + paddingRule} style={currentPath === '/' ? activeLinkStyle : {}}>
+			<Link to="/">
+				<div className={'mt-3 ' + paddingRule + flexRowRule} style={currentPath === '/' ? activeLinkStyle : {}}>
 					<IconButton><Home fontSize="large"/></IconButton>
 					<Typography variant="body1" color="textPrimary" component="span">
 						<Translate value="common:home" />
@@ -86,8 +86,8 @@ export default function SideDrawer(props) {
 				</div>
 			</Link>
 
-			<Link to="/cart" className={flexRowRule}>
-				<div className={paddingRule} style={currentPath === '/cart' ? activeLinkStyle : {}}>
+			<Link to="/cart">
+				<div className={paddingRule + flexRowRule} style={currentPath === '/cart' ? activeLinkStyle : {}}>
 					<IconButton>
 						<ShoppingCart fontSize="large"/>
 						{! props.cartCount ? "" : (
@@ -103,8 +103,8 @@ export default function SideDrawer(props) {
 				</div>
 			</Link>
 
-			<Link to={clientIsAuthenticated ? "/profile" : "/login"} className={flexRowRule}>
-				<div className={paddingRule} style={currentPath === (clientIsAuthenticated ? "/profile" : "/login") ? activeLinkStyle : {}}>
+			<Link to={clientIsAuthenticated ? "/profile" : "/login"}>
+				<div className={paddingRule + flexRowRule} style={currentPath === (clientIsAuthenticated ? "/profile" : "/login") ? activeLinkStyle : {}}>
 					<IconButton><PersonIcon fontSize="large"/></IconButton>
 					<Typography variant="body1" color="textPrimary" component="span">
 						<Translate value={'common:' + (clientIsAuthenticated ? "profile" : "login")} />
@@ -114,8 +114,8 @@ export default function SideDrawer(props) {
 			{registerLink}
 			{loyaltyProgramLink}
 
-			<Link to="/about" className={flexRowRule}>
-				<div className={paddingRule} style={currentPath === '/about' ? activeLinkStyle : {}}>
+			<Link to="/about">
+				<div className={paddingRule + flexRowRule} style={currentPath === '/about' ? activeLinkStyle : {}}>
 					<IconButton>
 						<InfoIcon fontSize="large"/>
 					</IconButton>
