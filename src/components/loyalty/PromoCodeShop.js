@@ -9,7 +9,7 @@ import PromoCodeShopItem from "./PromoCodeShopItem";
 
 export default function PromoCodeShop(props) {
     const promoCodeShopItems = useSelector(state => state.ShopReducer.shop.promo_code_shop_items);
-    const shopIsLoading = useSelector(state => state.ShopReducer.shopIsLoading);
+    const clientFetchIsLoading = useSelector(state => state.AuthReducer.clientFetchIsLoading);
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
 
     const textAlign        = selectedLangWriteFrom === 'right' ? 'text-right' : '';
@@ -17,7 +17,7 @@ export default function PromoCodeShop(props) {
 
     const promoCodeShopItemsOutput = [];
     for (let [points, money] of Object.entries(promoCodeShopItems)) {
-        promoCodeShopItemsOutput.push(<PromoCodeShopItem points={points} money={money} />);
+        promoCodeShopItemsOutput.push(<PromoCodeShopItem points={points} money={money} key={points + '-' + money} />);
     }
 
     return (
@@ -26,7 +26,7 @@ export default function PromoCodeShop(props) {
                 <Typography variant="h4" component="h4" color="primary" >
                     <Translate value="loyalty:promo_code_shop" textOnly />
                 </Typography>
-                {shopIsLoading ?
+                {clientFetchIsLoading ?
                     <div className="text-center"><Loader size={70} /></div> :
                     promoCodeShopItemsOutput
                 }

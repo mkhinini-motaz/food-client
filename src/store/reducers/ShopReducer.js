@@ -1,10 +1,8 @@
-
 import { SET_SHOP, SET_SHOP_IS_LOADING } from '../actions';
 
 export const initialShopReducerState = {
     shop: { service_area: [], promo_code_shop_items: {} },
     shopIsLoading: false,
-    availablePromoCodes: [],
     availablePromoCodesAreLoading: false,
 };
 

@@ -8,8 +8,8 @@ import Loader from "../common/Loader";
 import PromoCodeItem from "./PromoCodeItem";
 
 export default function AvailablePromoCodes(props) {
-    const availablePromoCodes = useSelector(state => state.ShopReducer.availablePromoCodes);
-    const availablePromoCodesAreLoading = useSelector(state => state.ShopReducer.availablePromoCodesAreLoading);
+    const availablePromoCodes = useSelector(state => state.AuthReducer.authClient.promoCodes);
+    const clientFetchIsLoading = useSelector(state => state.AuthReducer.clientFetchIsLoading);
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
 
     const textAlign        = selectedLangWriteFrom === 'right' ? 'text-right' : '';
@@ -26,7 +26,7 @@ export default function AvailablePromoCodes(props) {
                 <Typography variant="h4" component="h4" color="primary" >
                     <Translate value="loyalty:your_promo_codes" textOnly />
                 </Typography>
-                {availablePromoCodesAreLoading ?
+                {clientFetchIsLoading ?
                     <div className="text-center"><Loader size={70} /></div> :
                     availablePromoCodesOutput.length > 0 ?
                         availablePromoCodesOutput :

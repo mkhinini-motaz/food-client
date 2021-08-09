@@ -9,11 +9,13 @@ import ProductDeleteDialog from "../components/product/ProductDeleteDialog";
 import Snackbar from "../components/common/Snackbar";
 import { COLOR_PRIMARY } from "../constants";
 import SideDrawer from "./SideDrawer";
-import { getShop } from "../store/actions";
+import { fetchClientProfile, } from "../store/actions";
+import {clientAccessToken} from "../utils";
 
 export default function Layout(props) {
     const dispatch = useDispatch();
     const selectedLang = useSelector(state => state.I18nReducer.selectedLang);
+    const authClient = useSelector(state => state.AuthReducer.authClient);
 
     let cartCount = useSelector(state => state.CartReducer.products);
     if (cartCount.length > 0) {
@@ -28,7 +30,11 @@ export default function Layout(props) {
     const productCreateDialogProps = useSelector(state => state.ProductDialogReducer.create);
     const productDeleteDialogProps = useSelector(state => state.ProductDialogReducer.delete);
 
-    useEffect(() => { dispatch(getShop()); }, [dispatch]);
+    useEffect(() => {
+        if (localStorage.getItem('client_access_token') && ! authClient.id) {
+            dispatch(fetchClientProfile());
+        }
+    }, [dispatch]);
 
     const styles = {
         mainDiv: {
@@ -51,27 +57,9 @@ export default function Layout(props) {
             <Footer />
             <Snackbar />
 
-            <ConfirmDialog
-                isVisible={confirmDialogProps.isVisible}
-                title={confirmDialogProps.title}
-                content={confirmDialogProps.content}
-                onConfirm={confirmDialogProps.onConfirm}
-                onCancel={confirmDialogProps.onCancel}
-            />
-
-            <ProductCreateDialog
-                product={productCreateDialogProps.product}
-                isVisible={productCreateDialogProps.isVisible}
-                onConfirm={productCreateDialogProps.onConfirm}
-                onCancel={productCreateDialogProps.onCancel}
-            />
-
-            <ProductDeleteDialog
-                product={productDeleteDialogProps.product}
-                isVisible={productDeleteDialogProps.isVisible}
-                onConfirm={productDeleteDialogProps.onConfirm}
-                onCancel={productDeleteDialogProps.onCancel}
-            />
+            <ConfirmDialog {...confirmDialogProps} />
+            <ProductCreateDialog {...productCreateDialogProps} />
+            <ProductDeleteDialog {...productDeleteDialogProps} />
         </div>
     );
 }

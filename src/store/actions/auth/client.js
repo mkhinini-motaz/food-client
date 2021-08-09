@@ -1,9 +1,10 @@
 import axios from 'axios';
 
-import { clientAccessToken } from '../../../utils';
 import { BASE_BACKEND_URL, BASE_CLIENT_API_URL, SHOP_ID } from '../../../constants';
-import { CLIENT_LOGIN_SUCCESS, CLIENT_LOGOUT_SUCCESS, CLIENT_PROFILE_UPDATE_SUCCESS, SET_CLIENT_LOGIN_IS_LOADING, SET_CLIENT_LOGOUT_IS_LOADING, SET_CLIENT_PROFILE_UPDATE_IS_LOADING, SET_CLIENT_REGISTER_IS_LOADING } from '../types';
+import { CLIENT_LOGIN_SUCCESS, CLIENT_LOGOUT_SUCCESS, CLIENT_PROFILE_UPDATE_SUCCESS, SET_CLIENT, SET_CLIENT_FETCH_IS_LOADING, SET_CLIENT_LOGIN_IS_LOADING, SET_CLIENT_LOGOUT_IS_LOADING, SET_CLIENT_PROFILE_UPDATE_IS_LOADING, SET_CLIENT_REGISTER_IS_LOADING, } from '../types';
+import { clientAccessToken } from '../../../utils';
 import { showSnackbar } from "../snackbar";
+import { setShop } from "../shop";
 
 export function clientLoginSuccess(client) {
     return { type: CLIENT_LOGIN_SUCCESS, payload: client };
@@ -33,6 +34,14 @@ export function setClientRegisterIsLoading(status) {
     return { type: SET_CLIENT_REGISTER_IS_LOADING, payload: status };
 }
 
+export function setClient(client) {
+    return { type: SET_CLIENT, payload: client };
+}
+
+export function setClientFetchIsLoading(status) {
+    return { type: SET_CLIENT_FETCH_IS_LOADING, payload: status };
+}
+
 export function attemptClientLogout() {
     return function(dispatch) {
         dispatch(setClientLogoutIsLoading(true));
@@ -59,11 +68,18 @@ export function attemptClientLogin({ phone, password })  {
 
 export function fetchClientProfile()  {
     return function(dispatch) {
+        dispatch(setClientFetchIsLoading(true));
+
         axios.get(BASE_CLIENT_API_URL + '/profile', { headers: { Authorization: clientAccessToken() } })
             .then(response => {
-                dispatch(clientLoginSuccess(response.data.data));
+                const client         = response.data.data;
+                const shopFromClient = client.shops?.filter(shop => shop.id === SHOP_ID).shift();
+                dispatch(setClient(client));
+                dispatch(setShop(shopFromClient));
+                dispatch(setClientFetchIsLoading(false));
             })
             .catch(error => {
+                dispatch(setClientFetchIsLoading(false));
 // TODO: snackbar message
             })
     }

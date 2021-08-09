@@ -4,7 +4,7 @@ import { Chip, Typography } from '@material-ui/core';
 import FileCopyIcon from '@material-ui/icons/FileCopy';
 
 import { showSnackbar } from '../../store/actions'
-import { COLOR_PRIMARY, BOX_SHADOW_CSS_RULE, COLOR_SECONDARY, } from '../../constants';
+import { COLOR_PRIMARY, BOX_SHADOW_CSS_RULE, COLOR_SECONDARY, SHOP_ID, } from '../../constants';
 import Translate from '../../components/common/Translate';
 
 export default function LoyaltyPoints(props) {
@@ -12,6 +12,8 @@ export default function LoyaltyPoints(props) {
     const authClient = useSelector(state => state.AuthReducer.authClient);
     const inviteUrl = window.location.origin + '/register/' + authClient.invite_code;
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
+    const shopFromClient = authClient.shops?.filter(shop => shop.id === SHOP_ID).shift();
+    const loyaltyPointsCount = shopFromClient?.loyalty_points_count || 0;
 
     const textAlign                 = selectedLangWriteFrom === 'right' ? 'text-right' : '';
     const flexRowClassName          = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
@@ -34,7 +36,7 @@ export default function LoyaltyPoints(props) {
                               style={{ backgroundColor: COLOR_SECONDARY }}
                         >
                             <Typography variant="h6" component="span" color="primary" >
-                                {authClient.loyalty_points_count}
+                                {loyaltyPointsCount}
                             </Typography>
                         </span>
                         <Translate value="profile:loyalty_points" />
@@ -42,7 +44,7 @@ export default function LoyaltyPoints(props) {
                 </div>
                 <div>
                     <div>
-                        <Typography variant="span" component="span" color="secondary" align={selectedLangWriteFrom}>
+                        <Typography variant="body2" component="span" color="secondary" align={selectedLangWriteFrom}>
                             <Translate value="profile:invite_url:description" />
                         </Typography>
                     </div>

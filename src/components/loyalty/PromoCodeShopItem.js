@@ -21,7 +21,7 @@ export default function PromoCodeShopItem(props) {
                 <div className={'border_radius_30 align-items-center p-2 d-inline-flex ' + pointsMarginRule}
                      style={{ backgroundColor: COLOR_PRIMARY }}
                 >
-                    <Typography variant="h6" component="body1" color="secondary" >
+                    <Typography variant="h6" component="h6" color="secondary" >
                         <MoneyFormatter value={money} />
                     </Typography>
                 </div>
