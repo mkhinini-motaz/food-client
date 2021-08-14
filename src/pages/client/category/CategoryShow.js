@@ -1,55 +1,35 @@
-import React from 'react';
-import { connect } from 'react-redux'
+import React, {useEffect} from 'react';
+import { useDispatch, useSelector } from 'react-redux'
 
 import { fetchProducts } from '../../../store/actions'
 import ProductCardList from '../../../components/product/ProductCardList';
 import Loader from '../../../components/common/Loader';
 import Pagination from '../../../components/common/Pagination';
 
-class CategoryShow extends React.Component {
-    componentDidMount() {
-        const { categoryId } = this.props;
+export default function CategoryShow(props) {
+    const dispatch = useDispatch();
+    const { categoryId } = props;
+    useEffect(() => dispatch(fetchProducts({ categoryId, orderBy: 'order', orderDirection: 'asc' })), [dispatch]);
 
-        this.props.fetchProducts({ categoryId, orderBy: 'order', orderDirection: 'asc' });
+    const productsAreLoading = useSelector(state => state.ProductReducer.productsAreLoading);
+    const productsInfo       = useSelector(state => state.ProductReducer.products);
+    const currentPage        = productsInfo.current_page;
+    const lastPage           = productsInfo.last_page;
+    const products           = productsInfo.data;
+
+    if (productsAreLoading) {
+        return <div className={'container-fluid mt-3 text-center'}><Loader /></div>;
     }
-
-    renderContent() {
-        const { categoryId } = this.props;
-
-        if (this.props.productsAreLoading) {
-            return <Loader />;
-        }
-        if (!this.props.productsAreLoading && this.props.products.length === 0) {
+    if (! productsAreLoading && products.length === 0) {
 return 'no data'; // TODO: implement
-        }
-        return (
+    }
+
+    return (
+        <div className={'container-fluid mt-3 text-center'}>
             <div>
-                <ProductCardList products={this.props.products}  key={'category-show-product-card-list'} />
-                <Pagination currentPage={this.props.currentPage} lastPage={this.props.lastPage} onChange={(event, page) => this.props.fetchProducts({ categoryId, page })} />
+                <ProductCardList products={products}  key={'category-show-product-card-list'} />
+                <Pagination currentPage={currentPage} lastPage={lastPage} onChange={(event, page) => dispatch(fetchProducts({ categoryId, page }))} />
             </div>
-        );
-    }
-
-    render() {
-        return (
-            <div className={'text-center'}>
-                {this.renderContent()}
-            </div>
-        );
-    }
+        </div>
+    );
 }
-
-const mapStateToProps = state => {
-    return {
-        products: state.ProductReducer.products.data,
-        currentPage: state.ProductReducer.products.current_page,
-        lastPage: state.ProductReducer.products.last_page,
-        productsAreLoading: state.ProductReducer.productsAreLoading,
-    };
-};
-const mapDispatchToProps = (dispatch, ownProps) => {
-    return {
-        fetchProducts: (payload) => dispatch(fetchProducts(payload))
-    };
-};
-export default connect(mapStateToProps, mapDispatchToProps)(CategoryShow);
