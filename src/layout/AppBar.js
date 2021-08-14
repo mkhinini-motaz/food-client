@@ -18,8 +18,7 @@ import { openSideDrawer } from "../store/actions/sideDrawer";
 
 export default function AppBar(props) {
 	const dispatch = useDispatch();
-	const authClient = useSelector((state) => state.AuthReducer.authClient);
-	const clientIsAuthenticated = !!localStorage.getItem("client_access_token") && !!authClient.id;
+	const clientIsAuthenticated = !! localStorage.getItem("client_access_token");
 	const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
 	const marginRule = selectedLangWriteFrom === 'left' ? 'ml-auto' : 'mr-auto';
 

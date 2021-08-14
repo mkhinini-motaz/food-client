@@ -233,6 +233,10 @@
     color: white !important;
 }
 
+.bg_soft_black {
+    background-color: #333333;
+}
+
 .side_drawer .MuiTypography-root {
     margin-right: 3px;
 }

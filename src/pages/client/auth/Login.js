@@ -43,7 +43,7 @@ class Login extends React.Component {
         ];
     }
 
-    renderContent  ()  { 
+    renderContent() {
         return <div>
             <Form
                 fieldDescriptions={this.formFieldDescriptions()}
@@ -60,8 +60,10 @@ class Login extends React.Component {
 
     render() {
         return (
-            <div className={'bg-white text-center my-5 p-5 mx-auto w-md-50 w-sm-100 border_radius_15'} style={{ boxShadow: BOX_SHADOW_CSS_RULE }}>
-                {this.renderContent()}
+            <div className="container-fluid">
+                <div className={'bg-white text-center my-5 p-5 mx-auto w-md-50 w-sm-100 border_radius_15'} style={{ boxShadow: BOX_SHADOW_CSS_RULE }}>
+                    {this.renderContent()}
+                </div>
             </div>
         );
     }

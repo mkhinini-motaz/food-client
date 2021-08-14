@@ -10,7 +10,6 @@ import Snackbar from "../components/common/Snackbar";
 import { COLOR_PRIMARY } from "../constants";
 import SideDrawer from "./SideDrawer";
 import { fetchClientProfile, } from "../store/actions";
-import {clientAccessToken} from "../utils";
 
 export default function Layout(props) {
     const dispatch = useDispatch();
@@ -36,12 +35,6 @@ export default function Layout(props) {
         }
     }, [dispatch]);
 
-    const styles = {
-        mainDiv: {
-            paddingTop: "3vh",
-        },
-    };
-
     return (
         <div className={"main_layout_container main_layout_container_" + selectedLang} >
             <AppBar appbarBackgroundColor={COLOR_PRIMARY}
@@ -49,9 +42,9 @@ export default function Layout(props) {
                     cartCount={cartProps.cartCount}
             />
 
-            <div className="mx-auto w-md-75 w-sm-100" style={styles.mainDiv}>
+            <div className="mx-auto">
                 <SideDrawer cartCount={cartProps.cartCount} />
-                <div className="container-fluid">{props.children}</div>
+                <div className="">{props.children}</div>
             </div>
 
             <Footer />

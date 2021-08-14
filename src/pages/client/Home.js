@@ -1,68 +1,58 @@
-import React from "react";
-import { connect } from "react-redux";
+import React, { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { Slide, Typography } from "@material-ui/core";
 
 import { fetchCategories } from "../../store/actions";
 import Loader from "../../components/common/Loader";
 import CategoryCardList from "../../components/category/CategoryCardList";
-import { Typography } from "@material-ui/core";
 import Translate from "../../components/common/Translate";
-import { BOX_SHADOW_CSS_RULE } from "../../constants";
+import {BOX_SHADOW_CSS_RULE, COMPONENT_SHOW_DELAY} from "../../constants";
 
-class Home extends React.Component {
-	componentDidMount() {
-		this.props.fetchCategories({ orderBy: 'order', orderDirection: 'asc' });
-	}
+export default function Home(props) {
+    const dispatch = useDispatch();
 
-	render() {
+    useEffect(() => {
+        dispatch(fetchCategories({ orderBy: 'order', orderDirection: 'asc' }));
+    }, [dispatch]);
 
-		const flexRowClassName   = 'flex-row' + (this.props.selectedLangWriteFrom === 'right' ? '-reverse' : '');
-		const paragraphClassName = 'my-3 d-flex ' + flexRowClassName;
-		let render = [];
+    const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
+    const categoriesAreLoading = useSelector(state => state.CategoryReducer.categoriesAreLoading);
+    const categories = useSelector(state => state.CategoryReducer.categories.data);
 
-		if (this.props.categoriesAreLoading) {
-			render = <Loader />;
-		} else if (
-			! this.props.categoriesAreLoading &&
-			this.props.categories.length === 0
-		) {
+    const flexRowClassName   = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
+    const paragraphClassName = 'color_white my-3 d-flex ' + flexRowClassName;
+
+    let render;
+    if (categoriesAreLoading) {
+        render = <Loader />;
+    } else if ( ! categoriesAreLoading && categories.length === 0) {
 render = "no data"; // TODO: implement
-		} else {
-			render = <CategoryCardList categories={this.props.categories} />;
-		}
-		return (
-			<div className="text-center">
-				<div className={'mb-2 p-3 mx-2 text-justify bg-white border_radius_15'} style={{ boxShadow: BOX_SHADOW_CSS_RULE }}>
-					<div className="mb-2 d-flex justify-content-center">
-						<Typography className="d-flex align-items-center text-center" variant="h3" component="h1" color="primary" >
-							Ghostchef
-						</Typography>
-					</div>
-					<Typography component="p" variant="body1" color="textPrimary" className={paragraphClassName} >
-						<Translate value="home:welcome:text" />
-					</Typography>
-					<Typography component="p" variant="body1" color="textPrimary" className={paragraphClassName} >
-						<Translate value="about:page_content:5" />
-					</Typography>
-				</div>
-				{render}
-			</div>
-		);
-	}
-}
+    } else {
+        render = <CategoryCardList categories={categories} />;
+    }
 
-const mapStateToProps = (state) => {
-	return {
-		selectedLangWriteFrom: state.I18nReducer.selectedLangWriteFrom,
-		categories: state.CategoryReducer.categories.data,
-		categoriesAreLoading: state.CategoryReducer.categoriesAreLoading,
-	};
-};
-const mapDispatchToProps = (dispatch) => {
-	return {
-		fetchCategories: ({ shopId, page, perPage, orderBy, orderDirection }) =>
-			dispatch(
-				fetchCategories({ shopId, page, perPage, orderBy, orderDirection })
-			),
-	};
-};
-export default connect(mapStateToProps, mapDispatchToProps)(Home);
+    return (
+        <div className="text-center">
+            <div className={'mb-2 p-3 text-justify bg_soft_black'} style={{ boxShadow: BOX_SHADOW_CSS_RULE }}>
+                <Slide direction="left" in={true} timeout={{ enter: COMPONENT_SHOW_DELAY * 4 }} mountOnEnter unmountOnExit>
+                    <div className="mb-2 d-flex justify-content-center">
+                        <Typography className="d-flex align-items-center text-center" variant="h3" component="h1" color="primary" >
+                            Ghostchef
+                        </Typography>
+                    </div>
+                </Slide>
+                <Slide direction="right" in={true} timeout={{ enter: COMPONENT_SHOW_DELAY * 4 }} mountOnEnter unmountOnExit>
+                    <Typography component="p" variant="body1" color="textSecondary" className={paragraphClassName} >
+                        <Translate value="home:welcome:text" />
+                    </Typography>
+                </Slide>
+                <Slide direction="left" in={true} timeout={{ enter: COMPONENT_SHOW_DELAY * 4 }} mountOnEnter unmountOnExit>
+                    <Typography component="p" variant="body1" color="textSecondary" className={paragraphClassName} >
+                        <Translate value="about:page_content:5" />
+                    </Typography>
+                </Slide>
+            </div>
+            {render}
+        </div>
+    );
+}

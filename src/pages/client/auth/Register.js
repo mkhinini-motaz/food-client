@@ -81,7 +81,7 @@ return; // TODO: get isRegistrationClosed from api
     }, []);
 
     return (
-        <div>
+        <div className="container-fluid mt-2">
             <Collapse in={mainFormIsShown}>
                 <div className={'bg-white px-5 py-3 my-3 mx-auto w-md-75 w-sm-100 border_radius_15'} style={{ boxShadow: BOX_SHADOW_CSS_RULE }}>
                     <div className="mb-2">

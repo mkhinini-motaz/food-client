@@ -10,12 +10,14 @@ export default function LoyaltyProgram(props) {
     const flexRowClassName      = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
 
     return (
-        <div className={'row p-2 ' + flexRowClassName}>
-            <div className="col-12 col-sm-6 px-0">
-                <LoyaltyPoints className="col-12" />
-                <PromoCodeShop className="col-12 col-sm-12 mt-1 mt-sm-3"/>
+        <div className="container-fluid mt-1">
+            <div className={'row p-2 ' + flexRowClassName}>
+                <div className="col-12 col-sm-6 px-0">
+                    <LoyaltyPoints className="col-12" />
+                    <PromoCodeShop className="col-12 col-sm-12 mt-1 mt-sm-3"/>
+                </div>
+                <AvailablePromoCodes />
             </div>
-            <AvailablePromoCodes />
         </div>
     );
 }

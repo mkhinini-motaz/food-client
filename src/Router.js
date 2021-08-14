@@ -30,7 +30,7 @@ function Router(props) {
  * @returns {array}
  */
 function clientRoutes(authClient) {
-    const clientIsAuthenticated = !!localStorage.getItem('client_access_token');
+    const clientIsAuthenticated = !! localStorage.getItem('client_access_token');
 
     return [
         <Route key="client-route-home" exact path="/" >

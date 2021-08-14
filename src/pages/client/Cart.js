@@ -25,23 +25,29 @@ export default function Cart(props) {
 
     if (productsAreLoading) {
         return (
+        <div className="container-fluid">
             <div className={'text-center my-3 mx-auto w-md-75 w-sm-100'}>
                 <Loader />
             </div>
+        </div>
         );
     }
 
     if (! productsAreLoading && productsInfo.length === 0) {
         return (
+        <div className="container-fluid">
             <div className={'text-center my-3 mx-auto w-md-75 w-sm-100'}>
                 <EmptyCart />
             </div>
+        </div>
         );
     }
 
     return (
-        <div className={'text-center my-3 mx-auto w-md-75 w-sm-100'}>
-            <CartContents products={products} productsInfo={productsInfo} />
+        <div className="container-fluid">
+            <div className={'text-center my-3 mx-auto w-md-75 w-sm-100'}>
+                <CartContents products={products} productsInfo={productsInfo} />
+            </div>
         </div>
     );
 }
