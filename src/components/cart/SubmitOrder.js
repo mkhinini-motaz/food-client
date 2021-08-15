@@ -1,14 +1,16 @@
 import React, { useEffect } from 'react';
-import { Button, Collapse } from '@material-ui/core';
 import { useDispatch, useSelector } from "react-redux";
+import { useHistory } from "react-router-dom";
+import { Button, Collapse } from '@material-ui/core';
 
 import Translate from "../common/Translate";
 import Loader from "../common/Loader";
-import { emptyCart, showConfirmDialog, submitOrder } from "../../store/actions";
+import {emptyCart, showConfirmDialog, showSnackbar, submitOrder} from "../../store/actions";
 import { BOX_SHADOW_CSS_RULE } from "../../constants";
 
 export default function SubmitOrder(props) {
     const dispatch = useDispatch();
+    const history  = useHistory();
     const [ isShown, setIsShown ] = React.useState(false);
     const cartReducerData = useSelector(state => state.CartReducer);
     const orderSubmitIsLoading = cartReducerData.orderSubmitIsLoading;
@@ -28,11 +30,18 @@ export default function SubmitOrder(props) {
     };
 
     const onSubmitOrderClick = () => {
+        const clientIsNotAuthenticated = ! localStorage.getItem("client_access_token");
+        if (clientIsNotAuthenticated) {
+            history.push('/login');
+            dispatch(showSnackbar({ message: 'client:need_login', severity: 'error' }));
+            return;
+        }
+
         dispatch(showConfirmDialog({
             title: <Translate value="cart:order:submit"/>,
             content: <Translate value="cart:order:submit:content"/>,
             onConfirm: () => {
-                dispatch(submitOrder(cartReducerData));
+                dispatch(submitOrder({ ...cartReducerData, history }));
             },
         }));
     };

@@ -1,14 +1,14 @@
 import React from 'react';
 import { useSelector } from "react-redux";
+import { Typography } from '@material-ui/core';
 
 import Translate from "../../components/common/Translate";
-import { Typography } from "@material-ui/core";
 import { BOX_SHADOW_CSS_RULE } from "../../constants";
 
 export default function About(props) {
-    const selectedLangWriteFrom   = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
-    const flexRowClassName        = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
-    const paragraphClassName      = 'my-3 d-flex ' + flexRowClassName;
+    const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
+    const flexRowClassName      = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
+    const paragraphClassName    = 'my-3 d-flex ' + flexRowClassName;
 
     return (
         <div className="container-fluid mt-4">

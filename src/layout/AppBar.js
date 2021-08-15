@@ -97,7 +97,7 @@ export default function AppBar(props) {
 
 			<MenuItem className={'menu-item'}>
 				<Tooltip title={<Translate value="common:about" />} >
-					<IconButton to="about" component={Link} >
+					<IconButton to="/about" component={Link} >
 						<InfoIcon />
 					</IconButton>
 				</Tooltip>

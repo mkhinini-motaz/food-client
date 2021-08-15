@@ -43,20 +43,29 @@ export function clientAccessToken() {
 
 
 /**
- * Formats a timestamp to be shown in the following format ('d.m.y') in client timezone
+ * Formats a unixTimestamp to be shown in the following format ('d/m/y') in client timezone
  *
- * @param timestamp {int}
+ * @param unixTimestamp {int}
  *
  * @returns {string} formatted date
  */
-export function formatDate (timestamp) {
-    const date = (new Date(timestamp * 1000));
+export const formatDate = (unixTimestamp) => {
+    const date = (new Date(unixTimestamp * 1000));
     const day = date.getDate().toString().length > 1 ? date.getDate() : '0' + date.getDate();
     let month = date.getMonth() + 1;
     month = month.toString().length > 1 ? month : '0' + month;
 
     return day + '/' + month + '/' + date.getFullYear().toString();
-}
+};
+
+/**
+ * Formats today's date in the following format ('d/m/y') in client timezone
+ *
+ * @returns {string} formatted date
+ */
+export const formattedTodayDate = () => {
+    return formatDate(Date.now() / 1000);
+};
 
 /**
  * Formats a timestamp to be shown in the following format ('H\hi') in client timezone
@@ -65,7 +74,7 @@ export function formatDate (timestamp) {
  *
  * @returns {string} formatted date
  */
-export function formatTime (timestamp) {
+export const formatTime = (timestamp) => {
     const date = (new Date(timestamp * 1000));
     let hours = date.getHours();
     hours = hours.toString().length > 1 ? hours : '0' + hours;
@@ -82,10 +91,9 @@ export function formatTime (timestamp) {
  *
  * @returns {string} formatted date
  */
-export function formatDateTime (timestamp)
-{
+export const formatDateTime = (timestamp) => {
     return formatDate(timestamp) + ' ' + formatTime(timestamp);
-}
+};
 
 /**
  * @param products       {array}
@@ -212,3 +220,16 @@ export const SnackBarErrorMaxIngredients = ingredientCategory => ({
     },
     severity: 'error'
 });
+
+/**
+ * clears local storage history every day
+ */
+export const clearLocalStorage = () => {
+    if (!! localStorage.getItem('cleared_' + formattedTodayDate())) {
+        return;
+    }
+
+    localStorage.clear();
+    localStorage.setItem('cleared_' + formattedTodayDate(), 'true');
+    window.location.reload();
+};

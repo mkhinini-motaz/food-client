@@ -34,19 +34,19 @@ render = "no data"; // TODO: implement
     return (
         <div className="text-center">
             <div className={'mb-2 p-3 text-justify bg_soft_black'} style={{ boxShadow: BOX_SHADOW_CSS_RULE }}>
-                <Slide direction="left" in={true} timeout={{ enter: TRANSITION_DURATION }} mountOnEnter unmountOnExit>
+                <Slide direction="left" in={true} timeout={TRANSITION_DURATION} mountOnEnter unmountOnExit>
                     <div className="mb-2 d-flex justify-content-center">
-                        <Typography className="d-flex align-items-center text-center" variant="h3" component="h1" color="primary" >
+                        <Typography className="d-flex align-items-center text-right" variant="h3" component="h1" color="primary" >
                             Ghostchef
                         </Typography>
                     </div>
                 </Slide>
-                <Slide direction="right" in={true} timeout={{ enter: TRANSITION_DURATION }} mountOnEnter unmountOnExit>
+                <Slide direction="right" in={true} timeout={TRANSITION_DURATION} mountOnEnter unmountOnExit>
                     <Typography component="p" variant="body1" color="textSecondary" className={paragraphClassName} >
                         <Translate value="home:welcome:text" />
                     </Typography>
                 </Slide>
-                <Slide direction="left" in={true} timeout={{ enter: TRANSITION_DURATION }} mountOnEnter unmountOnExit>
+                <Slide direction="left" in={true} timeout={TRANSITION_DURATION} mountOnEnter unmountOnExit>
                     <Typography component="p" variant="body1" color="textSecondary" className={paragraphClassName} >
                         <Translate value="about:page_content:5" />
                     </Typography>

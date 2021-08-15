@@ -10,6 +10,7 @@ import Snackbar from "../components/common/Snackbar";
 import { COLOR_PRIMARY } from "../constants";
 import SideDrawer from "./SideDrawer";
 import { fetchClientProfile, } from "../store/actions";
+import { clearLocalStorage } from "../utils";
 
 export default function Layout(props) {
     const dispatch = useDispatch();
@@ -25,11 +26,12 @@ export default function Layout(props) {
     }
 
     const cartProps = { cartCount };
-    const confirmDialogProps = useSelector(state =>state.ConfirmDialogReducer);
+    const confirmDialogProps       = useSelector(state =>state.ConfirmDialogReducer);
     const productCreateDialogProps = useSelector(state => state.ProductDialogReducer.create);
     const productDeleteDialogProps = useSelector(state => state.ProductDialogReducer.delete);
 
     useEffect(() => {
+        clearLocalStorage(); // TODO: remove when in prod
         if (localStorage.getItem('client_access_token') && ! authClient.id) {
             dispatch(fetchClientProfile());
         }

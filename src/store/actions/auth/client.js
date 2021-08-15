@@ -54,7 +54,7 @@ export function attemptClientLogout() {
 export function attemptClientLogin({ phone, password })  {
     return function(dispatch) {
         dispatch(setClientLoginIsLoading(true));
-        axios.post(BASE_CLIENT_API_URL +  '/shop/' + SHOP_ID + '/login', { phone, password })
+        axios.post(BASE_CLIENT_API_URL + '/login', { phone, password })
             .then(response => {
                 dispatch(clientLoginSuccess(response.data.data));
                 dispatch(setClientLoginIsLoading(false));
@@ -109,7 +109,7 @@ export function clientRegister({ first_name, last_name, email, phone, otp, invit
         const data = { first_name, last_name, email, phone, otp, invite_code, password, password_confirmation };
 
         dispatch(setClientRegisterIsLoading(true));
-        axios.post(BASE_CLIENT_API_URL +  '/shop/' + SHOP_ID + '/register', data)
+        axios.post(BASE_CLIENT_API_URL +  '/register', data)
             .then(response => {
                 dispatch(clientLoginSuccess(response.data.data));
                 dispatch(showSnackbar({ title: 'common:welcome:title', message: 'common:welcome:message' }));

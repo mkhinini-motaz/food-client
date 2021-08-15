@@ -93,7 +93,7 @@ export function submitOrder(cartReducerData) {
 
                 if (error.response.status === 403) {
                     dispatch(attemptClientLogout());
-                    window.location.pathname = 'login';
+                    history.push('/login');
                     dispatch(showSnackbar({ message: 'client:need_login', severity: 'error' }));
                 }
 

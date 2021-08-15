@@ -27,7 +27,7 @@ export default function AvailablePromoCodes(props) {
                     <Translate value="loyalty:your_promo_codes" textOnly />
                 </Typography>
                 {clientFetchIsLoading ?
-                    <div className="text-center"><Loader size={70} /></div> :
+                    <div className="text-center"><Loader size={50} /></div> :
                     availablePromoCodesOutput.length > 0 ?
                         availablePromoCodesOutput :
                         <Translate value="loyalty:your_promo_codes:empty" />

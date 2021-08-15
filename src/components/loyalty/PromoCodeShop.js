@@ -27,7 +27,7 @@ export default function PromoCodeShop(props) {
                     <Translate value="loyalty:promo_code_shop" textOnly />
                 </Typography>
                 {clientFetchIsLoading ?
-                    <div className="text-center"><Loader size={70} /></div> :
+                    <div className="text-center"><Loader size={50} /></div> :
                     promoCodeShopItemsOutput
                 }
             </div>
