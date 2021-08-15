@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react';
+import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux'
 import { useHistory } from "react-router-dom";
 
@@ -6,8 +6,8 @@ import { fetchProducts } from '../../../store/actions'
 import ProductCardList from '../../../components/product/ProductCardList';
 import Loader from '../../../components/common/Loader';
 import Pagination from '../../../components/common/Pagination';
-import {BOX_SHADOW_CSS_RULE, TRANSITION_DURATION} from "../../../constants";
-import {Slide, Typography} from "@material-ui/core";
+import { BOX_SHADOW_CSS_RULE, TRANSITION_DURATION } from "../../../constants";
+import { Slide, Typography } from "@material-ui/core";
 import TranslateField from "../../../components/common/TranslateField";
 
 export default function CategoryShow(props) {
@@ -17,19 +17,20 @@ export default function CategoryShow(props) {
     const category = history.location.state.category;
     useEffect(() => dispatch(fetchProducts({ categoryId, orderBy: 'order', orderDirection: 'asc' })), [dispatch]);
 
-    const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
     const productsAreLoading = useSelector(state => state.ProductReducer.productsAreLoading);
     const productsInfo = useSelector(state => state.ProductReducer.products);
     const currentPage  = productsInfo.currentPage;
     const lastPage     = productsInfo.lastPage;
     const products     = productsInfo.data;
 
+    const selectedLangWriteFrom        = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
+    const reverseSelectedLangWriteFrom = selectedLangWriteFrom === 'left' ? 'right' : 'left';
+
     const flexRowClassName   = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
     const paragraphClassName = 'color_white my-2 d-flex ' + flexRowClassName;
-    const reverseSelectedLangWriteFrom = selectedLangWriteFrom === 'left' ? 'right' : 'left';
     const titleClassName = 'd-flex justify-content-' + (selectedLangWriteFrom === 'left' ? 'start' : 'end');
 
-        let render;
+    let render;
     if (productsAreLoading) {
         render = <Loader />;
     } else if (! productsAreLoading && products.length === 0) {
