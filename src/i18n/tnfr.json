@@ -27,7 +27,7 @@
     "otp:request:error:message": "Saret mochkla fi ba3then el code confirmation sms, hana nchoufou fi 7all, 3awed jarrab mba3d.",
     "otp:submit": "Envoyer",
 
-    "product:delete:type_with_ingredients": "Tafsi5 produit",
+    "product:delete:type_with_options": "Tafsi5 produit",
     "product:delete:confirm:title": "Confirmation ten7it produit",
     "product:delete:confirm:content": "Produit hadha bech yetna7a mel panier",
 
@@ -56,11 +56,11 @@
     "cart:empty:action:content": "Mthabat t7eb tfaragh panier ?",
     "cart:order:submit:content": "Ma 3adch tnajam tbadal fi cmanda mta3ek ba3d ma tvalidaha",
 
-    "ingredient:quantity:1": "Chwaya",
-    "ingredient:quantity:2":  "3adi",
-    "ingredient:quantity:3": "Bzayed",
-    "ingredient:min:count": "Lazmek te5ter au moins ${ingredientCount} ${ingredientCategoryName}",
-    "ingredient:max:count": "Ma tnajamch te5ter akthar men ${ingredientCount} ${ingredientCategoryName}",
+    "option:quantity:1": "Chwaya",
+    "option:quantity:2":  "3adi",
+    "option:quantity:3": "Bzayed",
+    "option:min:count": "Lazmek te5ter au moins ${optionCount} ${optionGroupName}",
+    "option:max:count": "Ma tnajamch te5ter akthar men ${optionCount} ${optionGroupName}",
 
     "lang:fr": "Français",
     "lang:en": "Anglais",

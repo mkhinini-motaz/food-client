@@ -1,4 +1,4 @@
-import { SET_CART_PRODUCT_TYPE_FIXED, SET_CART_PRODUCTS, SET_CART_ADDRESS, PERSIST_REHYDRATE, CREATE_CART_PRODUCT_WITH_INGREDIENTS, DELETE_CART_PRODUCT_WITH_INGREDIENTS, SET_CART_PROMO_CODE, SET_CART_PROMO_CODE_IS_LOADING, SET_ADDITIONAL_NOTE, SET_ORDER_IN_PROGRESS, EMPTY_CART, UPDATE_COUNT_CART_PRODUCT_WITH_INGREDIENTS } from '../actions';
+import { SET_CART_PRODUCT_TYPE_FIXED, SET_CART_PRODUCTS, SET_CART_ADDRESS, PERSIST_REHYDRATE, CREATE_CART_PRODUCT_WITH_OPTIONS, DELETE_CART_PRODUCT_WITH_OPTIONS, SET_CART_PROMO_CODE, SET_CART_PROMO_CODE_IS_LOADING, SET_ADDITIONAL_NOTE, SET_ORDER_IN_PROGRESS, EMPTY_CART, UPDATE_COUNT_CART_PRODUCT_WITH_OPTIONS } from '../actions';
 
 export const initialCartReducerState = {
     products: [ ],
@@ -37,17 +37,17 @@ export default (state = initialCartReducerState, action) => {
         return { ...state, products: cartProducts };
     }
 
-    if (action.type === CREATE_CART_PRODUCT_WITH_INGREDIENTS) {
+    if (action.type === CREATE_CART_PRODUCT_WITH_OPTIONS) {
         action.payload.id_in_cart = action.payload.product_id + '_' + Date.now();
         return { ...state, products: [ ...state.products, action.payload ] };
     }
 
-    if (action.type === DELETE_CART_PRODUCT_WITH_INGREDIENTS) {
+    if (action.type === DELETE_CART_PRODUCT_WITH_OPTIONS) {
         const cartProducts = state.products.filter(productInfo => productInfo.id_in_cart !== action.payload);
         return { ...state, products: cartProducts };
     }
 
-    if (action.type === UPDATE_COUNT_CART_PRODUCT_WITH_INGREDIENTS) {
+    if (action.type === UPDATE_COUNT_CART_PRODUCT_WITH_OPTIONS) {
         const cartProducts = state.products.map(productInfo => {
             if (productInfo.id_in_cart === action.payload.product_id_in_cart) {
                 productInfo.product_count = action.payload.product_count;

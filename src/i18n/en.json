@@ -27,7 +27,7 @@
     "otp:request:error:message": "An error has occured while sending your sms confirmation code, we are looking into the problem, please try again later.",
     "otp:submit": "Send",
 
-    "product:delete:type_with_ingredients": "Product delete",
+    "product:delete:type_with_options": "Product delete",
     "product:delete:confirm:title": "Product delete confirmation",
     "product:delete:confirm:content": "This product will be deleted from your car, continue ?",
 
@@ -41,11 +41,11 @@
     "form:total:label": "Total",
     "form:invite_code:label": "Invite code",
 
-    "ingredient:quantity:1": "A little",
-    "ingredient:quantity:2":  "Medium",
-    "ingredient:quantity:3": "Extra",
-    "ingredient:min:count": "You must select at least ${ingredientCount} ${ingredientCategoryName}",
-    "ingredient:max:count": "You can't select more than ${ingredientCount} ${ingredientCategoryName}",
+    "option:quantity:1": "A little",
+    "option:quantity:2":  "Medium",
+    "option:quantity:3": "Extra",
+    "option:min:count": "You must select at least ${optionCount} ${optionGroupName}",
+    "option:max:count": "You can't select more than ${optionCount} ${optionGroupName}",
 
     "cart:promo_code:label": "Promo Code",
     "cart:promo_code:free_delivery": "Free delivery with the promo code",

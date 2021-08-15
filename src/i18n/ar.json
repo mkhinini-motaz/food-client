@@ -27,7 +27,7 @@
     "otp:request:error:message": "حدث خطأ أثناء إرسال رمز تأكيد الخاص بك ، ونحن نقوم بتصحيح المشكلة ، يرجى المحاولة مرة أخرى لاحقًا.",
     "otp:submit": "إرسال",
 
-    "product:delete:type_with_ingredients": "حذف منتج",
+    "product:delete:type_with_options": "حذف منتج",
     "product:delete:confirm:title": "تأكيد حذف المنتج",
     "product:delete:confirm:content": "ستتم إزالة هذا المنتج من سلة التسوق الخاصة بك ، هل تريد المتابعة ؟",
 
@@ -41,11 +41,11 @@
     "form:total:label": "المجموع",
     "form:invite_code:label": "كود الدعوة",
 
-    "ingredient:quantity:1": "قليل",
-    "ingredient:quantity:2": "عادي",
-    "ingredient:quantity:3": "إكسترا",
-    "ingredient:min:count": "يجب أن تختار على الأقل ${ingredientCount} ${ingredientCategoryName}",
-    "ingredient:max:count": "لا تستطيع أن تختار أكثر من ${ingredientCount} ${ingredientCategoryName}",
+    "option:quantity:1": "قليل",
+    "option:quantity:2": "عادي",
+    "option:quantity:3": "إكسترا",
+    "option:min:count": "يجب أن تختار على الأقل ${optionCount} ${optionGroupName}",
+    "option:max:count": "لا تستطيع أن تختار أكثر من ${optionCount} ${optionGroupName}",
 
     "cart:promo_code:label": "برومو كود",
     "cart:promo_code:free_delivery": "توصيل مجاني مع البرومو كود",

@@ -47,7 +47,7 @@ export default function Form(props) {
                     errors[fieldDescription.name] = true;
                     helperTexts[fieldDescription.name] = <Translate value="validation:phone:invalid"/>;
                 } else {
-                    const response = await axios.post(BASE_CLIENT_API_URL + '/shop/' + SHOP_ID + '/phone', { phone: value[fieldDescription.name] });
+                    const response = await axios.post(BASE_CLIENT_API_URL + '/phone', { phone: value[fieldDescription.name] });
                     if (response.data.data) {
                         errors[fieldDescription.name] = true;
                         helperTexts[fieldDescription.name] = <Translate value="validation:phone:used"/>;

@@ -3,26 +3,23 @@ import { useSelector, useDispatch } from 'react-redux'
 import { Button, Dialog, DialogActions, DialogContent, DialogTitle, Typography } from '@material-ui/core';
 
 import Translate from '../common/Translate';
-import IngredientCategories from "./IngredientCategories";
+import OptionGroups from "./OptionGroups";
 import TranslateField from "../common/TranslateField";
 import QuantityActionButton from "../common/QuantityActionButton";
 import MoneyFormatter from "../common/MoneyFormatter";
 import { setCartProductTypeWithOptions, hideProductCreateDialog, showSnackbar } from "../../store/actions";
-import { indexIngredientsByCategory, productPrice, SnackBarErrorMaxIngredients, SnackBarErrorMinIngredients } from "../../utils";
+import { indexOptionsByGroup, productPrice, SnackBarErrorMaxOptions, SnackBarErrorMinOptions } from "../../utils";
 import { COLOR_PRIMARY } from "../../constants";
 
 export default function ProductCreateDialog(props) {
     const dispatch = useDispatch();
     const { product, isVisible } = props;
 
-    const [ productCount, setProductCount ]           = React.useState(1);
-    const [ ingredientChoices, setIngredientChoices ] = React.useState([]);
+    const [ productCount, setProductCount ]   = React.useState(1);
+    const [ optionChoices, setOptionChoices ] = React.useState([]);
 
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
-    const productChoicesPrice   = productPrice(
-        product,
-        { ingredients: ingredientChoices, product_count: productCount }
-    );
+    const productChoicesPrice   = productPrice(product, { options: optionChoices, product_count: productCount });
 
     const textAlign         = selectedLangWriteFrom === 'right' ? ' text-right ' : '';
     const flexRowClassName  = selectedLangWriteFrom === 'right' ? ' flex-row-reverse ' : '';
@@ -30,29 +27,29 @@ export default function ProductCreateDialog(props) {
 
     const productCountOnChange = newCount => { setProductCount(newCount > 0 ? newCount : 1); };
     const onConfirm = () => {
-        const indexedIngredients = indexIngredientsByCategory(ingredientChoices);
-        let ingredientsForCategory;
+        const indexedOptions = indexOptionsByGroup(optionChoices);
+        let optionsForCategory;
 
-        for (let ingredientCategory of product.ingredient_categories) {
-            ingredientsForCategory = indexedIngredients[ingredientCategory.id] || [];
-            if (ingredientsForCategory.length < ingredientCategory.min_ingredients) {
-                dispatch(showSnackbar(SnackBarErrorMinIngredients(ingredientCategory)));
+        for (let optionGroup of product.option_groups) {
+            optionsForCategory = indexedOptions[optionGroup.id] || [];
+            if (optionsForCategory.length < optionGroup.min_options) {
+                dispatch(showSnackbar(SnackBarErrorMinOptions(optionGroup)));
                 return;
             }
 
-            if (ingredientsForCategory.length > ingredientCategory.max_ingredients) {
-                dispatch(showSnackbar(SnackBarErrorMaxIngredients(ingredientCategory)));
+            if (optionsForCategory.length > optionGroup.max_options) {
+                dispatch(showSnackbar(SnackBarErrorMaxOptions(optionGroup)));
                 return;
             }
         }
 
-            dispatch(setCartProductTypeWithOptions({ product_id: product.id, product_count: productCount, ingredients: ingredientChoices }));
+        dispatch(setCartProductTypeWithOptions({ product_id: product.id, product_count: productCount, options: optionChoices }));
         dispatch(hideProductCreateDialog());
     };
 
     useEffect(() => {
         setProductCount(1);
-        setIngredientChoices([]);
+        setOptionChoices([]);
     }, [ isVisible ]);
 
     return (
@@ -80,10 +77,10 @@ export default function ProductCreateDialog(props) {
             </DialogTitle>
 
             <DialogContent className={textAlign + ' word_break_break_word'}>
-                <IngredientCategories
-                    ingredientCategories={product.ingredient_categories}
-                    defaultChoices={ingredientChoices}
-                    onChange={(ingredientChoicesNewValue) =>  setIngredientChoices([ ...ingredientChoicesNewValue ])}
+                <OptionGroups
+                    optionGroups={product.option_groups}
+                    defaultChoices={optionChoices}
+                    onChange={(optionChoicesNewValue) =>  setOptionChoices([ ...optionChoicesNewValue ])}
                 />
             </DialogContent>
 

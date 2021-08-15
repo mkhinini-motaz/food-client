@@ -8,7 +8,7 @@ import Translate from "../common/Translate";
 import TranslateField from "../common/TranslateField";
 import { updateCountCartProductTypeWithOptions, deleteCartProductTypeWithOptions, setCartProductTypeFixed, showConfirmDialog, showSnackbar, } from '../../store/actions';
 import { BASE_BACKEND_URL, COLOR_PRIMARY, PRODUCT, } from "../../constants";
-import { ingredientOutput, productPrice } from "../../utils";
+import { optionOutput, productPrice } from "../../utils";
 
 export default function Product(props) {
     const dispatch = useDispatch();
@@ -27,8 +27,8 @@ export default function Product(props) {
     const productKey = 'product-cart-item-' + product.id + '-quantity-action-button' +
         (product.type === PRODUCT.TYPE_WITH_OPTIONS ? '-' + Math.random() : '');
 
-    const ingredientsOutput = product.ingredients
-        .map(ingredient => ingredientOutput(ingredient, selectedLang, selectedLangWriteFrom))
+    const optionsOutput = product.options
+        .map(option => optionOutput(option, selectedLang, selectedLangWriteFrom))
         .join(', ');
 
     const quantityActionButtonOnClick = newValue => {
@@ -83,7 +83,7 @@ export default function Product(props) {
                     secondary={
                         <span>
                             <Typography className={'d-flex ' + flexRowClassName} component="span" variant="body2" color="textPrimary" >
-                                {ingredientsOutput}
+                                {optionsOutput}
                             </Typography>
                             <Typography component="span" variant="body1" color="textPrimary" >
                                 <span className={'mt-1 pt-1 px-2 d-inline-flex ' + flexRowClassName} style={{ backgroundColor: COLOR_PRIMARY, borderRadius: 50, }} >
@@ -114,7 +114,7 @@ function productInfoForCartItem(product, productCartInfo) {
         type: product.type,
         price: product.price,
         product_count: productCartInfo.product_count,
-        ingredients: productCartInfo.ingredients || [],
+        options: productCartInfo.options || [],
         photo: BASE_BACKEND_URL + product.photo,
         total: <MoneyFormatter value={productPrice(product, productCartInfo)} />,
     };

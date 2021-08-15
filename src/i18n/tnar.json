@@ -27,7 +27,7 @@
     "otp:request:error:message": "صارت مشكلة في بعثان كود confirmation، هانا نشوفو في حل، عاود جرب بعد",
     "otp:submit": "إرسال",
 
-    "product:delete:type_with_ingredients": "حذف منتج",
+    "product:delete:type_with_options": "حذف منتج",
     "product:delete:confirm:title": "تأكيد حذف المنتج",
     "product:delete:confirm:content": "المنتج هاذا بش يتنحى من سلة التسوق ، تكمل ؟",
 
@@ -41,11 +41,11 @@
     "form:total:label": "المجموع",
     "form:invite_code:label": "كود invitation",
 
-    "ingredient:quantity:1": "شويا",
-    "ingredient:quantity:2": "عادي",
-    "ingredient:quantity:3": "بزايد",
-    "ingredient:min:count": "لازم تختار على الأقل ${ingredientCount} ${ingredientCategoryName}",
-    "ingredient:max:count": "ما تنجمش تختار أكثر من ${ingredientCount} ${ingredientCategoryName}",
+    "option:quantity:1": "شويا",
+    "option:quantity:2": "عادي",
+    "option:quantity:3": "بزايد",
+    "option:min:count": "لازم تختار على الأقل ${optionCount} ${optionGroupName}",
+    "option:max:count": "ما تنجمش تختار أكثر من ${optionCount} ${optionGroupName}",
 
     "cart:promo_code:label": "كود برومو",
     "cart:promo_code:free_delivery": "توصيل بلاش بالكود برومو",

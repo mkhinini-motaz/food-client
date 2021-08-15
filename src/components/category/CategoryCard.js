@@ -13,7 +13,7 @@ export default function CategoryCard(props) {
         <CardWithImage
             title={<TranslateField value={props.category.name} />}
             image={BASE_BACKEND_URL + props.category.photo}
-            onClick={() => history.push('/category/' + props.category.id + '/product') }
+            onClick={() => history.push('/category/' + props.category.id + '/product', { category: props.category }) }
             showDelay={props.showDelay}
         >
             <Typography variant="body1" color="textSecondary" component="p">

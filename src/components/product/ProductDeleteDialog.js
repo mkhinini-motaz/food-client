@@ -26,6 +26,10 @@ export default function ProductDeleteDialog(props) {
         }));
     }, []);
 
+    if (productsInfo.length === 0) {
+        dispatch(hideProductDeleteDialog());
+    }
+
     const flexRowClassName = selectedLangWriteFrom === 'right' ? 'flex-row-reverse' : '';
     const textAlign = selectedLangWriteFrom === 'right' ? 'text-right' : '';
 
@@ -36,7 +40,7 @@ export default function ProductDeleteDialog(props) {
         >
             <DialogTitle className={textAlign}>
                 <Typography variant="h4" component="span" color="primary">
-                    <Translate value="product:delete:type_with_ingredients"/>
+                    <Translate value="product:delete:type_with_options"/>
                 </Typography>
             </DialogTitle>
 

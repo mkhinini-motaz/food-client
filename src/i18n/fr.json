@@ -27,7 +27,7 @@
     "otp:request:error:message": "Il y a eu une erreur lors de l'envoi de votre code de confirmation sms, nous sommes en train de corriger le problème, veuillez réessayer plus tard.",
     "otp:submit": "Envoyer",
 
-    "product:delete:type_with_ingredients": "Supression produit",
+    "product:delete:type_with_options": "Supression produit",
     "product:delete:confirm:title": "Confirmation suppression produit",
     "product:delete:confirm:content": "Ce produit sera supprimé de votre panier, continuer ?",
 
@@ -41,11 +41,11 @@
     "form:total:label": "Total",
     "form:invite_code:label": "Code d'invite",
 
-    "ingredient:quantity:1": "Un peu",
-    "ingredient:quantity:2":  "Moyen",
-    "ingredient:quantity:3": "Extra",
-    "ingredient:min:count": "Vous devez sélectionner au moins ${ingredientCount} ${ingredientCategoryName}",
-    "ingredient:max:count": "Vous ne pouvez pas sélectionner plus que ${ingredientCount} ${ingredientCategoryName}",
+    "option:quantity:1": "Un peu",
+    "option:quantity:2":  "Moyen",
+    "option:quantity:3": "Extra",
+    "option:min:count": "Vous devez sélectionner au moins ${optionCount} ${optionGroupName}",
+    "option:max:count": "Vous ne pouvez pas sélectionner plus que ${optionCount} ${optionGroupName}",
 
     "cart:promo_code:label": "Code promo",
     "cart:promo_code:free_delivery": "Livraison gratuite avec le code promo",

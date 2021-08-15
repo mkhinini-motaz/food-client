@@ -124,12 +124,12 @@ export const cartReducerDataToOrderSubmitData = ({products, address, promoCode, 
             product_count: product.product_count,
         };
 
-        if (product.ingredients) {
-            productToSubmit.ingredients = [];
-            for (let ingredient of product.ingredients) {
-                productToSubmit.ingredients.push({
-                    id: ingredient.id,
-                    quantity: ingredient.quantity,
+        if (product.options) {
+            productToSubmit.options = [];
+            for (let option of product.options) {
+                productToSubmit.options.push({
+                    id: option.id,
+                    quantity: option.quantity,
                 });
             }
         }
@@ -149,8 +149,8 @@ export const cartReducerDataToOrderSubmitData = ({products, address, promoCode, 
 export const productPrice = (product, productCartInfo) => {
     let price = product.price;
     if (product.type === PRODUCT.TYPE_WITH_OPTIONS) {
-        for (let ingredient of productCartInfo.ingredients) {
-            price += ingredient.price;
+        for (let option of productCartInfo.options) {
+            price += option.price;
         }
     }
 
@@ -158,65 +158,65 @@ export const productPrice = (product, productCartInfo) => {
 };
 
 /**
- * @param ingredient            {object}
+ * @param option            {object}
  * @param selectedLang          {string}
  * @param selectedLangWriteFrom {string}
  *
  * @returns {string}
  */
-export const ingredientOutput = (ingredient, selectedLang, selectedLangWriteFrom) => {
-    let ingredientOutput = translateFromObject(ingredient.name, selectedLang, true);
-    if (ingredient.quantity) {
-        ingredientOutput += ' ' + '+'.repeat(ingredient.quantity);
+export const optionOutput = (option, selectedLang, selectedLangWriteFrom) => {
+    let optionOutput = translateFromObject(option.name, selectedLang, true);
+    if (option.quantity) {
+        optionOutput += ' ' + '+'.repeat(option.quantity);
     }
-    if (ingredient.price) {
-        ingredientOutput += ' (+' + formatMoneyDisplay(ingredient.price, selectedLang, selectedLangWriteFrom) + ')';
+    if (option.price) {
+        optionOutput += ' (+' + formatMoneyDisplay(option.price, selectedLang, selectedLangWriteFrom) + ')';
     }
-    return ingredientOutput;
+    return optionOutput;
 };
 
 /**
- * @param ingredients {array}
+ * @param options {array}
  */
-export const indexIngredientsByCategory = ingredients => {
-    const indexedIngredients = {};
-    for (let ingredient of ingredients) {
-        if (Array.isArray(indexedIngredients[ingredient.ingredient_category_id])) {
-            indexedIngredients[ingredient.ingredient_category_id].push(ingredient);
+export const indexOptionsByGroup = options => {
+    const indexedOptions = {};
+    for (let option of options) {
+        if (Array.isArray(indexedOptions[option.option_group_id])) {
+            indexedOptions[option.option_group_id].push(option);
         } else {
-            indexedIngredients[ingredient.ingredient_category_id] = [ ingredient ];
+            indexedOptions[option.option_group_id] = [ option ];
         }
     }
 
-    return indexedIngredients;
+    return indexedOptions;
 };
 
 /**
- * @param ingredientCategory {object}
+ * @param optionGroup {object}
  *
- * @returns {{severity: string, messageParams: {ingredientCategoryName: *, ingredientCount: *}, message: string}}
+ * @returns {{severity: string, messageParams: {optionGroupName: *, optionCount: *}, message: string}}
  * @constructor
  */
-export const SnackBarErrorMinIngredients = ingredientCategory => ({
-    message: 'ingredient:min:count',
+export const SnackBarErrorMinOptions = optionGroup => ({
+    message: 'option:min:count',
     messageParams: {
-        ingredientCount: ingredientCategory.min_ingredients,
-        ingredientCategoryName: ingredientCategory.name,
+        optionCount: optionGroup.min_options,
+        optionGroupName: optionGroup.name,
     },
     severity: 'error'
 });
 
 /**
- * @param ingredientCategory {object}
+ * @param optionGroup {object}
  *
- * @returns {{severity: string, messageParams: {ingredientCategoryName: *, ingredientCount: *}, message: string}}
+ * @returns {{severity: string, messageParams: {optionGroupName: *, optionCount: *}, message: string}}
  * @constructor
  */
-export const SnackBarErrorMaxIngredients = ingredientCategory => ({
-    message: 'ingredient:max:count',
+export const SnackBarErrorMaxOptions = optionGroup => ({
+    message: 'option:max:count',
     messageParams: {
-        ingredientCount: ingredientCategory.max_ingredients,
-        ingredientCategoryName: ingredientCategory.name,
+        optionCount: optionGroup.max_options,
+        optionGroupName: optionGroup.name,
     },
     severity: 'error'
 });

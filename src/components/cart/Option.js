@@ -5,13 +5,14 @@ import { useSelector } from "react-redux";
 import { Checkbox, Typography, Zoom } from '@material-ui/core';
 import Grow from "@material-ui/core/Grow/Grow";
 
-import { BASE_BACKEND_URL, COLOR_PRIMARY, COLOR_SECONDARY, FORM_FIELD_TYPE_SLIDER, IMAGE_WITH_TEXT_TINT, INGREDIENT } from "../../constants";
+import { BASE_BACKEND_URL, COLOR_PRIMARY, COLOR_SECONDARY, FORM_FIELD_TYPE_SLIDER, IMAGE_WITH_TEXT_TINT, OPTION } from "../../constants";
 import TranslateField from "../common/TranslateField";
 import Form from "../common/form/Form";
 import MoneyFormatter from "../common/MoneyFormatter";
 
-export default function Ingredient(props) {
+export default function Option(props) {
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
+    const checkboxContainerClassName = ' pt-3 ' + (selectedLangWriteFrom === 'left' ? 'pr-3' : 'pl-3');
     const classes = makeStyles({
         root: {
             position: 'relative',
@@ -46,7 +47,7 @@ export default function Ingredient(props) {
         media: {
             height: '100%',
             width: '100%',
-            background: IMAGE_WITH_TEXT_TINT + ', url(' + BASE_BACKEND_URL + props.ingredient.photo + ');',
+            background: IMAGE_WITH_TEXT_TINT + ', url(' + BASE_BACKEND_URL + props.option.photo + ');',
             backgroundSize: 'cover',
             backgroundPosition: 'center',
             borderRadius: '15px',
@@ -61,7 +62,7 @@ export default function Ingredient(props) {
                 outlineOffset: 2,
             },
         },
-        ingredientPrice: {
+        optionPrice: {
             backgroundColor: COLOR_PRIMARY,
             position: "absolute",
             color: 'white',
@@ -77,6 +78,7 @@ export default function Ingredient(props) {
             borderRadius: selectedLangWriteFrom === 'right' ? '0 15px 0 15px' : '15px 0 15px 0',
         },
     })();
+
     const [ isShown, setIsShown ] = React.useState(false);
     setTimeout(() => { setIsShown((previousIsShown) => true); }, 500 + props.showDelay);
 
@@ -87,13 +89,13 @@ export default function Ingredient(props) {
             name: 'quantity',
             required: false,
             type: FORM_FIELD_TYPE_SLIDER,
-            min: INGREDIENT.QUANTITIES.QUANTITY_A_LITTLE,
-            max: INGREDIENT.QUANTITIES.QUANTITY_EXTRA,
-            defaultValue: INGREDIENT.DEFAULT_QUANTITY,
+            min: OPTION.QUANTITIES.QUANTITY_A_LITTLE,
+            max: OPTION.QUANTITIES.QUANTITY_EXTRA,
+            defaultValue: OPTION.DEFAULT_QUANTITY,
             marks: [
-                { value: INGREDIENT.QUANTITIES.QUANTITY_A_LITTLE },
-                { value: INGREDIENT.QUANTITIES.QUANTITY_MEDIUM },
-                { value: INGREDIENT.QUANTITIES.QUANTITY_EXTRA },
+                { value: OPTION.QUANTITIES.QUANTITY_A_LITTLE },
+                { value: OPTION.QUANTITIES.QUANTITY_MEDIUM },
+                { value: OPTION.QUANTITIES.QUANTITY_EXTRA },
             ],
         }
     ];
@@ -102,21 +104,21 @@ export default function Ingredient(props) {
         <Grow in={isShown}>
             <div className={classes.root + ' ' + writeFromCssRule + ' my-2 mx-2 row'}>
                 <div className={classes.media} />
-                {! props.ingredient.price ? '' :
-                    <div className={classes.ingredientPrice}>
+                {! props.option.price ? '' :
+                    <div className={classes.optionPrice}>
                         <span className="mx-1">+</span>
-                        <MoneyFormatter value={props.ingredient.price} inline />
+                        <MoneyFormatter value={props.option.price} inline />
                     </div>
                 }
 
                 <Typography className={classes.title} variant="h6" component="h4">
-                    <TranslateField value={props.ingredient.name} />
+                    <TranslateField value={props.option.name} />
                 </Typography>
-                <div className={classes.checkboxContainer}>
+                <div className={classes.checkboxContainer + checkboxContainerClassName}>
                     <Checkbox
                         onChange={(event) => props.onChange(event.target.checked)}
                         color="primary"
-                        style={{ transform: "scale(1.8)" }}
+                        style={{ transform: "scale(4)" }}
                         className={classes.checkbox}
                         checked={props.isSelected}
                     />
@@ -125,7 +127,7 @@ export default function Ingredient(props) {
                 <Zoom in={props.isQuantifiable && props.isSelected}>
                     <div className={classes.sliderFormContainer + ' px-3'}>
                         <Form
-                            initialValue={{ quantity: INGREDIENT.DEFAULT_QUANTITY}}
+                            initialValue={{ quantity: OPTION.DEFAULT_QUANTITY}}
                             fieldDescriptions={formDescription}
                             onChange={({ quantity }) => props.onQuantityChange(quantity)}
                         />

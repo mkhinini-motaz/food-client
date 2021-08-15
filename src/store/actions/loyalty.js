@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 import { SET_LOYALTY_ACTIONS, SET_LOYALTY_ACTIONS_ARE_LOADING } from './types';
-import { BASE_CLIENT_API_URL } from '../../constants'
+import {BASE_CLIENT_API_URL, SHOP_ID} from '../../constants'
 
 export function setLoyaltyActions(categories) {
     return { type: SET_LOYALTY_ACTIONS, payload: categories };
