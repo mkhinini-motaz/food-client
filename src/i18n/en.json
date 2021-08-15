@@ -83,7 +83,7 @@
 
     "loyalty:history": "History",
     "loyalty:promo_code_shop": "Promo codes shop",
-    "loyalty_:points": "Points",
+    "loyalty:points": "Points",
     "loyalty:your_promo_codes": "Your promo codes",
     "loyalty:your_promo_codes:empty": "You have no usable promo codes at the moment",
     "loyalty_action:type1": "Registration",
