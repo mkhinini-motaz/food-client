@@ -226,7 +226,7 @@ export const SnackBarErrorMaxOptions = optionGroup => ({
  */
 export const clearLocalStorage = () => {
     if (!! localStorage.getItem('cleared_' + formattedTodayDate())) {
-        return;
+        return true;
     }
 
     localStorage.clear();

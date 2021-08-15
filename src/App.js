@@ -8,6 +8,7 @@ import Store from './store';
 import {COLOR_PRIMARY, COLOR_SECONDARY, GOOGLE_ANALYTICS_TRACKING_ID} from './constants';
 import Router from "./Router";
 import middlewares from './middleware';
+import { clearLocalStorage } from "./utils";
 
 middlewares();
 
@@ -41,13 +42,13 @@ ReactGA.initialize(GOOGLE_ANALYTICS_TRACKING_ID, {
 ReactGA.pageview(window.location.pathname + window.location.search);
 
 function App(props) {
-    return (
+    return ! clearLocalStorage() ? <div></div> :  // TODO: remove when in prod
         <MuiThemeProvider theme={theme}>
             <Store>
                 <Router />
             </Store>
         </MuiThemeProvider>
-    );
+    ;
 }
 
 export default App;
