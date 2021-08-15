@@ -20,6 +20,7 @@
     "common:loyalty_program": "Programme de fidélité",
     "common:welcome:title": "Bienvenue",
     "common:welcome:message": "Inscription effectué avec succés",
+    "common:created_at": "Créé le",
 
     "otp:validation:title": "Validation numéro téléphone",
     "otp:validation:description": "Vous allez recevoir un sms contenant votre code de confirmation",
@@ -87,6 +88,8 @@
     "loyalty:your_promo_codes:empty": "Vous n'avez aucun code promo utilisable pour le moment",
     "loyalty_action:type1": "Inscription",
     "loyalty_action:type2": "Invitation ami",
+
+    "promo_code:expires_at": "Expire le",
 
     "home:welcome:text": "Notre site est encore en cours de développement, les produits et les prix ne sont pas encore réels, mais vous pouvez avoir un aperçu de votre future expérience de commande de repas en ajoutant des sandwichs, des pizzas ou tout autre produit à votre panier",
 

@@ -12,12 +12,13 @@ export default function PromoCodeShopItem(props) {
     const points = props.points;
 
     const textAlign        = selectedLangWriteFrom === 'right' ? 'text-left' : 'text-right';
+    const ReverseTextAlign = selectedLangWriteFrom === 'right' ? 'text-right' : 'text-left';
     const flexRowClassName = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
     const pointsMarginRule = selectedLangWriteFrom === 'right' ? 'ml-2' : 'mr-2';
 
     return (
-        <div className={'row align-items-center my-2 p-2 border_radius_15 ' + flexRowClassName} style={{ border: '1px solid #444' }} key={points + '-' + money}>
-            <div className="col-5 text-center" >
+        <div className={'row align-items-center justify-content-between m-2 p-2 border_radius_15 ' + flexRowClassName} style={{ border: '1px solid #444' }} key={points + '-' + money}>
+            <div className={"col-7 " + ReverseTextAlign} >
                 <div className={'border_radius_30 align-items-center p-2 d-inline-flex ' + pointsMarginRule}
                      style={{ backgroundColor: COLOR_PRIMARY }}
                 >
@@ -26,7 +27,7 @@ export default function PromoCodeShopItem(props) {
                     </Typography>
                 </div>
             </div>
-            <div className={'col-7 ' + textAlign} >
+            <div className={'col-5 ' + textAlign} >
                 <Button variant="outlined" color="primary" >
                     <span className={'d-flex align-items-center ' + flexRowClassName}>
                         <span>{points}</span>

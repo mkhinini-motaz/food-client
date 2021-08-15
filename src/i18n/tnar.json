@@ -20,6 +20,7 @@
     "common:loyalty_program": "برنامج الوفاء",
     "common:welcome:title": "مرحبًا",
     "common:welcome:message": "تم التسجيل بنجاح",
+    "common:created_at": "تصنع في",
 
     "otp:validation:title": "تثبيت نمرو تليفون",
     "otp:validation:description": "بش يجيك sms فيه كود confirmation",
@@ -88,6 +89,8 @@
     "loyalty:your_promo_codes:empty": "مازال ماعندك حتى كود برومو متاح",
     "loyalty_action:type1": "تسجيل",
     "loyalty_action:type2": "دعوة صديق",
+
+    "promo_code:expires_at": "يكسبيري في",
 
     "home:welcome:text": "موقعنا مازلنا نخدمو فيه ، والمنتجات والأسوام مازالو موش صحاح ، أما تنجم تعمل طلة على تجربة كيفاش بش تولي تنجم تكماندي ماكلة ، بش تجرب أبدا زيد في السندويشات، البيتزا ولا أي منتج في عربة التسوق",
 

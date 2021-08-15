@@ -20,6 +20,7 @@
     "common:loyalty_program": "Program fidélité",
     "common:welcome:title": "Mar7bé",
     "common:welcome:message": "Inscription mrigla",
+    "common:created_at": "Tesna3 le",
 
     "otp:validation:title": "Validation numéro téléphone",
     "otp:validation:description": "Bech ijik sms fih code de confirmation",
@@ -87,6 +88,8 @@
     "loyalty:your_promo_codes:empty": "Mezel ma 3andek 7atta code promo utilisable",
     "loyalty_action:type1": "Inscription",
     "loyalty_action:type2": "Invitation ami",
+
+    "promo_code:expires_at": "Yexpiri fi",
 
     "home:welcome:text": "Site mta3na mezelna ne5dmou fih, les produits w laswam mezlou mahomch s7a7, ama tnajam to5ou fekra kifech bech twalli tnajam tekmandi mekla, bech tjarrab abda zid sadwichet, pizza wala ay 7aja lil panier",
 

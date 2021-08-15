@@ -20,6 +20,7 @@
     "common:loyalty_program": "برنامج الوفاء",
     "common:welcome:title": "مرحبًا",
     "common:welcome:message": "تم التسجيل بنجاح",
+    "common:created_at": "صنع في",
 
     "otp:validation:title": "التحقق من صحة رقم الهاتف",
     "otp:validation:description": "ستتلقى رسالة نصية قصيرة تحتوي على رمز التأكيد الخاص بك",
@@ -88,6 +89,8 @@
     "loyalty:your_promo_codes:empty": "ليس لديك برومو كود متاح في الوقت الحالي",
     "loyalty_action:type1": "تسجيل",
     "loyalty_action:type2": "دعوة صديق",
+
+    "promo_code:expires_at": "تنتهي صلاحيته في",
 
     "home:welcome:text": "لا يزال موقعنا الإلكتروني قيد التطوير ، والمنتجات والأسعار ليست حقيقية حتى الآن، ولكن يمكنك إلقاء نظرة سريعة على تجربة طلب الطعام في المستقبل، جربها عن طريق إضافة السندويشات، البيتزا أو أي منتج إلى عربة التسوق الخاصة بك",
 
