@@ -1,5 +1,6 @@
 import React, {useEffect} from "react";
 import {useDispatch, useSelector} from "react-redux";
+import { useHistory } from "react-router-dom";
 
 import AppBar from "./AppBar";
 import Footer from "./Footer";
@@ -13,8 +14,10 @@ import { fetchClientProfile, } from "../store/actions";
 
 export default function Layout(props) {
     const dispatch = useDispatch();
+    const history  = useHistory();
+
     const selectedLang = useSelector(state => state.I18nReducer.selectedLang);
-    const authClient = useSelector(state => state.AuthReducer.authClient);
+    const authClient   = useSelector(state => state.AuthReducer.authClient);
 
     let cartCount = useSelector(state => state.CartReducer.products);
     if (cartCount.length > 0) {
@@ -31,7 +34,7 @@ export default function Layout(props) {
 
     useEffect(() => {
         if (localStorage.getItem('client_access_token') && ! authClient.id) {
-            dispatch(fetchClientProfile());
+            dispatch(fetchClientProfile(history));
         }
     }, [dispatch]);
 

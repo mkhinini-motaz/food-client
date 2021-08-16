@@ -90,6 +90,9 @@
     "loyalty_action:type2": "Friend invitation",
 
     "promo_code:expires_at": "Expires at",
+    "promo_code:create": "Promo code purchase",
+    "promo_code:create:confirm:content": "You are going to spend ${points} points",
+    "promo_code:create:points:max": "You don't have enough points",
 
     "home:welcome:text": "Our site is still under development, products and prices are not real yet, but you can have glance on your future food ordering experience, try it out by adding sandwiches, pizzas or any product to your cart",
 

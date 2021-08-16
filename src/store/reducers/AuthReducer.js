@@ -1,7 +1,7 @@
 import { CLIENT_LOGIN_SUCCESS, CLIENT_LOGOUT_SUCCESS, CLIENT_PROFILE_UPDATE_SUCCESS, SET_CLIENT_LOGIN_IS_LOADING, SET_CLIENT_PROFILE_UPDATE_IS_LOADING, SET_CLIENT, SET_CLIENT_FETCH_IS_LOADING, } from '../actions';
 
 export const initialAuthReducerState = {
-    authClient: { shops: [], promoCodes: [] },
+    authClient: { shops: [], promoCodes: [], promoCodeValues: [] },
     clientRegisterIsLoading: false,
     clientFetchIsLoading: false,
     clientLoginIsLoading: false,

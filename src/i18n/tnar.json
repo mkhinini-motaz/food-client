@@ -91,6 +91,9 @@
     "loyalty_action:type2": "دعوة صديق",
 
     "promo_code:expires_at": "يكسبيري في",
+    "promo_code:create": "شريان كود برومو",
+    "promo_code:create:confirm:content": "بش تصرف $(points) نقطة",
+    "promo_code:create:points:max": "النقاط لعندك شويا",
 
     "home:welcome:text": "موقعنا مازلنا نخدمو فيه ، والمنتجات والأسوام مازالو موش صحاح ، أما تنجم تعمل طلة على تجربة كيفاش بش تولي تنجم تكماندي ماكلة ، بش تجرب أبدا زيد في السندويشات، البيتزا ولا أي منتج في عربة التسوق",
 

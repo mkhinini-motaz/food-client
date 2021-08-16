@@ -8,16 +8,16 @@ import Loader from "../common/Loader";
 import PromoCodeShopItem from "./PromoCodeShopItem";
 
 export default function PromoCodeShop(props) {
-    const promoCodeShopItems = useSelector(state => state.ShopReducer.shop.promo_code_shop_items);
-    const clientFetchIsLoading = useSelector(state => state.AuthReducer.clientFetchIsLoading);
+    const authClient            = useSelector(state => state.AuthReducer.authClient);
+    const clientFetchIsLoading  = useSelector(state => state.AuthReducer.clientFetchIsLoading);
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
 
     const textAlign        = selectedLangWriteFrom === 'right' ? 'text-right' : '';
     const flexRowClassName = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
 
     const promoCodeShopItemsOutput = [];
-    for (let [points, money] of Object.entries(promoCodeShopItems)) {
-        promoCodeShopItemsOutput.push(<PromoCodeShopItem points={points} money={money} key={points + '-' + money} />);
+    for (let promoCodeValue of authClient.promoCodeValues) {
+        promoCodeShopItemsOutput.push(<PromoCodeShopItem points={promoCodeValue.points} money={promoCodeValue.reduction_amount} key={promoCodeValue.points + '-' + promoCodeValue.reduction_amount} />);
     }
 
     return (
