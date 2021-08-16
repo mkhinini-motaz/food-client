@@ -88,6 +88,7 @@
     "loyalty:your_promo_codes:empty": "Vous n'avez aucun code promo utilisable pour le moment",
     "loyalty_action:type1": "Inscription",
     "loyalty_action:type2": "Invitation ami",
+    "loyalty_action:type3": "Achat code promo",
 
     "promo_code:expires_at": "Expire le",
     "promo_code:create": "Achat code promo",

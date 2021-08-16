@@ -88,6 +88,7 @@
     "loyalty:your_promo_codes:empty": "You have no usable promo codes at the moment",
     "loyalty_action:type1": "Registration",
     "loyalty_action:type2": "Friend invitation",
+    "loyalty_action:type3": "Promo code purchase",
 
     "promo_code:expires_at": "Expires at",
     "promo_code:create": "Promo code purchase",

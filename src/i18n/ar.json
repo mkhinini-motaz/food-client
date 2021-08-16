@@ -89,6 +89,7 @@
     "loyalty:your_promo_codes:empty": "ليس لديك برومو كود متاح في الوقت الحالي",
     "loyalty_action:type1": "تسجيل",
     "loyalty_action:type2": "دعوة صديق",
+    "loyalty_action:type3": "شراء برومو كود",
 
     "promo_code:expires_at": "تنتهي صلاحيته في",
     "promo_code:create": "شراء برومو كود",

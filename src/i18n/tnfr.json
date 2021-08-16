@@ -88,6 +88,7 @@
     "loyalty:your_promo_codes:empty": "Mezel ma 3andek 7atta code promo utilisable",
     "loyalty_action:type1": "Inscription",
     "loyalty_action:type2": "Invitation ami",
+    "loyalty_action:type3": "Charyen code promo",
 
     "promo_code:expires_at": "Yexpiri fi",
     "promo_code:create": "Charyen code promo",

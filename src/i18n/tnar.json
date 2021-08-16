@@ -89,6 +89,7 @@
     "loyalty:your_promo_codes:empty": "مازال ماعندك حتى كود برومو متاح",
     "loyalty_action:type1": "تسجيل",
     "loyalty_action:type2": "دعوة صديق",
+    "loyalty_action:type3": "شريان كود برومو",
 
     "promo_code:expires_at": "يكسبيري في",
     "promo_code:create": "شريان كود برومو",

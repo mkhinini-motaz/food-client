@@ -18,7 +18,7 @@ export default function LoyaltyAction(props) {
     return (
         <Collapse in={isShown}>
             <ListItem className={flexRowClassName}>
-                <div className={'profile_loyalty_points border_radius_30 align-items-center p-2 mb-2 d-inline-flex ' + pointsMarginRule}
+                <div className={'profile_loyalty_points border_radius_30 align-items-center p-2 d-inline-flex ' + pointsMarginRule}
                      style={{ backgroundColor: COLOR_PRIMARY }}
                 >
                     <Typography variant="h6" component="body1" color="secondary" >

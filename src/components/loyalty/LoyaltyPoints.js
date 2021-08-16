@@ -30,7 +30,7 @@ export default function LoyaltyPoints(props) {
 
     const content = (
         <div>
-            <div className={'profile_loyalty_points border_radius_30 align-items-center p-2 mb-2 d-inline-flex ' + flexRowClassName} style={{ backgroundColor: COLOR_PRIMARY }} >
+            <div className={'profile_loyalty_points border_radius_30 align-items-center p-2 d-inline-flex ' + flexRowClassName} style={{ backgroundColor: COLOR_PRIMARY }} >
                 <span className={'border_radius_50p font-weight-bold p-1 ' + loyaltyPointsCountMarginX} style={{backgroundColor: COLOR_SECONDARY}} >
                     <Typography variant="h6" component="span" color="primary">
                         {loyaltyPointsCount}
