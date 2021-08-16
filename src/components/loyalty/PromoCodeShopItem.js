@@ -25,7 +25,7 @@ export default function PromoCodeShopItem(props) {
     const onClick = () => {
         if (points > authClient.loyalty_points_count) {
             dispatch(showSnackbar({ message: 'promo_code:create:points:max', severity: 'error' }));
-//            return;
+            return;
         }
 
         dispatch(showConfirmDialog({
