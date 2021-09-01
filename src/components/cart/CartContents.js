@@ -11,6 +11,7 @@ import ProductsList from "./ProductsList";
 export default function CartContents(props) {
     let showDelay = COMPONENT_SHOW_DELAY * (props.products?.length || 1);
 
+// TODO: show how many points will be won by current order
     return (
         <div style={{ position: 'relative' }}>
             <ProductsList products={props.products} productsInfo={props.productsInfo} />
