@@ -26,9 +26,9 @@ export default function CategoryShow(props) {
     const selectedLangWriteFrom        = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
     const reverseSelectedLangWriteFrom = selectedLangWriteFrom === 'left' ? 'right' : 'left';
 
+    const titleClassName     = 'd-flex justify-content-' + (selectedLangWriteFrom === 'left' ? 'start' : 'end');
     const flexRowClassName   = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
     const paragraphClassName = 'color_white my-2 d-flex ' + flexRowClassName;
-    const titleClassName = 'd-flex justify-content-' + (selectedLangWriteFrom === 'left' ? 'start' : 'end');
 
     let render;
     if (productsAreLoading) {

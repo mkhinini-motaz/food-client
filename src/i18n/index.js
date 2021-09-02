@@ -11,8 +11,8 @@ export const i18n = { fr, en, tnar, tnfr, ar, };
 export const availableLangs = {
     fr: { code: 'fr', writeFrom: 'left' },
     en: { code: 'en', writeFrom: 'left' },
-    tnar: { code: 'tn-ar', writeFrom: 'right' },
     tnfr: { code: 'tn-fr', writeFrom: 'left' },
+    tnar: { code: 'tn-ar', writeFrom: 'right' },
     ar: { code: 'ar', writeFrom: 'right' },
 };
 

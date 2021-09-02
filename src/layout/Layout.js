@@ -10,14 +10,9 @@ import ProductDeleteDialog from "../components/product/ProductDeleteDialog";
 import Snackbar from "../components/common/Snackbar";
 import { COLOR_PRIMARY } from "../constants";
 import SideDrawer from "./SideDrawer";
-import { fetchClientProfile, } from "../store/actions";
 
 export default function Layout(props) {
-    const dispatch = useDispatch();
-    const history  = useHistory();
-
     const selectedLang = useSelector(state => state.I18nReducer.selectedLang);
-    const authClient   = useSelector(state => state.AuthReducer.authClient);
 
     let cartCount = useSelector(state => state.CartReducer.products);
     if (cartCount.length > 0) {
@@ -31,12 +26,6 @@ export default function Layout(props) {
     const confirmDialogProps       = useSelector(state =>state.ConfirmDialogReducer);
     const productCreateDialogProps = useSelector(state => state.ProductDialogReducer.create);
     const productDeleteDialogProps = useSelector(state => state.ProductDialogReducer.delete);
-
-    useEffect(() => {
-        if (localStorage.getItem('client_access_token') && ! authClient.id) {
-            dispatch(fetchClientProfile(history));
-        }
-    }, [dispatch]);
 
     return (
         <div className={"main_layout_container main_layout_container_" + selectedLang} >

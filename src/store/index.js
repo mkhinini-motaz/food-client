@@ -7,20 +7,24 @@ import storage from 'redux-persist/lib/storage'
 import ReduxThunk from 'redux-thunk';
 
 import reducers from './reducers'
+import {fetchClientProfile} from "./actions";
+
+
+const persistStoreConfig = {
+    key: 'root',
+    storage,
+    whitelist: [ 'CartReducer', 'I18nReducer', ],
+};
+
+const persistedReducer = persistReducer(persistStoreConfig, reducers);
+
+const store = createStore(persistedReducer, applyMiddleware(ReduxThunk));
+const persistor = persistStore(store);
+
+store.dispatch(fetchClientProfile());
 
 export default function Store(props)
 {
-    const persistStoreConfig = {
-        key: 'root',
-        storage,
-        whitelist: [ 'CartReducer', 'I18nReducer', ],
-    };
-
-    const persistedReducer = persistReducer(persistStoreConfig, reducers);
-
-    const store = createStore(persistedReducer, applyMiddleware(ReduxThunk));
-    const persistor = persistStore(store);
-
     return (
         <PersistGate loading={null} persistor={persistor}>
             <Provider className="App" store={store}>

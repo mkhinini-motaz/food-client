@@ -66,7 +66,7 @@ export function attemptClientLogin({ phone, password })  {
     }
 }
 
-export function fetchClientProfile(history)  {
+export function fetchClientProfile()  {
     return function(dispatch) {
         dispatch(setClientFetchIsLoading(true));
 
@@ -79,12 +79,6 @@ export function fetchClientProfile(history)  {
                 dispatch(setClientFetchIsLoading(false));
             })
             .catch(error => {
-                if (error.response.status === 403) {
-                    dispatch(attemptClientLogout());
-                    history.push('/login');
-                    dispatch(showSnackbar({ message: 'client:need_login', severity: 'error' }));
-                }
-
                 dispatch(setClientFetchIsLoading(false));
             })
     }
