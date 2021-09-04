@@ -34,7 +34,7 @@ export default function PromoCodeItem(props) {
     return (
         <div className={'row align-items-center my-2 p-2 border_radius_15 ' + flexRowClassName} style={{ border: '1px solid #444' }} key={code + '-' + reductionAmount}>
             <div className={"col-6 col-md-4 " + textAlign} >
-                <div className={'border_radius_30 align-items-center p-2 d-inline-flex ' + pointsMarginRule}
+                <div className={'text-center border_radius_30 align-items-center p-2 d-inline-flex ' + pointsMarginRule}
                      style={{ backgroundColor: COLOR_PRIMARY }}
                 >
                     <Typography variant="h6" component="h6" color="secondary" >
