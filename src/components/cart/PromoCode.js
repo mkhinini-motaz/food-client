@@ -1,7 +1,8 @@
 import React, { useEffect } from 'react';
 import { useSelector, useDispatch } from "react-redux";
-import { Collapse, Typography } from '@material-ui/core';
+import {Collapse, IconButton, Typography} from '@material-ui/core';
 import DoneIcon from '@material-ui/icons/Done';
+import LoyaltyIcon from '@material-ui/icons/Loyalty';
 
 import Translate from "../common/Translate";
 import Loader from "../common/Loader";
@@ -18,18 +19,18 @@ export default function PromoCode(props) {
     const promoCode = useSelector(state => state.CartReducer.promoCode);
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
 
-    const flexRowClassName = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
+    const iconStyle          = selectedLangWriteFrom === 'right' ? { marginRight: '-40px' } : { marginLeft: '-40px' };
+    const flexRowClassName   = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
     const textAlignClassName = selectedLangWriteFrom === 'right' ? 'text-right' : '';
-    const checkIconClassName = selectedLangWriteFrom === 'right' ? 'mr-auto ml-2' : 'pl-0';
-    const iconStyle = selectedLangWriteFrom === 'right' ? { marginRight: '-40px' } : { marginLeft: '-40px' };
 
-    const formDescription = [
-        {
-            name: 'code',
-            label: <Translate value="cart:promo_code:label" />,
-            required: false,
-        }
-    ];
+    const iconsClassName       = 'col-2 align-self-center ' + (selectedLangWriteFrom === 'right' ? 'pr-0' : 'pl-0');
+    const loyaltyIconClassName = 'col-2 align-self-center ' + (selectedLangWriteFrom === 'right' ? 'pl-0' : '');
+
+    const formDescription = [ {
+        name: 'code',
+        label: <Translate value="cart:promo_code:label" />,
+        required: false,
+    } ];
 
     useEffect(() => {
         setTimeout(() => { setIsShown(() => true); }, 500 + props.showDelay);
@@ -47,11 +48,11 @@ export default function PromoCode(props) {
 
     return (
         <Collapse in={isShown}>
-            <div className={props.className + ' ' + flexRowClassName + ' row mx-0 bg-white my-2 py-2 text-left border_radius_15'}
+            <div className={props.className + ' ' + flexRowClassName + ' row mx-0 bg-white my-2 py-2 px-1 text-left border_radius_15'}
                  style={{ boxShadow: BOX_SHADOW_CSS_RULE }}
             >
                 <div className="col-12" >
-                    <div className="mx-3 my-2 p-2 " style={{ backgroundColor: "rgb(22, 158, 31, 0.8)" }} >
+                    <div className="mx-3 my-2 p-2 border_radius_30 " style={{ backgroundColor: "rgb(22, 158, 31, 0.8)" }} >
                         <div className={'d-flex ' + flexRowClassName + ' ' + textAlignClassName}>
                             <div className="w_15 mx-1 text-center">
                                 <img width="40px" height="40px" src="/img/ghost1.svg" alt="logo"/>
@@ -69,7 +70,10 @@ export default function PromoCode(props) {
                         </div>
                     </div>
                 </div>
-                <div className="col-10" >
+                <div className={loyaltyIconClassName}>
+                    <LoyaltyIcon color={! promoCode || promoCodeIsLoading ? 'secondary' : 'primary'} fontSize="large" style={{ transition: 'color 3s' }}/>
+                </div>
+                <div className="col-8" >
                     <Form
                         initialValue={promoCode}
                         fieldDescriptions={formDescription}
@@ -77,12 +81,12 @@ export default function PromoCode(props) {
                     />
                 </div>
                 {! promoCodeIsLoading ? '' :
-                    <div className="col-1 mt-3">
+                    <div className={iconsClassName}>
                         <Loader size={25} />
                     </div>
                 }
                 {! promoCode || promoCodeIsLoading ? '' :
-                    <div className={checkIconClassName + ' col-1 mt-3'}>
+                    <div className={iconsClassName}>
                         <DoneIcon color="primary" fontSize="large" />
                     </div>
                 }
