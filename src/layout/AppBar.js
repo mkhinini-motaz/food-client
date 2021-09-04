@@ -43,20 +43,6 @@ export default function AppBar(props) {
 				</Tooltip>
 			</MenuItem>
 		);
-	} else {
-		registerButton = (
-			<MenuItem className="mx-1 menu-item">
-				<Tooltip title={<Translate value="common:register" />} >
-					<IconButton
-						to="/register"
-						component={Link}
-						variant="contained"
-					>
-						<PersonAddIcon />
-					</IconButton>
-				</Tooltip>
-			</MenuItem>
-		);
 	}
 
 	return (
@@ -95,7 +81,6 @@ export default function AppBar(props) {
 			</MenuItem>
 
 			{logoutButton}
-			{registerButton}
 
 			<MenuItem className="menu-item">
 				<Tooltip title={<Translate value="common:cart" />} >
