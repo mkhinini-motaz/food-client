@@ -26,7 +26,7 @@ export default function CategoryShow(props) {
     const selectedLangWriteFrom        = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
     const reverseSelectedLangWriteFrom = selectedLangWriteFrom === 'left' ? 'right' : 'left';
 
-    const titleClassName     = 'd-flex justify-content-' + (selectedLangWriteFrom === 'left' ? 'start' : 'end');
+    const titleClassName     = 'text_align_initial d-flex justify-content-' + (selectedLangWriteFrom === 'left' ? 'start' : 'end');
     const flexRowClassName   = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
     const paragraphClassName = 'color_white my-2 d-flex ' + flexRowClassName;
 
@@ -50,7 +50,7 @@ render = 'no data'; // TODO: implement
         <div>
             <div className={'mb-2 p-3 text-justify bg_soft_black'} style={{ boxShadow: BOX_SHADOW_CSS_RULE }}>
                 <Slide direction={reverseSelectedLangWriteFrom} in={true} timeout={TRANSITION_DURATION} mountOnEnter unmountOnExit>
-                    <Typography className={titleClassName} variant="h3" component="h1" color="primary" >
+                    <Typography className={titleClassName} variant="h4" component="h1" color="primary" >
                         <TranslateField value={category.name} />
                     </Typography>
                 </Slide>

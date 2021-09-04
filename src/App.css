@@ -248,6 +248,11 @@
 .side_drawer a:hover {
     text-decoration: none;
 }
+
+.text_align_initial {
+    text-align: initial;
+}
+
 @media (max-width: 767.98px) {
     .MuiAppBar-root .MuiListItem-gutters {
         padding-left: 0;
