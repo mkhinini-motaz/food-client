@@ -3,7 +3,7 @@ import {useDispatch, useSelector} from 'react-redux'
 import { useHistory } from "react-router-dom";
 import { Button, Typography} from '@material-ui/core';
 
-import { COLOR_PRIMARY, } from '../../constants';
+import {BOX_SHADOW_SIDE_DOWN_CSS_RULE, COLOR_PRIMARY,} from '../../constants';
 import Translate from '../../components/common/Translate';
 import MoneyFormatter from "../common/MoneyFormatter";
 import { createPromoCode, showConfirmDialog, showSnackbar } from "../../store/actions";
@@ -37,7 +37,10 @@ export default function PromoCodeShopItem(props) {
     };
 
     return (
-        <div className={'row align-items-center justify-content-between m-2 p-2 border_radius_15 ' + flexRowClassName} style={{ border: '1px solid #444' }} key={points + '-' + money}>
+        <div className={'row align-items-center justify-content-between mx-0 my-4 p-2 border_radius_15 ' + flexRowClassName}
+             style={{ boxShadow: (selectedLangWriteFrom === 'right' ? '-' : '') + BOX_SHADOW_SIDE_DOWN_CSS_RULE }}
+             key={points + '-' + money}
+        >
             <div className={'d-flex justify-content-center my-1 my-sm-0 col'} >
                 <div className={'border_radius_30 text-center align-items-center p-2 d-inline-flex ' + pointsMarginRule}
                      style={{ backgroundColor: COLOR_PRIMARY }}

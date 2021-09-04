@@ -13,6 +13,7 @@ export const SNACKBAR_POSITION = { vertical: 'bottom', horizontal: 'right' };
 
 //export const BOX_SHADOW_CSS_RULE = 'rgba(209, 17, 17, 0.75)';
 export const BOX_SHADOW_CSS_RULE = "0 0 10px 2px #434258";
+export const BOX_SHADOW_SIDE_DOWN_CSS_RULE = "10px 7px 24px -5px #434258" ;
 export const IMAGE_WITH_TEXT_TINT = "linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.4))";
 
 export const SELECTED_LANG_NAME_IN_WINDOW = "selected_lang";

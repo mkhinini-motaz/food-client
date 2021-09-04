@@ -5,7 +5,7 @@ import FileCopyIcon from '@material-ui/icons/FileCopy';
 
 import Translate from '../../components/common/Translate';
 import MoneyFormatter from "../common/MoneyFormatter";
-import { COLOR_PRIMARY } from '../../constants';
+import {BOX_SHADOW_CSS_RULE, BOX_SHADOW_SIDE_DOWN_CSS_RULE, COLOR_PRIMARY} from '../../constants';
 import { formatDateTime } from "../../utils";
 import { showSnackbar } from "../../store/actions";
 
@@ -32,7 +32,10 @@ export default function PromoCodeItem(props) {
     // TODO: output used
 
     return (
-        <div className={'row align-items-center my-2 p-2 border_radius_15 ' + flexRowClassName} style={{ border: '1px solid #444' }} key={code + '-' + reductionAmount}>
+        <div className={'row align-items-center mx-0 my-4 p-2 border_radius_15 ' + flexRowClassName}
+             style={{ boxShadow: (selectedLangWriteFrom === 'right' ? '-' : '') + BOX_SHADOW_SIDE_DOWN_CSS_RULE }}
+             key={code + '-' + reductionAmount}
+        >
             <div className={"col-6 col-md-4 " + textAlign} >
                 <div className={'text-center border_radius_30 align-items-center p-2 d-inline-flex ' + pointsMarginRule}
                      style={{ backgroundColor: COLOR_PRIMARY }}

@@ -38,23 +38,21 @@ export default function LoyaltyPoints(props) {
                 </span>
                 <Translate value="profile:loyalty_points"/>
             </div>
-            <div>
-                <div>
-                    <Typography variant="body2" component="span" color="secondary" align={selectedLangWriteFrom}>
-                        <Translate value="profile:invite_url:description" />
-                    </Typography>
-                </div>
-                <div className={'mt-2 d-flex align-items-center word_break_break_word ' + flexRowClassName} >
-                    <span className={inviteUrlMarginX}>
-                        {inviteUrl}
-                    </span>
-                    <Chip icon={<FileCopyIcon />}
-                          label={<Translate value="common:copy" />}
-                          clickable
-                          color="primary"
-                          onClick={copyInviteCodeToClipboard}
-                    />
-                </div>
+            <div className="mt-2">
+                <Typography variant="body2" component="span" color="secondary" align={selectedLangWriteFrom}>
+                    <Translate value="profile:invite_url:description" />
+                </Typography>
+            </div>
+            <div className={'mt-2 d-flex align-items-center word_break_break_word ' + flexRowClassName} >
+                <span className={inviteUrlMarginX}>
+                    {inviteUrl}
+                </span>
+                <Chip icon={<FileCopyIcon />}
+                      label={<Translate value="common:copy" />}
+                      clickable
+                      color="primary"
+                      onClick={copyInviteCodeToClipboard}
+                />
             </div>
         </div>
     );
