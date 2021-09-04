@@ -94,6 +94,8 @@
     "promo_code:create": "Achat code promo",
     "promo_code:create:confirm:content": "Vous allez dépenser ${points} points",
     "promo_code:create:points:max": "Vous n'avez pas assez de points",
+    "promo_code:code:copied:title": "Promo code copié",
+    "promo_code:code:copied:message": "Promo code copié",
 
     "home:welcome:text": "Notre site est encore en cours de développement, les produits et les prix ne sont pas encore réels, mais vous pouvez avoir un aperçu de votre future expérience de commande de repas en ajoutant des sandwichs, des pizzas ou tout autre produit à votre panier",
 

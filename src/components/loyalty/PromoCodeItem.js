@@ -1,13 +1,16 @@
 import React from 'react';
-import { useSelector } from 'react-redux'
-import {Button, ListItem, ListItemText, Typography} from '@material-ui/core';
+import { useDispatch, useSelector } from 'react-redux'
+import { Chip, Typography} from '@material-ui/core';
+import FileCopyIcon from '@material-ui/icons/FileCopy';
 
-import {COLOR_PRIMARY, COLOR_SECONDARY,} from '../../constants';
 import Translate from '../../components/common/Translate';
 import MoneyFormatter from "../common/MoneyFormatter";
-import {formatDateTime} from "../../utils";
+import { COLOR_PRIMARY } from '../../constants';
+import { formatDateTime } from "../../utils";
+import { showSnackbar } from "../../store/actions";
 
 export default function PromoCodeItem(props) {
+    const dispatch = useDispatch();
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
     const promoCode = props.promoCode;
     const reductionAmount = promoCode.reduction_amount;
@@ -20,7 +23,12 @@ export default function PromoCodeItem(props) {
     const pointsMarginRule = selectedLangWriteFrom === 'right' ? 'ml-2' : 'mr-2';
     const createdAndExpiresAtClassName = 'd-flex justify-content-between align-items-center ' + flexRowClassName;
 
+    const copyPromoCodeToClipboard = () => {
+        navigator.clipboard.writeText(code);
+        dispatch(showSnackbar({ title: 'promo_code:code:copied:title', message: 'promo_code:code:copied:message' }))
+    };
     // TODO: output expired
+    // TODO: hide copy button if promo code is expired
     // TODO: output used
 
     return (
@@ -35,9 +43,19 @@ export default function PromoCodeItem(props) {
                 </div>
             </div>
             <div className={'col-6 col-md-3 ' + textAlign} >
-                <Typography variant="span" component="span" color="secondary" >
-                    {code}
-                </Typography>
+                <div>
+                    <Typography variant="span" component="span" color="secondary" >
+                        {code}
+                    </Typography>
+                </div>
+                <div>
+                    <Chip icon={<FileCopyIcon />}
+                          label={<Translate value="common:copy" />}
+                          clickable
+                          color="primary"
+                          onClick={copyPromoCodeToClipboard}
+                    />
+                </div>
             </div>
             <div className={'col-12 col-md-5 mt-2 mt-md-0 ' + textAlign} >
                 <div className={createdAndExpiresAtClassName}>

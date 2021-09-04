@@ -94,6 +94,8 @@
     "promo_code:create": "Charyen code promo",
     "promo_code:create:confirm:content": "Bech tosrof ${points} point",
     "promo_code:create:points:max": "Poinet li 3andek chwaya",
+    "promo_code:code:copied:title": "Promo code copié",
+    "promo_code:code:copied:message": "Promo code copié",
 
     "home:welcome:text": "Site mta3na mezelna ne5dmou fih, les produits w laswam mezlou mahomch s7a7, ama tnajam to5ou fekra kifech bech twalli tnajam tekmandi mekla, bech tjarrab abda zid sadwichet, pizza wala ay 7aja lil panier",
 
