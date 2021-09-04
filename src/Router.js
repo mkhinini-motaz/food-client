@@ -37,11 +37,6 @@ function clientRoutes(authClient) {
             <Layout><Home /></Layout>
         </Route>,
 
-        <Route key="client-route-category-show" exact
-               path="/category/:categoryId/product"
-               component={(props) => <Layout><CategoryShow categoryId={props.match.params.categoryId} /></Layout>}
-        />,
-
         <Route key="client-route-cart" exact path="/cart" >
             <Layout><Cart /></Layout>
         </Route>,

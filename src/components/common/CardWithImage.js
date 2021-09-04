@@ -32,7 +32,7 @@ export default function CardWithImage(props) {
             left: 0,
         },
         cardActionArea: {
-            height: 350,
+            height: 280,
         },
         content: {
             height: '37%',

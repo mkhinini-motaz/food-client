@@ -4,7 +4,7 @@ import { Slide, Typography } from "@material-ui/core";
 
 import { fetchCategories } from "../../store/actions";
 import Loader from "../../components/common/Loader";
-import CategoryCardList from "../../components/category/CategoryCardList";
+import CategoryList from "../../components/category/CategoryList";
 import Translate from "../../components/common/Translate";
 import { BOX_SHADOW_CSS_RULE, TRANSITION_DURATION } from "../../constants";
 
@@ -28,7 +28,7 @@ export default function Home(props) {
     } else if ( ! categoriesAreLoading && categories.length === 0) {
 render = "no data"; // TODO: implement
     } else {
-        render = <CategoryCardList categories={categories} />;
+        render = <CategoryList categories={categories} />;
     }
 
     return (
