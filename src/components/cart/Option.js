@@ -118,7 +118,7 @@ export default function Option(props) {
                     <Checkbox
                         onChange={(event) => props.onChange(event.target.checked)}
                         color="primary"
-                        style={{ transform: "scale(3)" }}
+                        style={{ transform: "scale(2.5)" }}
                         className={classes.checkbox}
                         checked={props.isSelected}
                     />
