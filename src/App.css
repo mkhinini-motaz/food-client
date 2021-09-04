@@ -253,6 +253,10 @@
     text-align: initial;
 }
 
+.direction_rtl {
+    direction: rtl;
+}
+
 @media (max-width: 767.98px) {
     .MuiAppBar-root .MuiListItem-gutters {
         padding-left: 0;

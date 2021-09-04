@@ -4,7 +4,7 @@ import { Chip, Typography } from '@material-ui/core';
 import FileCopyIcon from '@material-ui/icons/FileCopy';
 
 import { showSnackbar } from '../../store/actions'
-import { COLOR_PRIMARY, BOX_SHADOW_CSS_RULE, COLOR_SECONDARY, SHOP_ID, } from '../../constants';
+import { COLOR_PRIMARY, BOX_SHADOW_CSS_RULE, COLOR_SECONDARY, } from '../../constants';
 import Translate from '../../components/common/Translate';
 import Loader from "../common/Loader";
 

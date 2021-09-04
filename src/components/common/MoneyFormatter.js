@@ -21,7 +21,7 @@ export default function MoneyFormatter(props) {
                 <span>
                     {formatter.format(props.value / 1000).replace(LOCAL_CURRENCY, '')}
                 </span>
-                <span>
+                <span style={{ wordBreak: 'keep-all' }}>
                     {translate(LOCAL_CURRENCY, selectedLang, true)}
                 </span>
             </span>
