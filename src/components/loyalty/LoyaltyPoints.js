@@ -16,8 +16,6 @@ export default function LoyaltyPoints(props) {
     const loyaltyPointsCount = authClient.loyalty_points_count || 0;
     const clientFetchIsLoading = useSelector(state => state.AuthReducer.clientFetchIsLoading);
 
-    console.log({authClient})
-
     const textAlign                 = selectedLangWriteFrom === 'right' ? 'text-right' : '';
     const flexRowClassName          = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
     const inviteUrlMarginX          = selectedLangWriteFrom === 'right' ? 'ml-3' : 'mr-3';

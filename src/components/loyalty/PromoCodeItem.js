@@ -5,28 +5,30 @@ import FileCopyIcon from '@material-ui/icons/FileCopy';
 
 import Translate from '../../components/common/Translate';
 import MoneyFormatter from "../common/MoneyFormatter";
-import {BOX_SHADOW_CSS_RULE, BOX_SHADOW_SIDE_DOWN_CSS_RULE, COLOR_PRIMARY} from '../../constants';
+import { BOX_SHADOW_SIDE_DOWN_CSS_RULE, COLOR_PRIMARY } from '../../constants';
 import { formatDateTime } from "../../utils";
 import { showSnackbar } from "../../store/actions";
 
 export default function PromoCodeItem(props) {
     const dispatch = useDispatch();
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
-    const promoCode = props.promoCode;
+
+    const promoCode       = props.promoCode;
     const reductionAmount = promoCode.reduction_amount;
     const createdAt       = promoCode.created_at;
     const expiresAt       = promoCode.expires_at;
     const code            = promoCode.code;
 
     const textAlign        = selectedLangWriteFrom === 'right' ? 'text-right' : '';
+    const datesClassName   = 'd-flex justify-content-between align-items-center ' + flexRowClassName;
     const flexRowClassName = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
     const pointsMarginRule = selectedLangWriteFrom === 'right' ? 'ml-2' : 'mr-2';
-    const createdAndExpiresAtClassName = 'd-flex justify-content-between align-items-center ' + flexRowClassName;
 
     const copyPromoCodeToClipboard = () => {
         navigator.clipboard.writeText(code);
         dispatch(showSnackbar({ title: 'promo_code:code:copied:title', message: 'promo_code:code:copied:message' }))
     };
+
     // TODO: output expired
     // TODO: hide copy button if promo code is expired
     // TODO: output used
@@ -61,14 +63,14 @@ export default function PromoCodeItem(props) {
                 </div>
             </div>
             <div className={'col-12 col-md-5 mt-2 mt-md-0 ' + textAlign} >
-                <div className={createdAndExpiresAtClassName}>
+                <div className={datesClassName}>
                     <Translate value="common:created_at" />
                     <span className="mx-2"> </span>
                     <Typography variant="body2" >
                         {formatDateTime(createdAt)}
                     </Typography>
                 </div>
-                <div className={createdAndExpiresAtClassName}>
+                <div className={datesClassName}>
                     <Translate value="promo_code:expires_at" />
                     <span className="mx-2"> </span>
                     <Typography variant="body2" >
