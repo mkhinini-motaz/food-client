@@ -57,9 +57,9 @@ export default function ProductCreateDialog(props) {
                 open={isVisible}
                 onClose={() => dispatch(hideProductCreateDialog())}
         >
-            <DialogTitle>
+            <DialogTitle className="pb-0">
                 <div className={textAlign + flexRowClassName + " d-flex align-items-center justify-content-between"}>
-                    <Typography className={flexRowClassName + " d-flex align-items-center"} variant="h4" component="span" color="primary" >
+                    <Typography className={flexRowClassName + " d-flex align-items-center"} variant="h5" component="span" color="primary" >
                         <TranslateField value={product.name} />
                     </Typography>
                     <span className="pt-1 px-2 text-center color_white" style={{ backgroundColor: COLOR_PRIMARY, borderRadius: 50, }} >
@@ -76,7 +76,7 @@ export default function ProductCreateDialog(props) {
                 </div>
             </DialogTitle>
 
-            <DialogContent className={textAlign + ' word_break_break_word'}>
+            <DialogContent className={textAlign + ' word_break_break_word pt-0'}>
                 <OptionGroups
                     optionGroups={product.option_groups}
                     defaultChoices={optionChoices}

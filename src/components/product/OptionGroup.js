@@ -1,11 +1,14 @@
 import React, { useEffect } from 'react';
+import { useSelector } from "react-redux";
 import { Typography } from "@material-ui/core";
 
 import Option from "../cart/Option";
 import TranslateField from "../common/TranslateField";
-import { COLOR_PRIMARY, COMPONENT_SHOW_DELAY } from "../../constants";
+import { BOX_SHADOW_CSS_RULE, COLOR_PRIMARY, COMPONENT_SHOW_DELAY } from "../../constants";
 
 export default function OptionGroup(props) {
+    const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
+
     const optionsOutput = [];
     const optionsSelectedByDefault = [];
     let showDelay = props.showDelay;
@@ -31,13 +34,24 @@ export default function OptionGroup(props) {
     }, []);
 
     return (
-        <div className="p-2 my-2" style={{ backgroundColor: '#f5f6f6', borderRadius: '15px', }}>
-            <div className="text-center mx-2" style={{ backgroundColor: COLOR_PRIMARY, borderRadius: '15px', }}>
-                <Typography variant="h4" component="h3" color="secondary">
+        <div className="my-3"
+             style={{
+                 backgroundColor: '#f5f6f6',
+                 borderRadius: '15px',
+                 boxShadow: (selectedLangWriteFrom === 'right' ? '-' : '') + BOX_SHADOW_CSS_RULE,
+             }}
+        >
+            <div className="text-center"
+                 style={{
+                     backgroundColor: COLOR_PRIMARY + 'cc',
+                     borderTopRightRadius: '15px',
+                     borderTopLeftRadius: '15px',
+                 }} >
+                <Typography variant="h5" component="h3" color="secondary">
                     <TranslateField value={props.optionGroup.name} />
                 </Typography>
             </div>
-            <div>
+            <div className="mt-3 pb-1">
                 {optionsOutput}
             </div>
         </div>
