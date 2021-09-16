@@ -1,0 +1,39 @@
+import React, { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { Slide, Typography } from "@material-ui/core";
+
+import { fetchCategories } from "../../../store/actions";
+import Loader from "../../../components/common/Loader";
+import CategoryList from "../../../components/category/CategoryList";
+import Translate from "../../../components/common/Translate";
+import { BOX_SHADOW_CSS_RULE, TRANSITION_DURATION } from "../../../constants";
+
+export default function Categories(props) {
+    const dispatch = useDispatch();
+
+    useEffect(() => {
+        dispatch(fetchCategories({ shopId: props.shopId, orderBy: 'order', orderDirection: 'asc' }));
+    }, [dispatch]);
+
+    const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
+    const categoriesAreLoading = useSelector(state => state.CategoryReducer.categoriesAreLoading);
+    const categories = useSelector(state => state.CategoryReducer.categories.data);
+
+    const flexRowClassName   = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
+    const paragraphClassName = 'color_white my-3 d-flex ' + flexRowClassName;
+
+    let render;
+    if (categoriesAreLoading) {
+        render = <Loader />;
+    } else if ( ! categoriesAreLoading && categories.length === 0) {
+render = "no data"; // TODO: implement
+    } else {
+        render = <CategoryList categories={categories} />;
+    }
+
+    return (
+        <div className="text-center">
+            {render}
+        </div>
+    );
+}

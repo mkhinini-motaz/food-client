@@ -41,7 +41,6 @@ export function clientAccessToken() {
     return 'Bearer ' + (localStorage.getItem('client_access_token') || '');
 }
 
-
 /**
  * Formats a unixTimestamp to be shown in the following format ('d/m/y') in client timezone
  *

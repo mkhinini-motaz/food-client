@@ -1,7 +1,7 @@
 import axios from "axios";
 
-import { BASE_CLIENT_API_URL, SHOP_ID } from "../../constants";
-import {SET_SERVICE_AREA, SET_SERVICE_AREA_IS_LOADING, SET_SHOP, SET_SHOP_IS_LOADING} from './types';
+import { BASE_CLIENT_API_URL, FETCH_TYPE_OVERRIDE, SHOP_ID } from "../../constants";
+import { SET_SERVICE_AREA, SET_SERVICE_AREA_IS_LOADING, SET_SHOP, SET_SHOP_IS_LOADING, SET_SHOPS, SET_SHOPS_ARE_LOADING } from './types';
 import { initialShopReducerState } from "../reducers/ShopReducer";
 
 export function setShop(shop) {
@@ -18,6 +18,15 @@ export function setShopServiceArea(serviceArea) {
 
 export function setShopServiceAreaIsLoading(status) {
     return { type: SET_SERVICE_AREA_IS_LOADING, payload: status };
+}
+
+
+export function setShops(categories) {
+    return { type: SET_SHOPS, payload: categories };
+}
+
+export function setShopsAreLoading(status) {
+    return { type: SET_SHOPS_ARE_LOADING, payload: status };
 }
 
 export function getShop() {
@@ -38,3 +47,18 @@ export function getShop() {
     }
 }
 
+export function fetchShops({ page = 1, perPage = 20, orderBy = 'created_at', orderDirection = 'desc', fetchType = FETCH_TYPE_OVERRIDE })  {
+    return function(dispatch) {
+        dispatch(setShopsAreLoading(true));
+        const params = { page, perPage, orderBy, orderDirection };
+
+        axios.get(BASE_CLIENT_API_URL + '/shop', { params })
+            .then(response => {
+                dispatch(setShops(response.data, fetchType));
+                dispatch(setShopsAreLoading(false));
+            })
+            .catch(error => {
+                dispatch(setShopsAreLoading(false));
+            })
+    }
+}

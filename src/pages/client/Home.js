@@ -2,9 +2,9 @@ import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Slide, Typography } from "@material-ui/core";
 
-import { fetchCategories } from "../../store/actions";
+import { fetchShops } from "../../store/actions";
 import Loader from "../../components/common/Loader";
-import CategoryList from "../../components/category/CategoryList";
+import ShopList from "../../components/shop/ShopList";
 import Translate from "../../components/common/Translate";
 import { BOX_SHADOW_CSS_RULE, TRANSITION_DURATION } from "../../constants";
 
@@ -12,23 +12,23 @@ export default function Home(props) {
     const dispatch = useDispatch();
 
     useEffect(() => {
-        dispatch(fetchCategories({ orderBy: 'order', orderDirection: 'asc' }));
+        dispatch(fetchShops({ orderBy: 'created_at', orderDirection: 'asc' }));
     }, [dispatch]);
 
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
-    const categoriesAreLoading = useSelector(state => state.CategoryReducer.categoriesAreLoading);
-    const categories = useSelector(state => state.CategoryReducer.categories.data);
+    const shopsAreLoading = useSelector(state => state.ShopReducer.shopsAreLoading);
+    const shops = useSelector(state => state.ShopReducer.shops.data);
 
     const flexRowClassName   = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
     const paragraphClassName = 'color_white my-3 d-flex ' + flexRowClassName;
 
     let render;
-    if (categoriesAreLoading) {
+    if (shopsAreLoading) {
         render = <Loader />;
-    } else if ( ! categoriesAreLoading && categories.length === 0) {
+    } else if ( ! shopsAreLoading && shops.length === 0) {
 render = "no data"; // TODO: implement
     } else {
-        render = <CategoryList categories={categories} />;
+        render = <ShopList shops={shops} />;
     }
 
     return (

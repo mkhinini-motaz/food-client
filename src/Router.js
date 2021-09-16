@@ -11,6 +11,7 @@ import Profile from "./pages/client/auth/Profile";
 import Register from "./pages/client/auth/Register";
 import LoyaltyProgram from "./pages/client/LoyaltyProgram";
 import About from "./pages/client/About";
+import Categories from "./pages/client/category/Categories";
 
 function Router(props) {
     let authClient   = useSelector(state => state.AuthReducer.authClient);
@@ -40,6 +41,11 @@ function clientRoutes(authClient) {
         <Route key="client-route-cart" exact path="/cart" >
             <Layout><Cart /></Layout>
         </Route>,
+
+        <Route key="client-route-shop-show" exact
+               path="/shop/:shopId"
+               component={(props) => <Layout><Categories shopId={props.match.params.shopId} /></Layout>}
+        />,
 
         <Route key="client-route-profile" exact path="/profile" >
             {clientIsAuthenticated ?
