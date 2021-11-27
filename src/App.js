@@ -41,6 +41,8 @@ ReactGA.initialize(GOOGLE_ANALYTICS_TRACKING_ID, {
 });
 ReactGA.pageview(window.location.pathname + window.location.search);
 
+// TODO: GDPR Compliance accept cookies
+
 function App(props) {
     return ! clearLocalStorage() ? <div></div> :  // TODO: remove when in prod
         <MuiThemeProvider theme={theme}>
