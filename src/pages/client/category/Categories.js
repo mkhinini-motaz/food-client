@@ -1,12 +1,9 @@
 import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Slide, Typography } from "@material-ui/core";
 
 import { fetchCategories } from "../../../store/actions";
 import Loader from "../../../components/common/Loader";
 import CategoryList from "../../../components/category/CategoryList";
-import Translate from "../../../components/common/Translate";
-import { BOX_SHADOW_CSS_RULE, TRANSITION_DURATION } from "../../../constants";
 
 export default function Categories(props) {
     const dispatch = useDispatch();

@@ -5,13 +5,15 @@ import { Route, BrowserRouter, Redirect, } from 'react-router-dom';
 import Layout from "./layout/Layout";
 import Home from "./pages/client/Home";
 import Cart from "./pages/client/Cart";
-import CategoryShow from "./pages/client/category/CategoryShow";
 import Login from "./pages/client/auth/Login";
 import Profile from "./pages/client/auth/Profile";
 import Register from "./pages/client/auth/Register";
 import LoyaltyProgram from "./pages/client/LoyaltyProgram";
 import About from "./pages/client/About";
-import Categories from "./pages/client/category/Categories";
+import MenuPage1 from "./pages/client/menu/MenuPage1";
+import MenuPage2 from "./pages/client/menu/MenuPage2";
+import MenuLayout from "./layout/MenuLayout";
+import MenuVideoLayout from "./layout/MenuVideoLayout";
 
 function Router(props) {
     let authClient   = useSelector(state => state.AuthReducer.authClient);
@@ -41,11 +43,6 @@ function clientRoutes(authClient) {
         <Route key="client-route-cart" exact path="/cart" >
             <Layout><Cart /></Layout>
         </Route>,
-
-        <Route key="client-route-shop-show" exact
-               path="/shop/:shopId"
-               component={(props) => <Layout><Categories shopId={props.match.params.shopId} /></Layout>}
-        />,
 
         <Route key="client-route-profile" exact path="/profile" >
             {clientIsAuthenticated ?
@@ -77,6 +74,12 @@ function clientRoutes(authClient) {
         />,
         <Route key="client-route-about" exact path="/about" >
             <Layout><About /></Layout>
+        </Route>,
+        <Route key="client-route-menu-page1" exact path="/menu/1" >
+            <MenuLayout><MenuPage1 /></MenuLayout>
+        </Route>,
+        <Route key="client-route-menu-page2" exact path="/menu/2" >
+            <MenuVideoLayout><MenuPage2 /></MenuVideoLayout>
         </Route>,
     ];
 }
