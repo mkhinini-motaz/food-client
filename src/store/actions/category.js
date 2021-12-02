@@ -46,3 +46,18 @@ export function fetchCategories({ shopId, page = 1, perPage = 20, orderBy = 'cre
             })
     }
 }
+
+export function fetchMenuCategories()  {
+    return function(dispatch) {
+        dispatch(setCategoriesAreLoading(true));
+
+        axios.get(BASE_CLIENT_API_URL + '/shop/1/menu')
+        .then(response => {
+            dispatch(fetchCategoriesAction(response.data, FETCH_TYPE_OVERRIDE));
+            dispatch(setCategoriesAreLoading(false));
+        })
+        .catch(error => {
+            dispatch(setCategoriesAreLoading(false));
+        })
+    }
+}

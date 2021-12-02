@@ -1,9 +1,10 @@
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from "react-redux";
-import { fetchCategories } from "../../../store/actions";
+import { fetchCategories, setLang } from "../../../store/actions";
 import CategoryMenuItem from "../../../components/category/CategoryMenuItem";
+import { availableLangs } from "../../../i18n";
 
-export default function MenuPage1(props) {
+export default function MenuPage2(props) {
     const dispatch = useDispatch();
 
     const categories = useSelector(state => state.CategoryReducer.categories.data);
@@ -17,10 +18,10 @@ export default function MenuPage1(props) {
 
     return (
         <div className={"px-2 py-3 row"} style={{ height: '100vh', width: '100wh' }}>
-            <div className={"col-6 d-flex flex-column justify-content-around"}>
+            <div className={"py-3 col-6 d-flex flex-column justify-content-start"}>
                 {first2Categories.map(category => <CategoryMenuItem key={'menu_page_2_first_categories_' + category.id} category={category} />)}
             </div>
-            <div className={"col-6 d-flex flex-column justify-content-around"}>
+            <div className={"py-3 col-6 d-flex flex-column justify-content-start"}>
                 {second2Categories.map(category => <CategoryMenuItem key={'menu_page_2_second_categories_' + category.id} category={category} />)}
             </div>
         </div>

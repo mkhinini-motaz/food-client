@@ -13,7 +13,7 @@ import About from "./pages/client/About";
 import MenuPage1 from "./pages/client/menu/MenuPage1";
 import MenuPage2 from "./pages/client/menu/MenuPage2";
 import MenuLayout from "./layout/MenuLayout";
-import MenuVideoLayout from "./layout/MenuVideoLayout";
+import MenuImageLayout from "./layout/MenuImageLayout";
 
 function Router(props) {
     let authClient   = useSelector(state => state.AuthReducer.authClient);
@@ -79,7 +79,7 @@ function clientRoutes(authClient) {
             <MenuLayout><MenuPage1 /></MenuLayout>
         </Route>,
         <Route key="client-route-menu-page2" exact path="/menu/2" >
-            <MenuVideoLayout><MenuPage2 /></MenuVideoLayout>
+            <MenuImageLayout><MenuPage2 /></MenuImageLayout>
         </Route>,
     ];
 }
