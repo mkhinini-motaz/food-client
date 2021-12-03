@@ -14,7 +14,7 @@ console.log({BASE_WS_URL})
         dispatch(fetchMenuCategories({ shopId: props.shopId, orderBy: 'order', orderDirection: 'asc' }));
 
         socket.on('menu_update', (payload) => {
-            fetchMenuCategories({ shopId: props.shopId, orderBy: 'order', orderDirection: 'asc' })
+            dispatch(fetchMenuCategories({ shopId: props.shopId, orderBy: 'order', orderDirection: 'asc' }));
         });
         socket.emit('menu-connect', { shopId: SHOP_ID });
     }, [dispatch])
