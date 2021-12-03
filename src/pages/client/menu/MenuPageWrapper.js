@@ -1,0 +1,35 @@
+import React, { useEffect } from 'react'
+import io from "socket.io-client";
+import { useDispatch, useSelector } from "react-redux";
+import {BASE_WS_URL, SHOP_ID} from "../../../constants";
+import { fetchMenuCategories } from "../../../store/actions";
+import Loader from "../../../components/common/Loader";
+
+export default function MenuPageWrapper(props) {
+    const dispatch = useDispatch();
+
+    const socket = io(BASE_WS_URL, { transports : ['websocket'] });
+console.log({BASE_WS_URL})
+    useEffect(() => {
+        dispatch(fetchMenuCategories({ shopId: props.shopId, orderBy: 'order', orderDirection: 'asc' }));
+
+        socket.on('menu-update', (payload) => {
+            fetchMenuCategories({ shopId: props.shopId, orderBy: 'order', orderDirection: 'asc' })
+        });
+        socket.emit('menu-connect', { shopId: SHOP_ID });
+    }, [dispatch])
+
+    const categoriesAreLoading = useSelector(state => state.CategoryReducer.categoriesAreLoading);
+
+    if (categoriesAreLoading) {
+        return <div className={'d-flex align-items-center justify-content-center h-100 w-100'}>
+            <Loader size={500} />
+        </div>;
+    }
+
+    return (
+        <div className={"p-5 row w-100 h-100"} >
+            {props.children}
+        </div>
+    );
+}

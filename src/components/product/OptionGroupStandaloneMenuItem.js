@@ -1,7 +1,6 @@
 import React from 'react';
 import TranslateField from "../common/TranslateField";
 import { makeStyles, Typography } from "@material-ui/core";
-import MoneyFormatter from "../common/MoneyFormatter";
 import { BASE_BACKEND_URL, COLOR_PRIMARY, MENU_IMAGE_TINT } from "../../constants";
 import { useSelector } from "react-redux";
 import OptionMenuItem from "./OptionMenuItem";

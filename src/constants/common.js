@@ -1,5 +1,6 @@
 export const BASE_CLIENT_API_URL = process.env.REACT_APP_BASE_CLIENT_API_URL;
 export const BASE_BACKEND_URL = process.env.REACT_APP_BASE_BACKEND_URL;
+export const BASE_WS_URL = process.env.REACT_APP_BASE_WS_URL;
 
 export const FETCH_TYPE_OVERRIDE = "FETCH_TYPE_OVERRIDE";
 export const FETCH_TYPE_APPEND = "FETCH_TYPE_APPEND";
@@ -15,7 +16,8 @@ export const SNACKBAR_POSITION = { vertical: 'bottom', horizontal: 'right' };
 export const BOX_SHADOW_CSS_RULE = "0 0 10px 2px #434258";
 export const BOX_SHADOW_SIDE_DOWN_CSS_RULE = "10px 7px 24px -5px #434258" ;
 export const IMAGE_WITH_TEXT_TINT = "linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.4))";
-export const MENU_IMAGE_TINT = "linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75))";
+export const MENU_IMAGE_TINT = "linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6))";
+export const OPTION_MENU_IMAGE_TINT = "linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.5))";
 
 export const SELECTED_LANG_NAME_IN_WINDOW = "selected_lang";
 export const MAP_BOX_API_KEY = "REDACTED";
