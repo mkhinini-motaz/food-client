@@ -13,7 +13,7 @@ console.log({BASE_WS_URL})
     useEffect(() => {
         dispatch(fetchMenuCategories({ shopId: props.shopId, orderBy: 'order', orderDirection: 'asc' }));
 
-        socket.on('menu-update', (payload) => {
+        socket.on('menu_update', (payload) => {
             fetchMenuCategories({ shopId: props.shopId, orderBy: 'order', orderDirection: 'asc' })
         });
         socket.emit('menu-connect', { shopId: SHOP_ID });
