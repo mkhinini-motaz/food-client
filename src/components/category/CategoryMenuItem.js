@@ -13,7 +13,7 @@ import { useSelector } from "react-redux";
 import OptionGroupMenuItem from "../product/OptionGroupMenuItem";
 
 export default function CategoryMenuItem(props) {
-    const { category } = props;
+    const { category, hideOptionGroups } = props;
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
 
     const classes = makeStyles({
@@ -29,18 +29,22 @@ export default function CategoryMenuItem(props) {
             backgroundSize: 'cover',
             backgroundPosition: 'center',
             borderRadius: '25px',
+            justifyContent: 'center',
         },
     })();
 
-    const firstOptionGroup = category.products[0]?.option_groups || [];
+    const firstProductOptionGroup = category.products[0]?.option_groups || [];
 
     return (
-        <div key={'category_' + category.id} className={"m-1 px-2 position-relative"} style={{ minWidth: '750px' }}>
+        <div key={'category_' + category.id} className={"m-1 px-2 position-relative "} style={props.style || {}}>
             <div className={classes.media} >
-                <div className={"py-3 px-2"}>
+                <div className={"py-3 px-4"}>
                     {category.products.map(product => <ProductMenuItem key={'menu_product_' + product.id} product={product}/>)}
                     <div>
-                        {firstOptionGroup.map(optionGroup => <OptionGroupMenuItem key={'menu_option_group_' + optionGroup.id}  optionGroup={optionGroup} />)}
+                        {hideOptionGroups ? '' : firstProductOptionGroup.map(optionGroup => optionGroup.options_are_billable ?
+                            '' :
+                            <OptionGroupMenuItem key={'menu_option_group_' + optionGroup.id}  optionGroup={optionGroup} />)
+                        }
                     </div>
                 </div>
             </div>

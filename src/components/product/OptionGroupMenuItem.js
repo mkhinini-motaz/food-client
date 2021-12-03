@@ -9,14 +9,14 @@ export default function OptionGroupMenuItem(props) {
 
     return (
         <div className={'p-2'}>
-            <Typography variant="h3" component="h3" className="color_white font-weight-bold"  >
+            <Typography variant="h2" component="h2" className="color_white font-weight-bold"  >
                 <TranslateField value={optionGroup.name} />
             </Typography>
             <div className={"px-3"}>
-                {optionGroup.options.map((option, index) => <Typography key={'menu_option_' + option.id} variant="h4" component="span" className="color_white font-weight-bold"  >
+                {optionGroup.options.map((option, index) => <Typography key={'menu_option_' + option.id} variant="h3" component="span" className="color_white font-weight-bold"  >
                     <TranslateField value={option.name} />
                     {! optionGroup.options_are_billable ? '' :
-                        <Typography variant="h4" component="span" color="primary" className="font-weight-bold"  >
+                        <Typography variant="h3" component="span" color="primary" className="font-weight-bold"  >
                             {' +'}<MoneyFormatter value={option.price}/>
                         </Typography>
                     }

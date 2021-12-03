@@ -13,13 +13,12 @@ export default function ProductMenuItem(props) {
     return (
         <div key={'product_' + product.id} className={'d-flex my-4 mx-2 ' + flexRowClassName }>
             <div className="d-inline">
-                <Typography variant="h3" component="span" className={"color_white font-weight-bold"} >
+                <Typography variant="h2" component="span" className={"color_white font-weight-bold"} >
                     <TranslateField value={product.name} />
                 </Typography>
             </div>
-            <div> . . . </div>
             <div className="d-inline">
-                <Typography variant="h3" component="span" color="primary" className={"font-weight-bold"} >
+                <Typography variant="h2" component="span" color="primary" className={"font-weight-bold"} >
                     <MoneyFormatter value={product.price} />
                 </Typography>
             </div>
