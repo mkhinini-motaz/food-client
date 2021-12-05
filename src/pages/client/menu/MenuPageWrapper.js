@@ -27,7 +27,7 @@ export default function MenuPageWrapper(props) {
         if (shopMenuDisplayedLang) {
             setLang(shopMenuDisplayedLang)
         }
-    });
+    }, [shopMenuDisplayedLang]);
 
     const categoriesAreLoading = useSelector(state => state.CategoryReducer.categoriesAreLoading);
 
