@@ -22,13 +22,13 @@ console.log({BASE_WS_URL})
     const categoriesAreLoading = useSelector(state => state.CategoryReducer.categoriesAreLoading);
 
     if (categoriesAreLoading) {
-        return <div className={'d-flex align-items-center justify-content-center h-100 w-100'}>
+        return <div className={'d-flex align-items-center justify-content-center h-100 w-100'} style={{ backgroundColor: '#222' }} >
             <Loader size={500} />
         </div>;
     }
 
     return (
-        <div className={"p-5 row w-100 h-100"} >
+        <div className={"p-5 row w-100 h-100"} style={{ backgroundColor: '#222' }} >
             {props.children}
         </div>
     );

@@ -22,7 +22,8 @@ export default function OptionGroupStandaloneMenuItem(props) {
         media: {
             height: '100%',
             padding: '1rem',
-            background: MENU_IMAGE_TINT + ', url(' + BASE_BACKEND_URL + optionGroup.photo + ');',
+            backgroundColor: '#444',
+//            background: MENU_IMAGE_TINT + ', url(' + BASE_BACKEND_URL + optionGroup.photo + ');',
             backgroundSize: 'cover',
             backgroundPosition: 'center',
             borderRadius: '25px',
@@ -33,13 +34,15 @@ export default function OptionGroupStandaloneMenuItem(props) {
     return (
         <div className={"m-1 px-2 position-relative"}  style={props.style || {}}>
             <div className={classes.media} >
-                <div className={classes.name}>
-                    <Typography variant="h3" component="span" className="color_white font-weight-bold"  >
-                        <TranslateField value={optionGroup.name} />
-                    </Typography>
+                <div className={"text-" + selectedLangWriteFrom}>
+                    <div className={classes.name}>
+                        <Typography variant="h2" component="span" className="color_white font-weight-bold"  >
+                            <TranslateField value={optionGroup.name} />
+                        </Typography>
+                    </div>
                 </div>
 
-                <div className={"row px-2 "} >
+                <div className={"row px-2 "} style={{ height: '89%' }} >
                     {optionGroup.options.map((option, index) => <OptionMenuItem key={'menu_option_' + option.id} option={option}/>)}
             </div>
         </div>

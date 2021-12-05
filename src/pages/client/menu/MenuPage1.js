@@ -9,6 +9,8 @@ import MenuPageWrapper from "./MenuPageWrapper";
 
 export default function MenuPage1(props) {
     const dispatch = useDispatch();
+    const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
+    const flexRowClassName      = ' flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse ' : ' ');
 
     const categories = useSelector(state => state.CategoryReducer.categories.data);
 
@@ -25,13 +27,13 @@ export default function MenuPage1(props) {
 
     return (
         <MenuPageWrapper>
-            <div className={"d-flex mt-5 mx-5 mb-3"} >
+            <div className={"d-flex mt-5 mx-5 mb-3 " + flexRowClassName} >
                 {first2Categories.map(category => <CategoryMenuItem key={'menu_page_1_first_categories_' + category.id} category={category} style={{ width: '35%' }} />)}
-                <div style={{ borderRadius: '25px', width: '64%' }}>
+                <div className={"m-1"} style={{ borderRadius: '25px', width: '64%' }}>
                     {! supplementOptionGroup ? '' : <OptionGroupStandaloneMenuItem optionGroup={supplementOptionGroup} style={{ height: '100%' }} />}
                 </div>
             </div>
-            <div className={"d-flex row mb-5 mx-5 w-100"}>
+            <div className={"d-flex row mb-5 mx-5 w-100 " + flexRowClassName}>
                 {! second2Categories[0] ? '' :
                     <CategoryMenuItem key={'menu_page_1_second_categories_' + second2Categories[0]?.id}
                                       category={second2Categories[0] || {}}

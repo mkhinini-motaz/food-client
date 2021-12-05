@@ -11,7 +11,7 @@ export default function ProductMenuItem(props) {
     const flexRowClassName      = ' flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse ' : ' ');
 
     return (
-        <div key={'product_' + product.id} className={'d-flex my-4 mx-2 ' + flexRowClassName }>
+        <div className={'menu_product_container d-flex my-4 mx-2 ' + flexRowClassName }>
             <div className="d-inline">
                 <Typography variant="h2" component="span" className={"color_white font-weight-bold"} >
                     <TranslateField value={product.name} />

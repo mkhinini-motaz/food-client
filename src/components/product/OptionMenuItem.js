@@ -9,9 +9,12 @@ import {
 import { makeStyles, Typography } from "@material-ui/core";
 import TranslateField from "../common/TranslateField";
 import MoneyFormatter from "../common/MoneyFormatter";
+import { useSelector } from "react-redux";
 
 export default function OptionMenuItem(props) {
     const { option } = props;
+    const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
+    const flexRowClassName      = ' flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse ' : ' ');
 
     const classes = makeStyles({
         media: {
@@ -26,18 +29,18 @@ export default function OptionMenuItem(props) {
 
     return (
         <div className={'col-4 text-center my-4 '} >
-            <div className={classes.media}>
+            <div className={classes.media + flexRowClassName}>
                 <div className="">
-                    <Typography variant="h3" component="span" className={"color_white font-weight-bold"} >
+                    <Typography variant="h2" component="span" className={"color_white font-weight-bold"} >
                         <TranslateField value={option.name} />
                     </Typography>
                 </div>
                 {! option.price ? '' :
-                    <div className="">
-                        <Typography variant="h3" component="span" color="primary" className={"font-weight-bold"} >
-                            {' +'}<MoneyFormatter value={option.price} />
-                        </Typography>
-                    </div>
+                    <Typography variant="h2" component="span" color="primary" className={"font-weight-bold d-inline-flex" + flexRowClassName} >
+                        <span>{' + '}</span>
+                        <span>{'  '}</span>
+                        <MoneyFormatter inline value={option.price} />
+                    </Typography>
                 }
             </div>
         </div>

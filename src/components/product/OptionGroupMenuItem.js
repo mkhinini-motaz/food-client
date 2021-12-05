@@ -2,13 +2,15 @@ import React from 'react';
 import TranslateField from "../common/TranslateField";
 import { Typography } from "@material-ui/core";
 import MoneyFormatter from "../common/MoneyFormatter";
+import { useSelector } from "react-redux";
 
 export default function OptionGroupMenuItem(props) {
     const { optionGroup } = props;
     const lastIndex = optionGroup.options.length -1;
+    const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
 
     return (
-        <div className={'p-2'}>
+        <div className={'p-2 text-' + selectedLangWriteFrom}>
             <Typography variant="h2" component="h2" className="color_white font-weight-bold"  >
                 <TranslateField value={optionGroup.name} />
             </Typography>

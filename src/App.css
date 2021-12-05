@@ -83,11 +83,20 @@
     }
 }
 
+
+.main_layout_container .translated_ar,
+.main_layout_container .translated_tnar {
+    font-size: 18px;
+}
+
 .translated_ar, .translated_tnar {
     text-align: right;
     font-family: 'Amiri';
-    font-size: 18px;
-    line-height: 1.5;
+}
+
+.menu_layout_container .translated_tnar,
+.menu_layout_container .translated_ar {
+    margin-left: 0.75rem;
 }
 
 .profile_loyalty_points .translated_ar, .translated_tnar {
