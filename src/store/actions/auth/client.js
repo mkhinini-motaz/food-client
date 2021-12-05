@@ -5,6 +5,7 @@ import { CLIENT_LOGIN_SUCCESS, CLIENT_LOGOUT_SUCCESS, CLIENT_PROFILE_UPDATE_SUCC
 import { clientAccessToken } from '../../../utils';
 import { showSnackbar } from "../snackbar";
 import { setShop } from "../shop";
+import { setLang } from "../i18n";
 
 export function clientLoginSuccess(client) {
     return { type: CLIENT_LOGIN_SUCCESS, payload: client };
@@ -66,7 +67,7 @@ export function attemptClientLogin({ phone, password })  {
     }
 }
 
-export function fetchClientProfile()  {
+export function fetchClientProfile(forMenu = false)  {
     return function(dispatch) {
         dispatch(setClientFetchIsLoading(true));
 
@@ -77,6 +78,9 @@ export function fetchClientProfile()  {
                 dispatch(setClient(client));
                 dispatch(setShop(shopFromClient));
                 dispatch(setClientFetchIsLoading(false));
+                if (forMenu) {
+                    dispatch(setLang(shopFromClient.menu_displayed_lang));
+                }
             })
             .catch(error => {
                 dispatch(setClientFetchIsLoading(false));
