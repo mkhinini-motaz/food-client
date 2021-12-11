@@ -18,18 +18,23 @@ export default function MenuPage1(props) {
         dispatch(fetchMenuCategories({ shopId: props.shopId, orderBy: 'order', orderDirection: 'asc' }));
     }, [dispatch]);
 
+    const tacosCategory = categories.filter((category) => category.id === 3)[0];
     const first2Categories = categories.slice(1, 2);
     const second2Categories = categories.slice(2, 4);
-    const firstTacosProduct = first2Categories[0] && first2Categories[0].products[0];
+    const firstTacosProduct = tacosCategory && tacosCategory.products[0];
     const firstSandwichProduct = second2Categories[0] && second2Categories[0].products[0];
-    const supplementOptionGroup = firstTacosProduct && (firstTacosProduct.option_groups || []).filter(optionGroup => optionGroup.options_are_billable)[0];
-    const sandwichesOptionGroups = firstSandwichProduct?.option_groups.filter(optionGroup => optionGroup.id !== 3) || [];
+    const supplementOptionGroup = firstTacosProduct && (firstTacosProduct.option_groups || []).filter(optionGroup => 8 === optionGroup.id)[0];
+    const sauceOptionGroup = firstSandwichProduct?.option_groups.filter(optionGroup => 4 === optionGroup.id)[0];
+
+    if (tacosCategory) {
+        tacosCategory.products[0].option_groups = tacosCategory.products[0].option_groups.filter(optionGroup => 4 !== optionGroup.id);
+    }
 
     return (
         <MenuPageWrapper>
             <div className={"d-flex mt-5 mx-5 mb-3 w-100 " + flexRowClassName} >
-                {first2Categories.map(category => <CategoryMenuItem key={'menu_page_1_first_categories_' + category.id} category={category} style={{ width: '35%' }} />)}
-                <div className={"m-1"} style={{ borderRadius: '25px', width: '64%' }}>
+                {! tacosCategory ? '' : <CategoryMenuItem key={'menu_page_1_first_categories_' + tacosCategory.id} category={tacosCategory} style={{ width: '40%' }} />}
+                <div className={"m-1"} style={{ borderRadius: '25px', width: '59%' }}>
                     {! supplementOptionGroup ? '' : <OptionGroupStandaloneMenuItem optionGroup={supplementOptionGroup} style={{ height: '100%' }} />}
                 </div>
             </div>
@@ -37,22 +42,19 @@ export default function MenuPage1(props) {
                 {! second2Categories[0] ? '' :
                     <CategoryMenuItem key={'menu_page_1_second_categories_' + second2Categories[0]?.id}
                                       category={second2Categories[0] || {}}
-                                      style={{ width: '25%' }}
+                                      style={{ width: '30%' }}
                                       hideOptionGroups
                     />
                 }
 
-                <div className={"d-flex flex-column justify-content-between"} style={{ width: '49%' }} >
-                    {sandwichesOptionGroups.map(optionGroup => optionGroup.options_are_billable ?
-                        '' :
-                        <OptionGroupStandaloneMenuItem key={'menu_page1_option_group_' + optionGroup?.id}  optionGroup={optionGroup || {}} />)
-                    }
+                <div className={"d-flex flex-column justify-content-between h-100"} style={{ width: '39%' }} >
+                    {! sauceOptionGroup ? '' : <OptionGroupStandaloneMenuItem key={'menu_page1_option_group_' + sauceOptionGroup?.id}  optionGroup={sauceOptionGroup || {}} />}
                 </div>
 
                 {! second2Categories[1] ? '' :
                     <CategoryMenuItem key={'menu_page_1_second_categories_' + second2Categories[1]?.id}
                                       category={second2Categories[1] || {}}
-                                      style={{ width: '25%' }}
+                                      style={{ width: '30%' }}
                                       hideOptionGroups
                     />
                 }

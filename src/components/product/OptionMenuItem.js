@@ -18,6 +18,9 @@ export default function OptionMenuItem(props) {
 
     const classes = makeStyles({
         media: {
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
             height: '100%',
             background: OPTION_MENU_IMAGE_TINT + ', url(' + BASE_BACKEND_URL + option.photo + ');',
             backgroundSize: 'cover',
@@ -30,18 +33,20 @@ export default function OptionMenuItem(props) {
     return (
         <div className={'col-4 text-center my-4 '} >
             <div className={classes.media + flexRowClassName}>
-                <div className="">
-                    <Typography variant="h2" component="span" className={"color_white font-weight-bold"} >
-                        <TranslateField value={option.name} />
-                    </Typography>
+                <div>
+                    <div className="">
+                        <Typography variant="h2" component="span" className={"color_white font-weight-bold font_size_4_5rem"} >
+                            <TranslateField value={option.name} />
+                        </Typography>
+                    </div>
+                    {! option.price ? '' :
+                        <Typography variant="h2" component="span" color="primary" className={" font-weight-bold d-inline-flex" + flexRowClassName} >
+                            <span>{' + '}</span>
+                            <span>{'  '}</span>
+                            <MoneyFormatter inline value={option.price} />
+                        </Typography>
+                    }
                 </div>
-                {! option.price ? '' :
-                    <Typography variant="h2" component="span" color="primary" className={"font-weight-bold d-inline-flex" + flexRowClassName} >
-                        <span>{' + '}</span>
-                        <span>{'  '}</span>
-                        <MoneyFormatter inline value={option.price} />
-                    </Typography>
-                }
             </div>
         </div>
     );

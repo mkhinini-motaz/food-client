@@ -19,17 +19,19 @@ export default function CategoryMenuItem(props) {
     const classes = makeStyles({
         name: {
             backgroundColor: COLOR_PRIMARY,
-            borderRadius: selectedLangWriteFrom === 'right' ? '0 25px 0 25px' : '25px 0 25px 0',
+            borderRadius: selectedLangWriteFrom === 'right' ? '0 15px 0 15px' : '15px 0 15px 0',
+            textAlign: 'center',
+            display: 'inline-block',
+            padding: '1rem',
+            margin: '-1rem',
         },
         media: {
-            display: 'flex',
-            alignItems: 'center',
             height: '100%',
             background: MENU_IMAGE_TINT + ', url(' + BASE_BACKEND_URL + category.photo + ');',
             backgroundSize: 'cover',
             backgroundPosition: 'center',
             borderRadius: '25px',
-            justifyContent: 'center',
+            padding: '1rem',
         },
     })();
 
@@ -38,8 +40,17 @@ export default function CategoryMenuItem(props) {
     return (
         <div key={'category_' + category.id} className={"m-1 px-2 position-relative "} style={props.style || {}}>
             <div className={classes.media} >
-                <div className={"py-3 px-4"}>
-                    {category.products.map(product => <ProductMenuItem key={'menu_product_' + product.id} product={product}/>)}
+                <div className={"text-" + selectedLangWriteFrom}>
+                    <div className={classes.name}>
+                        <Typography variant="h1" component="span" className="color_white font-weight-bold"  >
+                            <TranslateField value={category.name} />
+                        </Typography>
+                    </div>
+                </div>
+                <div className={" d-flex flex-column align-items-center justify-content-between py-3 px-4"} style={{ height: '87%' }}>
+                    {category.products.map(product =>
+                        <ProductMenuItem key={'menu_product_' + product.id} product={product} />
+                    )}
                     <div>
                         {hideOptionGroups ? '' : firstProductOptionGroup.map(optionGroup => optionGroup.options_are_billable ?
                             '' :

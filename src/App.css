@@ -99,7 +99,8 @@
     margin-left: 0.75rem;
 }
 
-.profile_loyalty_points .translated_ar, .translated_tnar {
+.profile_loyalty_points .translated_ar,
+.profile_loyalty_points .translated_tnar {
     line-height: 1.8;
 }
 
@@ -264,6 +265,13 @@
 
 .direction_rtl {
     direction: rtl;
+}
+
+.font_size_5rem {
+    font-size: 5rem !important;
+}
+.font_size_4_5rem {
+    font-size: 4.5rem !important;
 }
 
 @media (max-width: 767.98px) {

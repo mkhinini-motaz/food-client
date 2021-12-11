@@ -3,7 +3,6 @@ import { CardActionArea, makeStyles, Typography } from "@material-ui/core";
 import TranslateField from "../../components/common/TranslateField";
 import MoneyFormatter from "../../components/common/MoneyFormatter";
 import { useSelector } from "react-redux";
-import { BASE_BACKEND_URL, BOX_SHADOW_CSS_RULE, IMAGE_WITH_TEXT_TINT } from "../../constants";
 
 export default function ProductMenuItem(props) {
     const { product } = props;
@@ -11,14 +10,14 @@ export default function ProductMenuItem(props) {
     const flexRowClassName      = ' flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse ' : ' ');
 
     return (
-        <div className={'menu_product_container d-flex my-4 mx-2 ' + flexRowClassName }>
+        <div className={'menu_product_container w-100 d-flex justify-content-between mx-2 ' + flexRowClassName }>
             <div className="d-inline">
-                <Typography variant="h2" component="span" className={"color_white font-weight-bold"} >
+                <Typography variant="h1" component="span" className={"color_white font-weight-bold"} >
                     <TranslateField value={product.name} />
                 </Typography>
             </div>
             <div className="d-inline">
-                <Typography variant="h2" component="span" color="primary" className={"font-weight-bold"} >
+                <Typography variant="h1" component="span" color="primary" className={"font-weight-bold"} >
                     <MoneyFormatter value={product.price} />
                 </Typography>
             </div>

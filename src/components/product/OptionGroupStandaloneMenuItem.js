@@ -8,7 +8,7 @@ import OptionMenuItem from "./OptionMenuItem";
 export default function OptionGroupStandaloneMenuItem(props) {
     const { optionGroup } = props;
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
-    const lastIndex = optionGroup.options.length -1;
+    const lastIndex = optionGroup.options.length - 1;
 
     const classes = makeStyles({
         name: {
@@ -32,11 +32,11 @@ export default function OptionGroupStandaloneMenuItem(props) {
     })();
 
     return (
-        <div className={"m-1 px-2 position-relative"}  style={props.style || {}}>
+        <div className={"m-1 px-2 position-relative h-100"}  style={props.style || {}}>
             <div className={classes.media} >
                 <div className={"text-" + selectedLangWriteFrom}>
                     <div className={classes.name}>
-                        <Typography variant="h2" component="span" className="color_white font-weight-bold"  >
+                        <Typography variant="h1" component="span" className="color_white font-weight-bold "  >
                             <TranslateField value={optionGroup.name} />
                         </Typography>
                     </div>
@@ -44,8 +44,8 @@ export default function OptionGroupStandaloneMenuItem(props) {
 
                 <div className={"row px-2 "} style={{ height: '89%' }} >
                     {optionGroup.options.map((option, index) => <OptionMenuItem key={'menu_option_' + option.id} option={option}/>)}
+                </div>
             </div>
-        </div>
         </div>
     );
 };
