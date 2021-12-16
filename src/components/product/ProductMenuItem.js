@@ -5,22 +5,33 @@ import MoneyFormatter from "../../components/common/MoneyFormatter";
 import { useSelector } from "react-redux";
 
 export default function ProductMenuItem(props) {
-    const { product } = props;
+    const { product, withDescription } = props;
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
     const flexRowClassName      = ' flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse ' : ' ');
 
     return (
-        <div className={'menu_product_container w-100 d-flex justify-content-between mx-2 ' + flexRowClassName }>
-            <div className="d-inline">
-                <Typography variant="h1" component="span" className={"color_white font-weight-bold"} >
-                    <TranslateField value={product.name} />
-                </Typography>
+        <div className={' w-100 '}>
+            <div className={'menu_product_container d-flex justify-content-between mx-2 ' + flexRowClassName }>
+                <div className="d-inline">
+                    <Typography variant="h1" component="span" className={"color_white font-weight-bold"} >
+                        <TranslateField value={product.name} />
+                    </Typography>
+                </div>
+                <div className="d-inline">
+                    <Typography variant="h1" component="span" color="primary" className={"font-weight-bold"} >
+                        <MoneyFormatter value={product.price} />
+                    </Typography>
+                </div>
             </div>
-            <div className="d-inline">
-                <Typography variant="h1" component="span" color="primary" className={"font-weight-bold"} >
-                    <MoneyFormatter value={product.price} />
-                </Typography>
-            </div>
+
+
+            {! withDescription ? '' :
+                <div className={'px-3 text-' + selectedLangWriteFrom}>
+                    <Typography variant="h3" component="span" className={"color_white font-weight-bold"} >
+                        <TranslateField value={product.description} />
+                    </Typography>
+                </div>
+            }
         </div>
     )
 };

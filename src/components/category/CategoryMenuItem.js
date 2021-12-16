@@ -13,7 +13,7 @@ import { useSelector } from "react-redux";
 import OptionGroupMenuItem from "../product/OptionGroupMenuItem";
 
 export default function CategoryMenuItem(props) {
-    const { category, hideOptionGroups } = props;
+    const { category, hideOptionGroups, withDescription } = props;
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
 
     const classes = makeStyles({
@@ -49,7 +49,7 @@ export default function CategoryMenuItem(props) {
                 </div>
                 <div className={" d-flex flex-column align-items-center justify-content-between py-3 px-4"} style={{ height: '87%' }}>
                     {category.products.map(product =>
-                        <ProductMenuItem key={'menu_product_' + product.id} product={product} />
+                        <ProductMenuItem key={'menu_product_' + product.id} product={product} withDescription={withDescription} />
                     )}
                     <div>
                         {hideOptionGroups ? '' : firstProductOptionGroup.map(optionGroup => optionGroup.options_are_billable ?
