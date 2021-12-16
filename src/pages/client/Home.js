@@ -36,9 +36,7 @@ render = "no data"; // TODO: implement
             <div className={'mb-2 p-3 text-justify bg_soft_black'} style={{ boxShadow: BOX_SHADOW_CSS_RULE }}>
                 <Slide direction="left" in={true} timeout={TRANSITION_DURATION} mountOnEnter unmountOnExit>
                     <div className="mb-2 d-flex justify-content-center">
-                        <Typography className="d-flex align-items-center text-right" variant="h3" component="h1" color="primary" >
-                            Ghostchef
-                        </Typography>
+                        <img width="350px" height="100px" src="/img/white.png" alt="logo"/>
                     </div>
                 </Slide>
                 <Slide direction="right" in={true} timeout={TRANSITION_DURATION} mountOnEnter unmountOnExit>
