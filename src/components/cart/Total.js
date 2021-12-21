@@ -41,18 +41,9 @@ export default function Total(props) {
             <div className={props.className + ' bg-white my-2 p-3 border_radius_15'} style={{ boxShadow: BOX_SHADOW_CSS_RULE }}>
                 <Typography
                     component="span"
-                    variant="body1"
-                    color="textPrimary"
-                    className={'d-flex ' + flexRowClassName}
-                >
-                    <Translate value="form:total:label" />
-                </Typography>
-
-                <Typography
-                    component="span"
                     variant="body2"
                     color="textPrimary"
-                    className={'d-flex ' + flexRowClassName}
+                    className={'d-flex align-items-center  ' + flexRowClassName}
                 >
                     <MoneyFormatter value={totalProducts} />
                 </Typography>
@@ -74,7 +65,7 @@ export default function Total(props) {
                         variant="body2"
                         color="textSecondary"
                         style={{ color: COLOR_PRIMARY }}
-                        className={'d-flex ' + flexRowClassName}
+                        className={'d-flex align-items-center  ' + flexRowClassName}
                     >
                         - <MoneyFormatter value={(promoCode ? promoCode.reduction_amount : 0)} />
                         <span className="mx-2"></span>
@@ -86,9 +77,11 @@ export default function Total(props) {
                     component="span"
                     variant="body2"
                     color="textPrimary"
-                    className={'d-flex ' + flexRowClassName}
+                    className={'d-flex align-items-center  ' + flexRowClassName}
                 >
                     <MoneyFormatter value={total} />
+                    <span className="mx-2"></span>
+                    <Translate value="form:total:label" />
                 </Typography>
             </div>
         </Collapse>
