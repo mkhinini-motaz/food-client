@@ -13,10 +13,10 @@ export default function MenuPage2(props) {
         <MenuPageWrapper>
             <div className={'row w-100 p-5 '}>
                 <div className={"py-3 col-6 d-flex flex-column justify-content-around "}>
-                    {first2Categories.map((category, index) => <CategoryMenuItem key={'menu_page_2_first_categories_' + category.id} category={category} withDescription={index === 0} />)}
+                    {first2Categories.map((category, index) => <CategoryMenuItem key={'menu_page_2_first_categories_' + category.id} category={category} />)}
                 </div>
                 <div className={"py-3 col-6 d-flex flex-column justify-content-around "}>
-                    {second2Categories.map(category => <CategoryMenuItem key={'menu_page_2_second_categories_' + category.id} category={category} withDescription />)}
+                    {second2Categories.map(category => <CategoryMenuItem key={'menu_page_2_second_categories_' + category.id} category={category} />)}
                 </div>
             </div>
         </MenuPageWrapper>
