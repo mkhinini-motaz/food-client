@@ -8,15 +8,15 @@
       "type": "image/x-icon"
     },
     {
-      "src": "/img/ghost.png",
+      "src": "/img/ghost.svg",
       "sizes": "192x192",
-      "type": "image/jpg",
+      "type": "image/svg",
       "purpose": "any"
     },
     {
-      "src": "/img/ghost.png",
+      "src": "/img/ghost.svg",
       "sizes": "512x512",
-      "type": "image/png",
+      "type": "image/svg",
       "purpose": "any"
     }
   ],

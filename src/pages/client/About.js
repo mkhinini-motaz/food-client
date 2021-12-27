@@ -16,7 +16,7 @@ export default function About(props) {
             <div className={'row p-3 mx-2 bg-white border_radius_15'} style={{ boxShadow: BOX_SHADOW_CSS_RULE }}>
                 <div className='col-12 text-justify position-relative' >
                     <div className="mb-2 d-flex justify-content-center">
-                        <img width="350px" height="100px" src="/img/ghost.png" alt="logo"/>
+                        <img width="350px" height="100px" src="/img/ghost.svg" alt="logo"/>
                     </div>
                     <Typography component="p" variant="body1" color="textPrimary" className={paragraphClassName} >
                         <Translate value="about:page_content:1" />

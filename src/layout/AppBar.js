@@ -81,7 +81,7 @@ export default function AppBar(props) {
 
 			{logoutButton}
 
-			<MenuItem className="menu-item">
+			<MenuItem className="menu-item" style={{ minWidth: '55px' }}>
 				<Tooltip title={<Translate value="common:cart" />} >
 					<IconButton aria-label="cart" component={Link} to="/cart">
 						<ShoppingCart />
@@ -91,7 +91,7 @@ export default function AppBar(props) {
 							<Badge
 								badgeContent={props.cartCount}
 								color="secondary"
-								style={{ left: "3px" }}
+								style={{ left: "5px" }}
 							/>
 						)}
 					</IconButton>

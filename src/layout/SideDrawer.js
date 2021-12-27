@@ -72,7 +72,7 @@ export default function SideDrawer(props) {
 		>
 			<div className="p-1 text-center MuiPaper-elevation4 MuiToolbar-regular" style={{ backgroundColor: COLOR_PRIMARY }}>
 				<Link to="/">
-					<img width="100%" height="60px" src="/img/ghost.png" alt="logo" />
+					<img width="100%" height="60px" src="/img/ghost.svg" alt="logo" />
 				</Link>
 			</div>
 			<Divider />
