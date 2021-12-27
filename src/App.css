@@ -91,7 +91,8 @@
 
 .translated_ar, .translated_tnar {
     text-align: right;
-    font-family: 'Amiri';
+    font-family: 'NotoSabsArabic';
+    font-weight: bold;
 }
 
 .menu_layout_container .translated_tnar,
