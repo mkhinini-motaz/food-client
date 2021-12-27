@@ -53,20 +53,15 @@ export default function PromoCode(props) {
             >
                 <div className="col-12" >
                     <div className="mx-3 my-2 p-2 border_radius_30 " style={{ backgroundColor: "rgb(22, 158, 31, 0.8)" }} >
-                        <div className={'d-flex ' + flexRowClassName + ' ' + textAlignClassName}>
-                            <div className="w_15 mx-1 text-center">
-                                <img width="100px" height="60px" src="/img/ghost.png" alt="logo"/>
-                            </div>
-                            <div className="w_85 px-1">
-                                <Typography variant="body1" color="textSecondary" component="span">
-                                    <Translate value="cart:promo_code:free_delivery" />
-                                </Typography>
-                                <div className="text-center" style={iconStyle}>
-                                    <Typography variant="h6" component="h4" color="primary">
-                                        ghostchef
-                                    </Typography>
-                                </div>
-                            </div>
+                        <div className="text-center">
+                            <Typography variant="body1" color="textSecondary" component="span" className="text-center">
+                                <Translate value="cart:promo_code:free_delivery" />
+                            </Typography>
+                        </div>
+                        <div className="text-center" style={iconStyle}>
+                            <Typography variant="h6" component="h4" color="primary">
+                                ghostchef
+                            </Typography>
                         </div>
                     </div>
                 </div>
