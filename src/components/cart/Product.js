@@ -75,6 +75,8 @@ export default function Product(props) {
                     className={'d-inline mx-1 text-' + selectedLangWriteFrom + flexRowClassName}
                     primary={
                         <span className={'d-flex align-items-center ' + flexRowClassName}>
+                            <TranslateField value={product.category.name} />
+                            <span className={'mx-1'}> - </span>
                             <TranslateField value={product.name} />
                             <span className="mx-1"></span>
                             <MoneyFormatter value={product.price} />
@@ -106,9 +108,11 @@ export default function Product(props) {
     );
 }
 
+// TODO: use classes instead
 function productInfoForCartItem(product, productCartInfo) {
     return {
         id: product.id,
+        category: product.category,
         id_in_cart: productCartInfo.id_in_cart,
         name: product.name,
         type: product.type,

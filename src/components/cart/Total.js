@@ -41,7 +41,7 @@ export default function Total(props) {
             <div className={props.className + ' bg-white my-2 p-3 border_radius_15'} style={{ boxShadow: BOX_SHADOW_CSS_RULE }}>
                 <Typography
                     component="span"
-                    variant="body2"
+                    variant="body1"
                     color="textPrimary"
                     className={'d-flex align-items-center  ' + flexRowClassName}
                 >
@@ -50,7 +50,7 @@ export default function Total(props) {
 
                 <Typography
                     component="span"
-                    variant="body2"
+                    variant="body1"
                     color="textPrimary"
                     className={'d-flex align-items-center ' + flexRowClassName}
                 >
@@ -62,12 +62,13 @@ export default function Total(props) {
                 {! promoCode ? '' :
                     <Typography
                         component="span"
-                        variant="body2"
+                        variant="body1"
                         color="textSecondary"
                         style={{ color: COLOR_PRIMARY }}
                         className={'d-flex align-items-center  ' + flexRowClassName}
                     >
-                        - <MoneyFormatter value={(promoCode ? promoCode.reduction_amount : 0)} />
+                        <span className="mx-1">-</span>
+                        <MoneyFormatter value={(promoCode ? promoCode.reduction_amount : 0)} />
                         <span className="mx-2"></span>
                         <Translate value="cart:promo_code:label" />
                     </Typography>
@@ -75,7 +76,7 @@ export default function Total(props) {
 
                 <Typography
                     component="span"
-                    variant="body2"
+                    variant="body1"
                     color="textPrimary"
                     className={'d-flex align-items-center  ' + flexRowClassName}
                 >
