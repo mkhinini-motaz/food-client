@@ -18,13 +18,14 @@ export default function MenuPage1(props) {
         dispatch(fetchMenuCategories({ shopId: props.shopId, orderBy: 'order', orderDirection: 'asc' }));
     }, [dispatch]);
 
-    const tacosCategory = categories.filter((category) => category.id === 3)[0];
+    const tacosCategory = categories.filter((category) => category.name.fr === 'Tacos')[0];
     const first2Categories = categories.slice(1, 2);
-    const second2Categories = categories.slice(2, 4);
+    const second2Categories = categories.slice(2, 3);
     const firstTacosProduct = tacosCategory && tacosCategory.products[0];
     const firstSandwichProduct = second2Categories[0] && second2Categories[0].products[0];
-    const supplementOptionGroup = firstTacosProduct && (firstTacosProduct.option_groups || []).filter(optionGroup => 8 === optionGroup.id)[0];
-    const sauceOptionGroup = firstSandwichProduct?.option_groups.filter(optionGroup => 4 === optionGroup.id)[0];
+console.log('firstSandwichProduct : ', firstSandwichProduct)
+    const supplementOptionGroup = firstTacosProduct && (firstTacosProduct.option_groups || []).filter(optionGroup => optionGroup.name.fr === 'Supplément')[0];
+    const sauceOptionGroup = firstSandwichProduct?.option_groups.filter(optionGroup => optionGroup.name.fr === 'Sauce')[0];
 
     if (tacosCategory) {
         tacosCategory.products[0].option_groups = tacosCategory.products[0].option_groups.filter(optionGroup => 4 !== optionGroup.id);
@@ -42,22 +43,14 @@ export default function MenuPage1(props) {
                 {! second2Categories[0] ? '' :
                     <CategoryMenuItem key={'menu_page_1_second_categories_' + second2Categories[0]?.id}
                                       category={second2Categories[0] || {}}
-                                      style={{ width: '30%' }}
+                                      style={{ width: '40%' }}
                                       hideOptionGroups
                     />
                 }
 
-                <div className={"d-flex flex-column justify-content-between h-100"} style={{ width: '39%' }} >
+                <div className={"d-flex flex-column justify-content-between h-100"} style={{ width: '59%' }} >
                     {! sauceOptionGroup ? '' : <OptionGroupStandaloneMenuItem key={'menu_page1_option_group_' + sauceOptionGroup?.id}  optionGroup={sauceOptionGroup || {}} />}
                 </div>
-
-                {! second2Categories[1] ? '' :
-                    <CategoryMenuItem key={'menu_page_1_second_categories_' + second2Categories[1]?.id}
-                                      category={second2Categories[1] || {}}
-                                      style={{ width: '30%' }}
-                                      hideOptionGroups
-                    />
-                }
             </div>
         </MenuPageWrapper>
     );

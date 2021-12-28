@@ -6,8 +6,8 @@ import MenuPageWrapper from "./MenuPageWrapper";
 export default function MenuPage2(props) {
     const categories             = useSelector(state => state.CategoryReducer.categories.data);
 
-    const first2Categories  = [...categories.slice(0, 1), ...categories.slice(6, 7)];
-    const second2Categories = categories.slice(4, 6);
+    const first2Categories  = [...categories.slice(0, 1), ...categories.slice(5, 6)];
+    const second2Categories = categories.slice(3, 5);
 
     return (
         <MenuPageWrapper>

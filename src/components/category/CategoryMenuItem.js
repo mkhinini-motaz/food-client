@@ -35,7 +35,7 @@ export default function CategoryMenuItem(props) {
         },
     })();
 
-    const firstProductOptionGroup = category.products[0]?.option_groups || [];
+    const firstProductOptionGroups = category.products[1]?.option_groups || [];
 
     return (
         <div key={'category_' + category.id} className={"m-1 px-2 position-relative "} style={props.style || {}}>
@@ -52,7 +52,7 @@ export default function CategoryMenuItem(props) {
                         <ProductMenuItem key={'menu_product_' + product.id} product={product} withDescription={withDescription} />
                     )}
                     <div>
-                        {hideOptionGroups ? '' : firstProductOptionGroup.map(optionGroup => optionGroup.options_are_billable ?
+                        {hideOptionGroups ? '' : firstProductOptionGroups.map(optionGroup => optionGroup.options_are_billable ?
                             '' :
                             <OptionGroupMenuItem key={'menu_option_group_' + optionGroup.id}  optionGroup={optionGroup} />)
                         }
