@@ -6,6 +6,7 @@ import Loader from "../../../components/common/Loader";
 import OptionGroupStandaloneMenuItem from "../../../components/product/OptionGroupStandaloneMenuItem";
 import OptionGroupMenuItem from "../../../components/product/OptionGroupMenuItem";
 import MenuPageWrapper from "./MenuPageWrapper";
+import { Link } from "react-router-dom";
 
 export default function MenuPage1(props) {
     const dispatch = useDispatch();
@@ -32,7 +33,10 @@ console.log('firstSandwichProduct : ', firstSandwichProduct)
     }
 
     return (
-        <MenuPageWrapper>
+        <div className="bg-white d-flex h-100 align-items-center">
+            <img width="100%" height="100%" src="/img/ghost.svg" alt="logo" />
+
+            {/*
             <div className={"d-flex mt-5 mx-5 mb-3 w-100 " + flexRowClassName} >
                 {! tacosCategory ? '' : <CategoryMenuItem key={'menu_page_1_first_categories_' + tacosCategory.id} category={tacosCategory} style={{ width: '40%' }} />}
                 <div className={"m-1"} style={{ borderRadius: '25px', width: '59%' }}>
@@ -52,7 +56,8 @@ console.log('firstSandwichProduct : ', firstSandwichProduct)
                     {! sauceOptionGroup ? '' : <OptionGroupStandaloneMenuItem key={'menu_page1_option_group_' + sauceOptionGroup?.id}  optionGroup={sauceOptionGroup || {}} />}
                 </div>
             </div>
-        </MenuPageWrapper>
+    */}
+        </div>
     );
-};
+    };
 
