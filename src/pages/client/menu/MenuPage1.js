@@ -33,14 +33,11 @@ console.log('firstSandwichProduct : ', firstSandwichProduct)
     }
 
     return (
-        <div className="bg-white d-flex h-100 align-items-center">
-            <img width="100%" height="100%" src="/img/ghost.svg" alt="logo" />
-
-            {/*
+        <MenuPageWrapper>
             <div className={"d-flex mt-5 mx-5 mb-3 w-100 " + flexRowClassName} >
-                {! tacosCategory ? '' : <CategoryMenuItem key={'menu_page_1_first_categories_' + tacosCategory.id} category={tacosCategory} style={{ width: '40%' }} />}
+                {! tacosCategory ? '' : <CategoryMenuItem key={'menu_page_1_first_categories_' + tacosCategory.id} category={tacosCategory} style={{ width: '40%' }} hideOptionGroups />}
                 <div className={"m-1"} style={{ borderRadius: '25px', width: '59%' }}>
-                    {! supplementOptionGroup ? '' : <OptionGroupStandaloneMenuItem optionGroup={supplementOptionGroup} style={{ height: '100%' }} />}
+                    {! sauceOptionGroup ? '' : <OptionGroupStandaloneMenuItem key={'menu_page1_option_group_' + sauceOptionGroup?.id}  optionGroup={sauceOptionGroup || {}} />}
                 </div>
             </div>
             <div className={"d-flex row mb-5 mx-5 w-100 " + flexRowClassName}>
@@ -53,11 +50,14 @@ console.log('firstSandwichProduct : ', firstSandwichProduct)
                 }
 
                 <div className={"d-flex flex-column justify-content-between h-100"} style={{ width: '59%' }} >
-                    {! sauceOptionGroup ? '' : <OptionGroupStandaloneMenuItem key={'menu_page1_option_group_' + sauceOptionGroup?.id}  optionGroup={sauceOptionGroup || {}} />}
+                    <img width="100%" height="100%" src="/img/white.svg" alt="logo" />
+
+                    {/*
+                    {! supplementOptionGroup ? '' : <OptionGroupStandaloneMenuItem optionGroup={supplementOptionGroup} style={{ height: '100%' }} />}
+*/}
                 </div>
             </div>
-    */}
-        </div>
+        </MenuPageWrapper>
     );
     };
 
