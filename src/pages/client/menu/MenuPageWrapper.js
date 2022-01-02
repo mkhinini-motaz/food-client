@@ -8,6 +8,11 @@ import Loader from "../../../components/common/Loader";
 export default function MenuPageWrapper(props) {
     const dispatch = useDispatch();
 
+    useEffect(() => {
+        const timeoutId = setTimeout(() => window.location.reload(), 5 * 60 * 1000);
+        return () => clearTimeout(timeoutId);
+    }, []);
+
     const socket = io(BASE_WS_URL, { transports : ['websocket'] });
     useEffect(() => {
         dispatch(fetchMenuCategories({ shopId: props.shopId, orderBy: 'order', orderDirection: 'asc' }));
