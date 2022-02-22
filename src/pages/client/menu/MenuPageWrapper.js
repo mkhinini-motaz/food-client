@@ -37,7 +37,7 @@ export default function MenuPageWrapper(props) {
     }
 
     return (
-        <div className={"p-5 row w-100 h-100"} style={{ backgroundColor: '#eee' }} >
+        <div className={"p-5 row w-100 h-100"} style={{ backgroundColor: '#222' }} >
             {props.children}
         </div>
     );
