@@ -278,3 +278,30 @@
         padding-right: 0;
     }
 }
+
+.blink_slow {
+    transition: opacity 7s;
+    animation: blinker 10s linear infinite;
+}
+
+.blink {
+    transition: opacity 6s;
+    animation: blinker 6s linear infinite;
+}
+
+.blink_fast {
+    transition: opacity 2s;
+    animation: blinker 2s linear infinite;
+}
+
+.blink_faster {
+    transition: opacity 1s;
+    animation: blinker 1s linear infinite;
+}
+
+@keyframes blinker {
+    50% {
+        opacity: 0;
+    }
+}
+

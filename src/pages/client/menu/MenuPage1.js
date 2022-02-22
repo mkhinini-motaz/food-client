@@ -7,6 +7,7 @@ import OptionGroupStandaloneMenuItem from "../../../components/product/OptionGro
 import OptionGroupMenuItem from "../../../components/product/OptionGroupMenuItem";
 import MenuPageWrapper from "./MenuPageWrapper";
 import { Link } from "react-router-dom";
+import Logo from "../../../components/common/Logo";
 
 export default function MenuPage1(props) {
     const dispatch = useDispatch();
@@ -50,7 +51,7 @@ console.log('firstSandwichProduct : ', firstSandwichProduct)
                 }
 
                 <div className={"d-flex flex-column justify-content-between h-100"} style={{ width: '59%' }} >
-                    <img width="100%" height="100%" src="/img/white.svg" alt="logo" />
+                    <Logo />
 
                     {/*
                     {! supplementOptionGroup ? '' : <OptionGroupStandaloneMenuItem optionGroup={supplementOptionGroup} style={{ height: '100%' }} />}
