@@ -111,7 +111,7 @@ export default function Option(props) {
                     </div>
                 }
 
-                <Typography className={classes.title} variant="h6" component="h4">
+                <Typography className={classes.title} variant="h4" component="h4">
                     <TranslateField value={props.option.name} />
                 </Typography>
                 <div className={classes.checkboxContainer + checkboxContainerClassName}>

@@ -60,6 +60,8 @@ export default function ProductCreateDialog(props) {
             <DialogTitle className="pb-0">
                 <div className={textAlign + flexRowClassName + " d-flex align-items-center justify-content-between"}>
                     <Typography className={flexRowClassName + " d-flex align-items-center"} variant="h5" component="span" color="primary" >
+                        <TranslateField value={product.category?.name} />
+                        <span className={'mx-2'}>-</span>
                         <TranslateField value={product.name} />
                     </Typography>
                     <span className="pt-1 px-2 text-center color_white" style={{ backgroundColor: COLOR_PRIMARY, borderRadius: 50, }} >

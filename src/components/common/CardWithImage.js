@@ -16,7 +16,7 @@ export default function CardWithImage(props) {
             borderRadius: '15px',
         },
         media: {
-            height: '59%',
+            height: '100%',
             background: IMAGE_WITH_TEXT_TINT + ', url(' + props.image + ');',
             backgroundSize: 'cover',
             backgroundPosition: 'center',
@@ -28,14 +28,11 @@ export default function CardWithImage(props) {
             width: '90%',
             marginLeft: '5%',
             textAlign: 'center',
-            bottom: '45%',
+            top: '35%',
             left: 0,
         },
         cardActionArea: {
-            height: 280,
-        },
-        content: {
-            height: '37%',
+            height: 150,
         },
     })();
     const [ isShown, setIsShown ] = React.useState(false);
@@ -49,10 +46,10 @@ export default function CardWithImage(props) {
                     onClick={props.onClick}
                     disabled={props.disabled}
                 >
-                    <div className={classes.media + ' mx-2'} />
+                    <div className={classes.media + ' mx-2 mt-2'} />
 
                     <CardContent className={classes.content}>
-                        <Typography className={classes.title} gutterBottom variant="h5" component="h2">
+                        <Typography className={classes.title} gutterBottom variant="h4" component="h2">
                             {props.title}
                         </Typography>
 

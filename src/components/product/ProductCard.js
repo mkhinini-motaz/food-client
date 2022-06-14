@@ -98,9 +98,6 @@ export default function ProductCard(props) {
             {! product.added_loyalty_points ? '' :
                 <div className={classes.loyaltyPoints}><span>+ {product.added_loyalty_points}</span></div>
             }
-            <Typography variant="body1" color="textSecondary" component="p">
-                <TranslateField value={product.description} />
-            </Typography>
         </CardWithImage>
     );
 }

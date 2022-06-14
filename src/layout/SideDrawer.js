@@ -70,7 +70,7 @@ export default function SideDrawer(props) {
 			onKeyDown={() => dispatch(closeSideDrawer())}
 			className="side_drawer"
 		>
-			<div className="p-1 text-center MuiPaper-elevation4 MuiToolbar-regular" style={{ backgroundColor: COLOR_PRIMARY }}>
+			<div className="p-1 text-center MuiPaper-elevation4 MuiToolbar-regular" style={{ backgroundColor: COLOR_PRIMARY + '77' }}>
 				<Link to="/">
 					<img width="100%" height="60px" src="/img/ghost.svg" alt="logo" />
 				</Link>
