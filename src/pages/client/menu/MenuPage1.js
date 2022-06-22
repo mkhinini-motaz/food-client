@@ -21,8 +21,8 @@ export default function MenuPage1(props) {
     }, [dispatch]);
 
     const tacosCategory = categories.filter((category) => category.name.fr === 'Tacos')[0];
-    const first2Categories = categories.slice(1, 2);
-    const second2Categories = categories.slice(2, 3);
+    const first2Categories = categories.slice(0, 1);
+    const second2Categories = categories.slice(1, 2);
     const firstTacosProduct = tacosCategory && tacosCategory.products[0];
     const firstSandwichProduct = second2Categories[0] && second2Categories[0].products[0];
 console.log('firstSandwichProduct : ', firstSandwichProduct)
