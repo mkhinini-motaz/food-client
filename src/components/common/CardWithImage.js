@@ -22,14 +22,20 @@ export default function CardWithImage(props) {
             backgroundPosition: 'center',
             borderRadius: '15px',
         },
+        titleContainer: {
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            display: 'flex',
+            width: '100%',
+            height: '100%',
+            alignItems: 'center',
+        },
         title: {
             color: 'white',
-            position: 'absolute',
             width: '90%',
             marginLeft: '5%',
             textAlign: 'center',
-            top: '35%',
-            left: 0,
         },
         cardActionArea: {
             height: 150,
@@ -49,9 +55,11 @@ export default function CardWithImage(props) {
                     <div className={classes.media + ' mx-2 mt-2'} />
 
                     <CardContent className={classes.content}>
-                        <Typography className={classes.title} gutterBottom variant="h4" component="h2">
-                            {props.title}
-                        </Typography>
+                        <div className={classes.titleContainer} >
+                            <Typography className={classes.title} gutterBottom variant="h4" component="h2">
+                                {props.title}
+                            </Typography>
+                        </div>
 
                         {props.children}
                     </CardContent>
