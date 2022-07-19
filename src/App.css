@@ -299,6 +299,17 @@
     animation: blinker 1s linear infinite;
 }
 
+.line_height_1 {
+    line-height: 0.9 !important;
+}
+
+.font_edu_qld_beginner,
+.menu_layout_container span.translated_fr,
+.menu_layout_container span.translated_en,
+.menu_layout_container span.translated_tnfr {
+    font-family: 'Edu QLD Beginner', cursive;
+}
+
 @keyframes blinker {
     50% {
         opacity: 0;

@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { BASE_WS_URL, SHOP_ID } from "../../../constants";
 import { fetchClientProfile, fetchMenuCategories } from "../../../store/actions";
 import Loader from "../../../components/common/Loader";
+import Logo from "../../../components/common/Logo";
 
 export default function MenuPageWrapper(props) {
     const dispatch = useDispatch();
@@ -32,12 +33,12 @@ export default function MenuPageWrapper(props) {
 
     if (categoriesAreLoading) {
         return <div className={'d-flex align-items-center justify-content-center h-100 w-100'} style={{ backgroundColor: '#222' }} >
-            <Loader size={500} />
+            <Logo />
         </div>;
     }
 
     return (
-        <div className={"p-5 row w-100 h-100"} style={{ backgroundColor: '#222' }} >
+        <div className={"pl-3 py-3 row h-100"} style={{ backgroundColor: '#222' }} >
             {props.children}
         </div>
     );

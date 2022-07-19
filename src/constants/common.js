@@ -16,7 +16,7 @@ export const SNACKBAR_POSITION = { vertical: 'bottom', horizontal: 'right' };
 export const BOX_SHADOW_CSS_RULE = "0 0 10px 2px #434258";
 export const BOX_SHADOW_SIDE_DOWN_CSS_RULE = "10px 7px 24px -5px #434258" ;
 export const IMAGE_WITH_TEXT_TINT = "linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.4))";
-export const MENU_IMAGE_TINT = "linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6))";
+export const MENU_IMAGE_TINT = "linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4))";
 export const OPTION_MENU_IMAGE_TINT = "linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.5))";
 
 export const SELECTED_LANG_NAME_IN_WINDOW = "selected_lang";

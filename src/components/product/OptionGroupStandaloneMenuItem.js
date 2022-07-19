@@ -36,14 +36,17 @@ export default function OptionGroupStandaloneMenuItem(props) {
             <div className={classes.media} >
                 <div className={"text-" + selectedLangWriteFrom}>
                     <div className={classes.name}>
-                        <Typography variant="h1" component="span" className="color_white font-weight-bold "  >
+                        <Typography variant="h2" component="span" className="color_white font-weight-bold "  >
                             <TranslateField value={optionGroup.name} />
                         </Typography>
                     </div>
                 </div>
 
                 <div className={"row px-2 "} style={{ height: '89%' }} >
-                    {optionGroup.options.map((option, index) => <OptionMenuItem key={'menu_option_' + option.id} option={option}/>)}
+                    {optionGroup.options.map((option, index) =>
+                        option.name.fr === 'Sauce fromagère' || option.name.fr === 'Salade grillé' ? '' :
+                            <OptionMenuItem key={'menu_option_' + option.id} option={option}/>)
+                    }
                 </div>
             </div>
         </div>

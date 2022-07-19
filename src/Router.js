@@ -79,7 +79,7 @@ function clientRoutes(authClient) {
             <MenuLayout><MenuPage1 /></MenuLayout>
         </Route>,
         <Route key="client-route-menu-page2" exact path="/menu/2" >
-            <MenuImageLayout><MenuPage2 /></MenuImageLayout>
+            <MenuLayout><MenuPage2 /></MenuLayout>
         </Route>,
     ];
 }
