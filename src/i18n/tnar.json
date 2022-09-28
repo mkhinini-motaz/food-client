@@ -37,10 +37,21 @@
     "form:first_name:label": "الاسم",
     "form:last_name:label": "اللقب",
     "form:phone:label": "نومرو تليفون",
+    "form:password:update:title": "تبديل كلمة السر",
     "form:password:label": "كلمة السر",
+    "form:current_password:label": "كلمة المرور الحالية",
     "form:password_confirmation:label": "تأكيد كلمة السر",
+    "form:otp:label": "كود تأكيد التليفون",
     "form:total:label": "المجموع",
     "form:invite_code:label": "كود invitation",
+
+    "form:phone:validation.regex": "نومرو تليفون موش صحيح",
+
+    "form:otp:request": "طلب كود",
+    "form:profile:update:success": "تبديل الحساب الشخصي",
+    "form:profile:update:error": "خطأ في تبديل الحساب الشخصي",
+    "form:password:update:success": "تم تبديل كلمة المرور",
+    "form:password:update:error": "خطأ في تبديل كلمة المرور",
 
     "option:quantity:1": "شويا",
     "option:quantity:2": "عادي",

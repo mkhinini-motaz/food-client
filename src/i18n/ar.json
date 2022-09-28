@@ -37,10 +37,21 @@
     "form:first_name:label": "الاسم",
     "form:last_name:label": "اسم العائلة",
     "form:phone:label": "رقم الهاتف",
+    "form:password:update:title": "تغيير كلمة السر",
     "form:password:label": "كلمة السر",
+    "form:current_password:label": "كلمة المرور الحالية",
     "form:password_confirmation:label": "تأكيد كلمة السر",
+    "form:otp:label": "رمز تأكيد الهاتف",
     "form:total:label": "المجموع",
     "form:invite_code:label": "كود الدعوة",
+
+    "form:phone:validation.regex": "رقم الهاتف غير صحيح",
+
+    "form:otp:request": "طلب كود",
+    "form:profile:update:success": "تحديث الحساب الشخصي",
+    "form:profile:update:error": "خطأ في تحديث الحساب الشخصي",
+    "form:password:update:success": "تم تغيير كلمة المرور",
+    "form:password:update:error": "خطأ في تغيير كلمة المرور",
 
     "option:quantity:1": "قليل",
     "option:quantity:2": "عادي",

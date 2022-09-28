@@ -37,10 +37,21 @@
     "form:first_name:label": "Esm",
     "form:last_name:label": "La9ab",
     "form:phone:label": "Noumrou telifoun",
+    "form:password:update:title": "Tabdil mot de passe",
     "form:password:label": "Mot de passe",
+    "form:current_password:label": "Mot de passe actuel",
     "form:password_confirmation:label": "Confirmation mot de passe",
+    "form:otp:label": "Code confirmation telifoun",
     "form:total:label": "Total",
     "form:invite_code:label": "Code d'invite",
+
+    "form:phone:validation.regex": "Telifoun mouch valide",
+
+    "form:otp:request": "Recevoir code",
+    "form:profile:update:success": "Profil mis à jour",
+    "form:profile:update:error": "Erreur fi tabdil profil",
+    "form:password:update:success": "Mot de passe tbadal",
+    "form:password:update:error": "Erreur fi tabdil mot de passe",
 
     "cart:promo_code:label": "Code promo",
     "cart:additional_note:label": "Tzidech twassi 7aja",

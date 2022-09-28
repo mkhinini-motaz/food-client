@@ -37,10 +37,21 @@
     "form:first_name:label": "Prénom",
     "form:last_name:label": "Nom",
     "form:phone:label": "Numéro de téléphone",
+    "form:password:update:title": "Modification mot de passe",
     "form:password:label": "Mot de passe",
+    "form:current_password:label": "Mot de passe actuel",
     "form:password_confirmation:label": "Confirmation mot de passe",
+    "form:otp:label": "Code confirmation téléphone",
     "form:total:label": "Total",
     "form:invite_code:label": "Code d'invite",
+
+    "form:phone:validation.regex": "Téléphone non valide",
+
+    "form:otp:request": "Recevoir code",
+    "form:profile:update:success": "Profil mis à jour",
+    "form:profile:update:error": "Erreur de mise à jour du profil",
+    "form:password:update:success": "Mot de passe modifié",
+    "form:password:update:error": "Erreur de modification de mot de passe",
 
     "option:quantity:1": "Un peu",
     "option:quantity:2":  "Moyen",
