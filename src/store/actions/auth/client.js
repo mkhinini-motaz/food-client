@@ -1,7 +1,18 @@
 import axios from 'axios';
 
 import { BASE_BACKEND_URL, BASE_CLIENT_API_URL, SHOP_ID } from '../../../constants';
-import { CLIENT_LOGIN_SUCCESS, CLIENT_LOGOUT_SUCCESS, CLIENT_PROFILE_UPDATE_SUCCESS, SET_CLIENT, SET_CLIENT_FETCH_IS_LOADING, SET_CLIENT_LOGIN_IS_LOADING, SET_CLIENT_LOGOUT_IS_LOADING, SET_CLIENT_PROFILE_UPDATE_IS_LOADING, SET_CLIENT_REGISTER_IS_LOADING, } from '../types';
+import {
+    CLIENT_LOGIN_SUCCESS,
+    CLIENT_LOGOUT_SUCCESS,
+    CLIENT_PROFILE_UPDATE_SUCCESS,
+    SET_CLIENT,
+    SET_CLIENT_FETCH_IS_LOADING,
+    SET_CLIENT_LOGIN_IS_LOADING,
+    SET_CLIENT_LOGOUT_IS_LOADING,
+    SET_CLIENT_PASSWORD_UPDATE_IS_LOADING,
+    SET_CLIENT_PROFILE_UPDATE_IS_LOADING,
+    SET_CLIENT_REGISTER_IS_LOADING,
+} from '../types';
 import { clientAccessToken } from '../../../utils';
 import { showSnackbar } from "../snackbar";
 import { setShop } from "../shop";
@@ -25,6 +36,10 @@ export function setClientLogoutIsLoading(status) {
 
 export function setClientProfileUpdateIsLoading(status) {
     return { type: SET_CLIENT_PROFILE_UPDATE_IS_LOADING, payload: status };
+}
+
+export function setClientPasswordUpdateIsLoading(status) {
+    return { type: SET_CLIENT_PASSWORD_UPDATE_IS_LOADING, payload: status };
 }
 
 export function clientLogoutSuccess() {
@@ -88,22 +103,44 @@ export function fetchClientProfile(forMenu = false)  {
     }
 }
 
-export function updateClientProfile({ first_name, last_name, email, phone, phone_confirmation, password = null })  {
+export function updateClientProfile({ first_name, last_name, email, phone, otp = null })  {
     return function(dispatch) {
-        let data = { first_name, last_name, email, phone, phone_confirmation };
-        if (password) {
-            data.password = password;
+        let data = { first_name, last_name, email, phone };
+        if (otp) {
+            data.otp = otp;
         }
 
+        dispatch(setClientProfileUpdateIsLoading(true));
         axios.post(BASE_CLIENT_API_URL + '/profile', data)
             .then(response => {
                 dispatch(clientProfileUpdateSuccess(response.data.data));
-                dispatch(setClientProfileUpdateIsLoading(false));
+                dispatch(showSnackbar({ message: 'form:profile:update:success' }));
             })
             .catch(error => {
 // TODO: snackbar message in middleware interceptor
-                dispatch(setClientProfileUpdateIsLoading(false));
+                dispatch(showSnackbar({ message: 'form:profile:update:error', severity: 'error' }));
             })
+            .finally(() => {
+                dispatch(setClientProfileUpdateIsLoading(false))
+            });
+    }
+}
+
+export function updateClientPassword({ current_password, password, password_confirmation })  {
+    return function(dispatch) {
+        let data = { current_password, password, password_confirmation };
+
+        dispatch(setClientPasswordUpdateIsLoading(true));
+        axios.post(BASE_CLIENT_API_URL + '/password', data)
+            .then(response => {
+                dispatch(showSnackbar({ message: 'form:password:update:success' }));
+            })
+            .catch(error => {
+                dispatch(showSnackbar({ message: 'form:password:update:error', severity: 'error' }));
+            })
+            .finally(() => {
+                dispatch(setClientPasswordUpdateIsLoading(false));
+            });
     }
 }
 
@@ -129,9 +166,15 @@ export function requestOtp(phone, lang)  {
     return function(dispatch) {
         const data = { phone, lang };
         axios.post(BASE_BACKEND_URL + 'api/otp/request', data)
-            .catch(error => {
-                console.log('error : ', { ...error });
-                dispatch(showSnackbar({ title: 'otp:request:error:title', message: 'otp:request:error:message', severity: 'error' }));
+            .catch(requestObject => {
+                const phoneErrors = requestObject.response.data.errors.phone;
+                if (requestObject.response.status === 422) {
+                    if (phoneErrors && 0 < phoneErrors.length) {
+                        dispatch(showSnackbar({message: 'form:phone:' + phoneErrors[0], severity: 'error'}));
+                    }
+                } else {
+                    dispatch(showSnackbar({ title: 'otp:request:error:title', message: 'otp:request:error:message', severity: 'error' }));
+                }
             })
     }
 }
