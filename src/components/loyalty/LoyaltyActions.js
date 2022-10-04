@@ -52,7 +52,7 @@ export default function LoyaltyActions(props) {
 function LoyaltyActionsWrapper(props) {
     return <div className={"px-3 px-sm-2 py-2 py-sm-0 " + props.flexRowClassName + props.className}>
         <div className={'bg-white p-4 border_radius_15 ' + props.textAlign} style={{ boxShadow: BOX_SHADOW_CSS_RULE }} >
-            <Typography variant="h3" component="h3" color="primary" >
+            <Typography variant="h4" component="h4" color="primary" >
                 <Translate value="loyalty:history" textOnly />
             </Typography>
             {props.children}

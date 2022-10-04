@@ -20,13 +20,16 @@ export default function PromoCodeItem(props) {
     const code            = promoCode.code;
 
     const textAlign        = selectedLangWriteFrom === 'right' ? 'text-right' : '';
-    const datesClassName   = 'd-flex justify-content-between align-items-center ' + flexRowClassName;
     const flexRowClassName = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
+    const datesClassName   = 'd-flex justify-content-between align-items-center ' + flexRowClassName;
     const pointsMarginRule = selectedLangWriteFrom === 'right' ? 'ml-2' : 'mr-2';
 
     const copyPromoCodeToClipboard = () => {
+        if (! promoCode.is_usable) {
+            return dispatch(showSnackbar({ message: 'promo_code:code:used:error', severity: 'error' }));
+        }
         navigator.clipboard.writeText(code);
-        dispatch(showSnackbar({ title: 'promo_code:code:copied:title', message: 'promo_code:code:copied:message' }))
+        dispatch(showSnackbar({ message: 'promo_code:code:copied:title' }))
     };
 
     // TODO: output expired
@@ -40,9 +43,9 @@ export default function PromoCodeItem(props) {
         >
             <div className={"col-6 col-md-4 " + textAlign} >
                 <div className={'text-center border_radius_30 align-items-center p-2 d-inline-flex ' + pointsMarginRule}
-                     style={{ backgroundColor: COLOR_PRIMARY }}
+                     style={{ backgroundColor: promoCode.is_usable ? COLOR_PRIMARY : '#e0e0e0' }}
                 >
-                    <Typography variant="h6" component="h6" color="secondary" >
+                    <Typography variant="h6" component="h6" className={promoCode.is_usable ? 'color_white' : ''} >
                         <MoneyFormatter value={reductionAmount} />
                     </Typography>
                 </div>
@@ -56,8 +59,9 @@ export default function PromoCodeItem(props) {
                 <div>
                     <Chip icon={<FileCopyIcon />}
                           label={<Translate value="common:copy" />}
-                          clickable
-                          color="primary"
+                          clickable={promoCode.is_usable}
+                          color={promoCode.is_usable ? 'primary' : ''}
+                          className={promoCode.is_usable ? 'color_white' : ''}
                           onClick={copyPromoCodeToClipboard}
                     />
                 </div>

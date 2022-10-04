@@ -11,7 +11,7 @@ import Loader from "../common/Loader";
 export default function LoyaltyPoints(props) {
     const dispatch = useDispatch();
     const authClient = useSelector(state => state.AuthReducer.authClient);
-    const inviteUrl = window.location.origin + '/register/' + authClient.invite_code;
+    const inviteUrl = window.location.origin + '/register?inviteCode=' + authClient.invite_code;
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
     const loyaltyPointsCount = authClient.loyalty_points_count || 0;
     const clientFetchIsLoading = useSelector(state => state.AuthReducer.clientFetchIsLoading);
@@ -28,16 +28,18 @@ export default function LoyaltyPoints(props) {
 
     const content = (
         <div>
-            <div className={'profile_loyalty_points border_radius_30 align-items-center p-2 d-inline-flex ' + flexRowClassName} style={{ backgroundColor: COLOR_PRIMARY }} >
-                <span className={'border_radius_50p font-weight-bold p-1 ' + loyaltyPointsCountMarginX} style={{backgroundColor: COLOR_SECONDARY}} >
-                    <Typography variant="h6" component="span" color="primary">
+            <div className={'profile_loyalty_points bg_gold border_radius_30 align-items-center p-2 d-inline-flex ' + flexRowClassName} >
+                <span className={'border_radius_50p font-weight-bold p-1 ' + loyaltyPointsCountMarginX} style={{backgroundColor: COLOR_PRIMARY}} >
+                    <Typography className={"color_white"} variant="h5" component="span">
                         {loyaltyPointsCount}
                     </Typography>
                 </span>
-                <Translate value="profile:loyalty_points"/>
+                <Typography variant="body1" component="span" >
+                    <Translate value="profile:loyalty_points" textOnly />
+                </Typography>
             </div>
             <div className="mt-2">
-                <Typography variant="body2" component="span" color="secondary" align={selectedLangWriteFrom}>
+                <Typography variant="body1" component="span" color="secondary" align={selectedLangWriteFrom}>
                     <Translate value="profile:invite_url:description" />
                 </Typography>
             </div>

@@ -24,11 +24,14 @@ export default function PromoCodeShop(props) {
         <div className={'px-3 px-sm-2 py-2 py-sm-0 ' + flexRowClassName + ' ' + props.className}>
             <div className={'bg-white p-4 border_radius_15 ' + textAlign} style={{ boxShadow: BOX_SHADOW_CSS_RULE }} >
                 <Typography variant="h4" component="h4" color="primary" >
-                    <Translate value="loyalty:promo_code_shop" textOnly />
+                    <Translate value="loyalty:promo_code_shop:title" textOnly />
+                </Typography>
+                <Typography variant="body1" component="div" className={"my-2"} >
+                    <Translate value="loyalty:promo_code_shop:description" textOnly />
                 </Typography>
                 {clientFetchIsLoading ?
                     <div className="text-center"><Loader size={50} /></div> :
-                    promoCodeShopItemsOutput
+                    <div className={"row"}>{promoCodeShopItemsOutput}</div>
                 }
             </div>
         </div>

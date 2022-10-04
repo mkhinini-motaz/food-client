@@ -37,26 +37,26 @@ export default function PromoCodeShopItem(props) {
     };
 
     return (
-        <div className={'row align-items-center justify-content-between mx-0 my-4 p-2 border_radius_15 ' + flexRowClassName}
-             style={{ boxShadow: (selectedLangWriteFrom === 'right' ? '-' : '') + BOX_SHADOW_SIDE_DOWN_CSS_RULE }}
-             key={points + '-' + money}
-        >
-            <div className={'d-flex justify-content-center my-1 my-sm-0 col'} >
-                <div className={'border_radius_30 text-center align-items-center p-2 d-inline-flex ' + pointsMarginRule}
-                     style={{ backgroundColor: COLOR_PRIMARY }}
-                >
-                    <Typography variant="h6" component="h6" color="secondary" >
-                        <MoneyFormatter value={money} />
-                    </Typography>
+        <div className={"col-4 p-2 "}>
+            <div className={'p-2 border_radius_15 '}
+                 style={{ boxShadow: (selectedLangWriteFrom === 'right' ? '-' : '') + BOX_SHADOW_SIDE_DOWN_CSS_RULE }}
+                 key={'promo_code_shop_item_' + points + '-' + money}
+            >
+                <div className={'d-flex justify-content-center my-2'} >
+                    <Button className={"border_radius_30"} variant="contained" color="primary" onClick={onClick} >
+                        <Typography variant="h6" component="h6" style={{ color: 'white' }} >
+                            <MoneyFormatter value={money} />
+                        </Typography>
+                    </Button>
                 </div>
-            </div>
-            <div className={'d-flex justify-content-center my-1 my-sm-0 col'} >
-                <Button variant="outlined" color="primary" onClick={onClick} >
-                    <span className={'d-flex align-items-center ' + flexRowClassName + directionClassName}>
-                        {' ' + points + ' '}
-                        <Translate value="loyalty:points" textOnly/>
-                    </span>
-                </Button>
+                <div className={'d-flex justify-content-center my-2'} >
+                    <Button className={"bg_gold color_white"} variant="contained" onClick={onClick} >
+                        <Typography variant="h6" component="h6" style={{ color: 'white' }} >
+                            {' ' + points + ' '}
+                            <Translate value="loyalty:points" textOnly/>
+                        </Typography>
+                    </Button>
+                </div>
             </div>
         </div>
     );
