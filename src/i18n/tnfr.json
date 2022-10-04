@@ -19,8 +19,10 @@
     "common:about": "À propos de nous",
     "common:loyalty_program": "Program fidélité",
     "common:welcome:title": "Mar7bé",
-    "common:welcome:message": "Inscription mrigla",
+    "common:welcome:message": "Inscription t3adet mrigla",
     "common:created_at": "Tesna3 le",
+    "common:male": "Rajel",
+    "common:female": "Mra",
 
     "otp:validation:title": "Validation numéro téléphone",
     "otp:validation:description": "Bech ijik sms fih code de confirmation",
@@ -44,7 +46,10 @@
     "form:otp:label": "Code confirmation telifoun",
     "form:total:label": "Total",
     "form:invite_code:label": "Code d'invite",
+    "form:gender:label": "Genre",
+    "form:birth_date:label": "Date de naissance",
 
+    "form:phone:validation.required": "Telifoun mouch valide",
     "form:phone:validation.regex": "Telifoun mouch valide",
 
     "form:otp:request": "Recevoir code",
@@ -93,7 +98,8 @@
     "client:need_login": "Connecti se3a bech tnajam tkamal",
 
     "loyalty:history": "Historique",
-    "loyalty:promo_code_shop": "Boutique codes promo",
+    "loyalty:promo_code_shop:title": "Boutique codes promo",
+    "loyalty:promo_code_shop:description": "Esta3mal poinetek bech terba7 remise 3al kmanda jeya",
     "loyalty:points": "Points",
     "loyalty:your_promo_codes": "Codet promo",
     "loyalty:your_promo_codes:empty": "Mezel ma 3andek 7atta code promo utilisable",
@@ -106,7 +112,7 @@
     "promo_code:create:confirm:content": "Bech tosrof ${points} point",
     "promo_code:create:points:max": "Poinet li 3andek chwaya",
     "promo_code:code:copied:title": "Promo code copié",
-    "promo_code:code:copied:message": "Promo code copié",
+    "promo_code:code:used:error": "Promo code déjà mosta3mal",
 
     "home:welcome:text": "Site mta3na mezelna ne5dmou fih, les produits w laswam mezlou mahomch s7a7, ama tnajam to5ou fekra kifech bech twalli tnajam tekmandi mekla, bech tjarrab abda zid sadwichet, pizza wala ay 7aja lil panier",
 
@@ -117,5 +123,8 @@
     "about:page_content:5": "Raykom mouhem barcha, madhabina nasm3ou 3ala tajrbetkom m3ana",
     "about:page_content:welcome": "Mar7bé bikom fi Ghostchef",
 
-    "registration:closed": "L'inscription mezalet ma t7alletch"
+    "common:error:happened": "Saret mochkla, 3awed jarrab zid chwaya",
+    "registration:closed": "L'inscription mezalet ma t7alletch",
+    "registration:error": "Registration error, please try again later",
+    "login:error": "Wrong phone or password"
 }

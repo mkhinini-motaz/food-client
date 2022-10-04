@@ -21,6 +21,8 @@
     "common:welcome:title": "مرحبًا",
     "common:welcome:message": "تم التسجيل بنجاح",
     "common:created_at": "صنع في",
+    "common:male": "رجل",
+    "common:female": "إمرأة",
 
     "otp:validation:title": "التحقق من صحة رقم الهاتف",
     "otp:validation:description": "ستتلقى رسالة نصية قصيرة تحتوي على رمز التأكيد الخاص بك",
@@ -44,7 +46,10 @@
     "form:otp:label": "رمز تأكيد الهاتف",
     "form:total:label": "المجموع",
     "form:invite_code:label": "كود الدعوة",
+    "form:gender:label": "الصفة",
+    "form:birth_date:label": "تاريخ الولادة",
 
+    "form:phone:validation.required": "رقم الهاتف غير صحيح",
     "form:phone:validation.regex": "رقم الهاتف غير صحيح",
 
     "form:otp:request": "طلب كود",
@@ -94,7 +99,8 @@
     "client:need_login": "الرجاء تسجيل الدخول قبل المتابعة",
 
     "loyalty:history": "التاريخ",
-    "loyalty:promo_code_shop": "متجر البرومو كود",
+    "loyalty:promo_code_shop:title": "متجر البرومو كود",
+    "loyalty:promo_code_shop:description": "استخدم نقاطك لكسب تخفيضات على طلبك التالي",
     "loyalty:points": "نقطة",
     "loyalty:your_promo_codes": "كودات البرومو الخاصة بك",
     "loyalty:your_promo_codes:empty": "ليس لديك برومو كود متاح في الوقت الحالي",
@@ -107,7 +113,7 @@
     "promo_code:create:confirm:content": "ستنفق $(points) نقطة",
     "promo_code:create:points:max": "ليس لديك ما يكفي من النقاط",
     "promo_code:code:copied:title": "تم نسخ البرومو كود",
-    "promo_code:code:copied:message": "تم نسخ البرومو كود",
+    "promo_code:code:used:error": "البرومو كود مستعمل",
 
     "home:welcome:text": "لا يزال موقعنا الإلكتروني قيد التطوير ، والمنتجات والأسعار ليست حقيقية حتى الآن، ولكن يمكنك إلقاء نظرة سريعة على تجربة طلب الطعام في المستقبل، جربها عن طريق إضافة السندويشات، البيتزا أو أي منتج إلى عربة التسوق الخاصة بك",
 
@@ -118,5 +124,8 @@
     "about:page_content:5": "ملاحظاتك مهمة بالنسبة لنا ، يسعدنا أن نسمع عن تجاربك معنا",
     "about:page_content:welcome": "Ghostchef مرحبا بكم في",
 
-    "registration:closed": "التسجيل مغلق حاليا"
+    "common:error:happened": "كان هناك خطأ، الرجاء المحاولة مرة أخرى لاحقا",
+    "registration:closed": "التسجيل مغلق حاليا",
+    "registration:error": "خطأ في التسجيل ، يرجى المحاولة مرة أخرى لاحقا",
+    "login:error": "رقم الهاتف أو كلمة السر غير صحيحة"
 }

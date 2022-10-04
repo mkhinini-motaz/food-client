@@ -21,6 +21,8 @@
     "common:welcome:title": "Welcome",
     "common:welcome:message": "Registration successfully completed",
     "common:created_at": "Created at",
+    "common:male": "Man",
+    "common:female": "Woman",
 
     "otp:validation:title": "Phone number validation",
     "otp:validation:description": "You will receive and sms containing your validation code",
@@ -44,7 +46,10 @@
     "form:otp:label": "Phone confirmation code",
     "form:total:label": "Total",
     "form:invite_code:label": "Invite code",
+    "form:gender:label": "Gender",
+    "form:birth_date:label": "Birth date",
 
+    "form:phone:validation.required": "Phone is not valid",
     "form:phone:validation.regex": "Phone is not valid",
 
     "form:otp:request": "Get code",
@@ -93,7 +98,8 @@
     "client:need_login": "Please login before continuing",
 
     "loyalty:history": "History",
-    "loyalty:promo_code_shop": "Promo codes shop",
+    "loyalty:promo_code_shop:title": "Promo codes shop",
+    "loyalty:promo_code_shop:description": "Use your points to win promotions on your next order",
     "loyalty:points": "Points",
     "loyalty:your_promo_codes": "Your promo codes",
     "loyalty:your_promo_codes:empty": "You have no usable promo codes at the moment",
@@ -106,7 +112,7 @@
     "promo_code:create:confirm:content": "You are going to spend ${points} points",
     "promo_code:create:points:max": "You don't have enough points",
     "promo_code:code:copied:title": "Promo code copied",
-    "promo_code:code:copied:message": "Promo code copied",
+    "promo_code:code:used:error": "Promo code already used",
 
     "home:welcome:text": "Our site is still under development, products and prices are not real yet, but you can have glance on your future food ordering experience, try it out by adding sandwiches, pizzas or any product to your cart",
 
@@ -117,5 +123,9 @@
     "about:page_content:5": "Your feedback is important to us, we would be happy to hear about your experiences with us",
     "about:page_content:welcome": "Welcome to Ghostchef",
 
-    "registration:closed": "Registration is closed at the moment"
+    "common:error:happened": "There was an error, please try again later",
+    "registration:closed": "Registration is closed at the moment",
+    "registration:error": "Registration error, please try again later",
+    "login:error": "Wrong phone or password"
+
 }

@@ -21,6 +21,8 @@
     "common:welcome:title": "Bienvenue",
     "common:welcome:message": "Inscription effectué avec succés",
     "common:created_at": "Créé le",
+    "common:male": "Homme",
+    "common:female": "Femme",
 
     "otp:validation:title": "Validation numéro téléphone",
     "otp:validation:description": "Vous allez recevoir un sms contenant votre code de confirmation",
@@ -44,7 +46,10 @@
     "form:otp:label": "Code confirmation téléphone",
     "form:total:label": "Total",
     "form:invite_code:label": "Code d'invite",
+    "form:gender:label": "Genre",
+    "form:birth_date:label": "Date de naissance",
 
+    "form:phone:validation.required": "Téléphone non valide",
     "form:phone:validation.regex": "Téléphone non valide",
 
     "form:otp:request": "Recevoir code",
@@ -93,7 +98,8 @@
     "client:need_login": "Veuillez vous connecter avant de continuer",
 
     "loyalty:history": "Historique",
-    "loyalty:promo_code_shop": "Boutique codes promo",
+    "loyalty:promo_code_shop:title": "Boutique codes promo",
+    "loyalty:promo_code_shop:description": "Utiliser vos points pour gagner des réductions sur votre prochaine commande",
     "loyalty:points": "Points",
     "loyalty:your_promo_codes": "Vos codes promo",
     "loyalty:your_promo_codes:empty": "Vous n'avez aucun code promo utilisable pour le moment",
@@ -106,7 +112,7 @@
     "promo_code:create:confirm:content": "Vous allez dépenser ${points} points",
     "promo_code:create:points:max": "Vous n'avez pas assez de points",
     "promo_code:code:copied:title": "Promo code copié",
-    "promo_code:code:copied:message": "Promo code copié",
+    "promo_code:code:used:error": "Promo code déjà utilisé",
 
     "home:welcome:text": "Notre site est encore en cours de développement, les produits et les prix ne sont pas encore réels, mais vous pouvez avoir un aperçu de votre future expérience de commande de repas en ajoutant des sandwichs, des pizzas ou tout autre produit à votre panier",
 
@@ -117,5 +123,8 @@
     "about:page_content:5": "Vos commentaires sont importants pour nous, nous serions heureux de connaître vos expériences avec nous.",
     "about:page_content:welcome": "Bienvenue chez Ghostchef",
 
-    "registration:closed": "L'inscription est fermé pour le moment"
+    "common:error:happened": "Il y a eu une erreur, veuillez réessayer plus tard",
+    "registration:closed": "L'inscription est fermé pour le moment",
+    "registration:error": "Erreur d'inscription, veuillez réessayer plus tard",
+    "login:error": "Numéro de téléphone ou mot de passe invalide"
 }
