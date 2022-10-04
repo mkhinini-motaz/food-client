@@ -6,7 +6,6 @@ export const initialCartReducerState = {
     promoCode: null,
     promoCodeIsLoading: false,
     orderSubmitIsLoading: false,
-    orderInProgress: false,
     additionalNote: '',
 };
 

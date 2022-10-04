@@ -84,12 +84,11 @@ export function submitOrder(cartReducerData) {
 
         axios.post(url, data)
             .then(response => {
-                dispatch(setOrderInProgress(true));
+                dispatch(emptyCart());
                 dispatch(showSnackbar({ message: 'cart:order:submit:success' }));
-                dispatch(setOrderSubmitIsLoading(false));
+//                history.push('/orders'); // todO: implement page and uncomment
             })
             .catch(error => {
-                dispatch(setOrderSubmitIsLoading(false));
                 dispatch(showSnackbar({ message: 'cart:order:submit:error', severity: 'error' })); // TODO: make more specific
 
                 if (error.response.status === 403) {
@@ -107,7 +106,9 @@ export function submitOrder(cartReducerData) {
                         dispatch(showSnackbar({ message: 'cart:location:not_served', severity: 'error' }));
                     }
                 }
-
             })
+            .finally(() => {
+                dispatch(setOrderSubmitIsLoading(false));
+            });
     }
 }
