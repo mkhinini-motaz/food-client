@@ -2,6 +2,7 @@ import React from 'react';
 import { Button } from '@material-ui/core';
 
 import Loader from '../Loader';
+import { useSelector } from "react-redux";
 
 export default function SubmitButton(props) {
     let buttonStyle = {};
@@ -14,8 +15,11 @@ export default function SubmitButton(props) {
 
     const className = (props.className ? props.className : '') + (props.fullWidth ? ' w-100' : '');
 
+    const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
+    const flexRowClassName = 'w-100 my-2 d-flex flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
+
     return (
-        <div key="form-submit-button" className="w-100 my-2">
+        <div key="form-submit-button" className={flexRowClassName}>
             {props.isLoading ?
                 <Loader size={40} /> :
                 <Button variant="contained" className={className} style={buttonStyle} type="submit" onClick={props.onClick}>

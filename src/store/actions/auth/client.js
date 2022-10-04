@@ -8,7 +8,7 @@ import {
     SET_CLIENT,
     SET_CLIENT_FETCH_IS_LOADING,
     SET_CLIENT_LOGIN_IS_LOADING,
-    SET_CLIENT_LOGOUT_IS_LOADING,
+    SET_CLIENT_LOGOUT_IS_LOADING, SET_CLIENT_PASSWORD_RESET_IS_LOADING,
     SET_CLIENT_PASSWORD_UPDATE_IS_LOADING,
     SET_CLIENT_PROFILE_UPDATE_IS_LOADING,
     SET_CLIENT_REGISTER_IS_LOADING,
@@ -42,6 +42,10 @@ export function setClientPasswordUpdateIsLoading(status) {
     return { type: SET_CLIENT_PASSWORD_UPDATE_IS_LOADING, payload: status };
 }
 
+export function setClientPasswordResetIsLoading(status) {
+    return { type: SET_CLIENT_PASSWORD_RESET_IS_LOADING, payload: status };
+}
+
 export function clientLogoutSuccess() {
     return { type: CLIENT_LOGOUT_SUCCESS };
 }
@@ -73,12 +77,13 @@ export function attemptClientLogin({ phone, password })  {
         axios.post(BASE_CLIENT_API_URL + '/login', { phone, password })
             .then(response => {
                 dispatch(clientLoginSuccess(response.data.data));
-                dispatch(setClientLoginIsLoading(false));
             })
             .catch(error => {
-// TODO: snackbar message
-                dispatch(setClientLoginIsLoading(false));
+                dispatch(showSnackbar({message: 'login:error', severity: 'error' }));
             })
+            .finally(() => {
+                dispatch(setClientLoginIsLoading(false))
+            });
     }
 }
 
@@ -92,14 +97,16 @@ export function fetchClientProfile(forMenu = false)  {
                 const shopFromClient = client.shops?.filter(shop => shop.id === SHOP_ID).shift();
                 dispatch(setClient(client));
                 dispatch(setShop(shopFromClient));
-                dispatch(setClientFetchIsLoading(false));
                 if (forMenu) {
                     dispatch(setLang(shopFromClient.menu_displayed_lang));
                 }
             })
             .catch(error => {
-                dispatch(setClientFetchIsLoading(false));
+                dispatch(showSnackbar({ message: 'common:error:happened', severity: 'error' }));
             })
+            .finally(() => {
+                dispatch(setClientFetchIsLoading(false))
+            });
     }
 }
 
@@ -117,7 +124,6 @@ export function updateClientProfile({ first_name, last_name, email, phone, otp =
                 dispatch(showSnackbar({ message: 'form:profile:update:success' }));
             })
             .catch(error => {
-// TODO: snackbar message in middleware interceptor
                 dispatch(showSnackbar({ message: 'form:profile:update:error', severity: 'error' }));
             })
             .finally(() => {
@@ -144,19 +150,40 @@ export function updateClientPassword({ current_password, password, password_conf
     }
 }
 
-export function clientRegister({ first_name, last_name, email, phone, otp, invite_code, password, password_confirmation })  {
+export function resetClientPassword({ otp, password, password_confirmation })  {
     return function(dispatch) {
-        const data = { first_name, last_name, email, phone, otp, invite_code, password, password_confirmation };
+        let data = { otp, password, password_confirmation };
+
+        dispatch(setClientPasswordResetIsLoading(true));
+        axios.post(BASE_CLIENT_API_URL + '/password/reset', data)
+            .then(response => {
+                dispatch(clientLoginSuccess(response.data.data));
+                dispatch(showSnackbar({ message: 'form:password:update:success' }));
+            })
+            .catch(error => {
+                dispatch(showSnackbar({ message: 'form:password:update:error', severity: 'error' }));
+            })
+            .finally(() => {
+                dispatch(setClientPasswordResetIsLoading(false));
+            });
+    }
+}
+
+export function clientRegister({ first_name, last_name, birth_date, gender, phone, otp, invite_code, password, password_confirmation })  {
+    return function(dispatch) {
+        const data = { first_name, last_name, birth_date, gender, phone, otp, invite_code, password, password_confirmation };
 
         dispatch(setClientRegisterIsLoading(true));
         axios.post(BASE_CLIENT_API_URL +  '/register', data)
             .then(response => {
                 dispatch(clientLoginSuccess(response.data.data));
                 dispatch(showSnackbar({ title: 'common:welcome:title', message: 'common:welcome:message' }));
-                dispatch(setClientRegisterIsLoading(false));
             })
             .catch(error => {
 // TODO: snackbar message in middleware interceptor
+                dispatch(showSnackbar({ message: 'registration:error', severity: 'error' }));
+            })
+            .finally(() => {
                 dispatch(setClientRegisterIsLoading(false));
             })
     }
@@ -167,14 +194,19 @@ export function requestOtp(phone, lang)  {
         const data = { phone, lang };
         axios.post(BASE_BACKEND_URL + 'api/otp/request', data)
             .catch(requestObject => {
-                const phoneErrors = requestObject.response.data.errors.phone;
-                if (requestObject.response.status === 422) {
+                const responseStatus = requestObject.response.status;
+                if (responseStatus === 422) {
+                    const phoneErrors = requestObject.response.data.errors.phone;
                     if (phoneErrors && 0 < phoneErrors.length) {
-                        dispatch(showSnackbar({message: 'form:phone:' + phoneErrors[0], severity: 'error'}));
+                        dispatch(showSnackbar({ message: 'form:phone:' + phoneErrors[0], severity: 'error' }));
                     }
-                } else {
-                    dispatch(showSnackbar({ title: 'otp:request:error:title', message: 'otp:request:error:message', severity: 'error' }));
                 }
+
+                if (responseStatus === 429) {
+                    dispatch(showSnackbar({ message: 'form:phone:', severity: 'error' }));
+                }
+
+                dispatch(showSnackbar({ title: 'otp:request:error:title', message: 'otp:request:error:message', severity: 'error' }));
             })
     }
 }

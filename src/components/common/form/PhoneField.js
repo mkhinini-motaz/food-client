@@ -35,7 +35,7 @@ export default function PhoneField(props) {
                     </InputLabel>
                     <Input
                         id={'form_input_' + props.name}
-                        className={'w-100'}
+                        className={'w-100 direction_ltr'}
                         name={props.name}
                     />
                     <FormHelperText component="span" className={'float-' + selectedLangWriteFrom}>{props.helperText}</FormHelperText>

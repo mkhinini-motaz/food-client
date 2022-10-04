@@ -19,18 +19,16 @@ export default function LoyaltyAction(props) {
         <Collapse in={isShown}>
             <ListItem className={flexRowClassName}>
                 <div className={'profile_loyalty_points border_radius_30 align-items-center p-2 d-inline-flex ' + pointsMarginRule}
-                     style={{ backgroundColor: COLOR_PRIMARY }}
+                     style={{ backgroundColor: points_rewarded > 0 ? '#28a745' : '#dc3545' }}
                 >
-                    <Typography variant="h6" component="body1" color="secondary" >
+                    <Typography variant="h6" component="span" className="color_white" >
                         {(points_rewarded > 0 ? '+' : '') + points_rewarded}
                     </Typography>
                 </div>
                 <ListItemText className={textAlignRule}
-                    primary={<Translate value={'loyalty_action:type' + type}/>}
+                    primary={<><Translate value={'loyalty_action:type' + type}/><Typography variant="body2" >{formatDateTime(created_at)}</Typography></>}
                 />
-                <Typography variant="body2" >
-                    {formatDateTime(created_at)}
-                </Typography>
+
             </ListItem>
         </Collapse>
     );

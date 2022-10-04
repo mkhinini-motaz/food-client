@@ -45,7 +45,7 @@ export default function UpdatePassword(props) {
     return (
         <div className="col-12 col-sm-6 px-3 px-sm-2 py-3 py-sm-0 w-md-75 w-sm-100">
             <div className={'bg-white text-center p-4 border_radius_15'} style={{ boxShadow: BOX_SHADOW_CSS_RULE }} >
-                <Typography variant="h2" component="h2" color="primary" align={selectedLangWriteFrom}>
+                <Typography variant="h3" component="h3" color="primary" align={selectedLangWriteFrom}>
                     <Translate value="form:password:update:title" textOnly={true} />
                 </Typography>
                 <Form

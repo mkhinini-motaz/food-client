@@ -160,6 +160,12 @@
     direction: rtl;
 }
 
+.main_layout_container_tnar .direction_ltr input,
+.main_layout_container_ar .direction_ltr input {
+    direction: ltr;
+    text-align: right;
+}
+
 .confirm_dialg .MuiDialogActions-root {
     padding: 24px;
 }
@@ -243,6 +249,14 @@
 
 .color_white {
     color: white !important;
+}
+
+.color_gold {
+    color: #FFD700 !important;
+}
+
+.bg_gold {
+    background-color: #FFD700 !important;
 }
 
 .bg_soft_black {

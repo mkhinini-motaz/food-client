@@ -6,7 +6,7 @@ import {
     SET_CLIENT_PROFILE_UPDATE_IS_LOADING,
     SET_CLIENT,
     SET_CLIENT_FETCH_IS_LOADING,
-    SET_CLIENT_PASSWORD_UPDATE_IS_LOADING,
+    SET_CLIENT_PASSWORD_UPDATE_IS_LOADING, SET_CLIENT_PASSWORD_RESET_IS_LOADING,
 } from '../actions';
 
 export const initialAuthReducerState = {
@@ -17,6 +17,7 @@ export const initialAuthReducerState = {
     clientLogoutIsLoading: false,
     clientProfileUpdateIsLoading: false,
     clientPasswordUpdateIsLoading: false,
+    clientPasswordResetIsLoading: false,
 };
 
 export default (state = initialAuthReducerState, action) => {
@@ -52,6 +53,10 @@ export default (state = initialAuthReducerState, action) => {
 
     if (action.type === SET_CLIENT_PASSWORD_UPDATE_IS_LOADING) {
         return { ...state, clientPasswordUpdateIsLoading: action.payload };
+    }
+
+    if (action.type === SET_CLIENT_PASSWORD_RESET_IS_LOADING) {
+        return { ...state, clientPasswordResetIsLoading: action.payload };
     }
 
     return state;

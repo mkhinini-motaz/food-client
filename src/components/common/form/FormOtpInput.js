@@ -10,7 +10,7 @@ export default function FormOtpInput(props) {
     const dispatch = useDispatch();
     const selectedLang = useSelector(state => state.I18nReducer.selectedLang);
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
-    const flexRowClassName = 'my-2 d-flex flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
+    const flexRowClassName = 'my-2 align-items-center d-flex flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
 
     const dispatchRequestOtp = () => {
         dispatch(requestOtp(props.requesterPhone, selectedLang))
@@ -34,7 +34,7 @@ export default function FormOtpInput(props) {
             />
             {! props.requesterPhone ? '' : <>
                 <span className={"mx-2"} />
-                <Button variant="contained" onClick={dispatchRequestOtp}>
+                <Button className={"bg_gold color_white"} variant="contained" onClick={dispatchRequestOtp}>
                     <Translate value={"form:otp:request"} />
                 </Button>
             </>}

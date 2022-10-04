@@ -45,16 +45,17 @@ export function clientAccessToken() {
  * Formats a unixTimestamp to be shown in the following format ('d/m/y') in client timezone
  *
  * @param unixTimestamp {int}
+ * @param separator     {string}
  *
  * @returns {string} formatted date
  */
-export const formatDate = (unixTimestamp) => {
+export const formatDate = (unixTimestamp, separator = '/') => {
     const date = (new Date(unixTimestamp * 1000));
     const day = date.getDate().toString().length > 1 ? date.getDate() : '0' + date.getDate();
     let month = date.getMonth() + 1;
     month = month.toString().length > 1 ? month : '0' + month;
 
-    return day + '/' + month + '/' + date.getFullYear().toString();
+    return day + separator + month + separator + date.getFullYear().toString();
 };
 
 /**
@@ -232,3 +233,27 @@ export const clearLocalStorage = () => {
     localStorage.setItem('cleared_' + formattedTodayDate(), 'true');
     window.location.reload();
 };
+
+/**
+ * resolves current query params
+ *
+ * @returns {URLSearchParams}
+ */
+export const queryParams = () => {
+    return (new URLSearchParams(window.location.search));
+};
+
+/**
+ *
+ * @param numOfYears {int}
+ * @param date {Date}
+ *
+ * @returns {Date}
+ */
+export const subtractYears = (numOfYears, date = new Date()) => {
+    const dateCopy = new Date(date.getTime());
+
+    dateCopy.setFullYear(dateCopy.getFullYear() - numOfYears);
+
+    return dateCopy;
+}

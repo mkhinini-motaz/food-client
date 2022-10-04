@@ -72,12 +72,15 @@ function clientRoutes(authClient) {
                    <Layout><LoyaltyProgram /></Layout>
                }
         />,
+
         <Route key="client-route-about" exact path="/about" >
             <Layout><About /></Layout>
         </Route>,
+
         <Route key="client-route-menu-page1" exact path="/menu/1" >
             <MenuLayout><MenuPage1 /></MenuLayout>
         </Route>,
+
         <Route key="client-route-menu-page2" exact path="/menu/2" >
             <MenuLayout><MenuPage2 /></MenuLayout>
         </Route>,
