@@ -4,7 +4,7 @@ import { Button, Dialog, DialogActions, DialogContent, DialogTitle, Typography, 
 
 import Translate from '../common/Translate';
 import Loader from "../common/Loader";
-import ProductsList from "../cart/ProductsList";
+import ProductList from "../cart/ProductList";
 import { fetchProducts, hideProductDeleteDialog } from "../../store/actions";
 import { SHOP_ID } from "../../constants";
 
@@ -51,7 +51,7 @@ export default function ProductDeleteDialog(props) {
                     <div className={'text-center my-3 mx-auto w-md-75 w-sm-100'}>
                         <Loader />
                     </div> :
-                    <ProductsList products={products} productsInfo={productsInfo} />
+                    <ProductList products={products} productsInfo={productsInfo} />
                 }
             </DialogContent>
 

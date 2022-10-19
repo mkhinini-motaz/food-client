@@ -3,20 +3,18 @@ import { BOX_SHADOW_CSS_RULE, COMPONENT_SHOW_DELAY, PRODUCT } from "../../consta
 import { List } from "@material-ui/core";
 import Product from "./Product";
 
-export default function ProductsList(props) {
-    let product;
-    let productKey;
+export default function ProductList(props) {
     let showDelay                 = 0;
     let productCartItemComponents = [];
     const lastProductInCartIndex  = props.productsInfo.length - 1;
 
     for (let [index, productCartInfo] of props.productsInfo.entries()) {
-        product = props.products.filter(product => product.id === productCartInfo.product_id).shift();
+        let product = props.products.filter(product => product.id === productCartInfo.product_id).shift();
         if (! product) {
             continue;
         }
 
-        productKey = 'product-cart-item-' + product.id + (product.type === PRODUCT.TYPE_WITH_OPTIONS ? '-' + productCartInfo.id_in_cart : '');
+        let productKey = 'product-cart-item-' + product.id + (product.type === PRODUCT.TYPE_WITH_OPTIONS ? '-' + productCartInfo.id_in_cart : '');
         productCartItemComponents.push(<Product key={productKey} showDelay={showDelay}
                                                 product={product}
                                                 productCartInfo={productCartInfo}
