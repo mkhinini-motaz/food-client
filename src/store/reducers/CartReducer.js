@@ -23,7 +23,7 @@ export default (state = initialCartReducerState, action) => {
         let cartProducts = state.products.map(cartProduct => {
             if (cartProduct.product_id === action.payload.product_id) {
                 productDoesntExist = false;
-                return { product_id: action.payload.product_id, product_count: action.payload.product_count };
+                return { ...cartProduct, product_id: action.payload.product_id, product_count: action.payload.product_count };
             }
             return cartProduct;
         });

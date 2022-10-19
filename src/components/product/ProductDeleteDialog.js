@@ -19,12 +19,14 @@ export default function ProductDeleteDialog(props) {
 
     const productsInfo = productsInfoOriginal.filter(productInfo => productInfo.product_id === product.id);
     useEffect(() => {
-        dispatch(fetchProducts({
-            shopId: SHOP_ID,
-            productIds: productsInfo.map(productInfo => productInfo.product_id),
-            perPage: productsInfo.length
-        }));
-    }, []);
+        if (product && product.id) {
+            dispatch(fetchProducts({
+                shopId: SHOP_ID,
+                productIds: productsInfo.map(productInfo => productInfo.product_id),
+                perPage: productsInfo.length
+            }));
+        }
+    }, [product.id]);
 
     if (productsInfo.length === 0) {
         dispatch(hideProductDeleteDialog());

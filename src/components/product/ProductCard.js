@@ -32,37 +32,38 @@ export default function ProductCard(props) {
 
     const dispatch = useDispatch();
     const { product } = props;
-    const productCountInCart = useSelector(state => {
+    const { productCount, hasDifferentOptions = false } = useSelector(state => {
         if (product.type === PRODUCT.TYPE_FIXED) {
             const fixedProduct = state.CartReducer.products
                 .find(productInfo => productInfo.product_id === product.id) ||
                 { product_count: 0 };
-            return fixedProduct.product_count;
+            return { productCount: fixedProduct.product_count };
         }
 
         if (product.type === PRODUCT.TYPE_WITH_OPTIONS) {
             const products = state.CartReducer.products.filter(element => element.product_id === product.id);
             if (0 === products.length) {
-                return 0;
+                return { productCount: 0 };
             }
 
             let productCount = 0;
+            let hasDifferentOptions = false;
+            let productIdInCart;
             for (let cartProduct of products) {
                 productCount += cartProduct.product_count;
+                if (productIdInCart && productIdInCart !== cartProduct.id_in_cart) {
+                    hasDifferentOptions = true;
+                }
+                productIdInCart = cartProduct.id_in_cart;
             }
-            return productCount;
+            return { productCount, hasDifferentOptions };
         }
     });
 
-    const orderInProgress       = useSelector(state => state.CartReducer.orderInProgress);
     const flexRowClassName      = selectedLangWriteFrom === 'right' ? 'd-flex flex-row-reverse justify-content-end' : '';
     const cardActionsClassName  = selectedLangWriteFrom === 'right' ? 'flex-row-reverse mr_12px' : '';
 
     const quantityButtonOnClick = (newValue, addedValue) => {
-        if (orderInProgress) {
-            dispatch(showSnackbar({ message: 'cart:order:in_progress', severity: 'error' }));
-            return;
-        }
         if (product.type === PRODUCT.TYPE_FIXED) {
             return dispatch(setCartProductTypeFixed({ product_id: product.id, product_count: newValue }));
         }
@@ -71,6 +72,10 @@ export default function ProductCard(props) {
             if (addedValue > 0) {
                 return dispatch(showProductCreateDialog(product));
             }
+
+            if (addedValue < 0 && ! hasDifferentOptions) {
+                return dispatch(setCartProductTypeFixed({ product_id: product.id, product_count: newValue }));
+            }
             return dispatch(showProductDeleteDialog(product));
         }
     };
@@ -78,7 +83,7 @@ export default function ProductCard(props) {
     const actions = [
         <QuantityActionButton
             key={'product-card-' + product.id + '-quantity-action-button'}
-            count={productCountInCart}
+            count={productCount}
             classes={{ root: flexRowClassName }}
             textAlign={selectedLangWriteFrom === 'right' ? 'left' : 'right' }
             onClick={quantityButtonOnClick}
