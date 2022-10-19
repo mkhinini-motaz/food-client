@@ -2,10 +2,12 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { Badge, IconButton, MenuItem, Tooltip, } from "@material-ui/core";
-import PersonIcon from "@material-ui/icons/Person";
+import HistoryIcon from '@material-ui/icons/History';
 import PersonAddIcon from '@material-ui/icons/PersonAdd';
+import PersonIcon from '@material-ui/icons/Person';
 import ExitToAppIcon from "@material-ui/icons/ExitToApp";
 import ShoppingCart from "@material-ui/icons/ShoppingCart";
+import LoyaltyIcon from '@material-ui/icons/Loyalty';
 import MenuIcon from '@material-ui/icons/Menu';
 import { Home } from "@material-ui/icons";
 
@@ -28,7 +30,10 @@ export default function AppBar(props) {
 		styles.logoLink.color = props.appbarLinkColor;
 	}
 
+	let loginButton    = '';
 	let logoutButton   = '';
+	let ordersButton   = '';
+	let loyaltyButton  = '';
 	let registerButton = '';
 	if (clientIsAuthenticated) {
 		logoutButton = (
@@ -43,6 +48,26 @@ export default function AppBar(props) {
 				</Tooltip>
 			</MenuItem>
 		);
+		ordersButton = (
+			<MenuItem className="mx-1 menu-item">
+				<Tooltip title={<Translate value="common:orders" />} >
+					<IconButton
+						to="/order"
+						variant="contained"
+						component={Link}
+					>
+						<HistoryIcon />
+					</IconButton>
+				</Tooltip>
+			</MenuItem>
+		);
+		loyaltyButton = <MenuItem className={'menu-item'}>
+			<Tooltip title={<Translate value={"common:loyalty_program"} />} >
+				<IconButton to={"/loyalty"} component={Link} >
+					<LoyaltyIcon />
+				</IconButton>
+			</Tooltip>
+		</MenuItem>;
 	} else {
 		registerButton = (
 			<MenuItem className="mx-1 menu-item">
@@ -53,6 +78,18 @@ export default function AppBar(props) {
 						variant="contained"
 					>
 						<PersonAddIcon />
+					</IconButton>
+				</Tooltip>
+			</MenuItem>
+		);
+		loginButton = (
+			<MenuItem className={'menu-item'}>
+				<Tooltip title={<Translate value={clientIsAuthenticated ? "common:profile" : "common:login"} />} >
+					<IconButton
+						to={"/login"}
+						component={Link}
+					>
+						<PersonIcon />
 					</IconButton>
 				</Tooltip>
 			</MenuItem>
@@ -79,18 +116,10 @@ export default function AppBar(props) {
 				</Tooltip>
 			</MenuItem>
 
+			{loginButton}
 			{registerButton}
-
-			<MenuItem className={'menu-item'}>
-				<Tooltip title={<Translate value={clientIsAuthenticated ? "common:profile" : "common:login"} />} >
-					<IconButton
-						to={clientIsAuthenticated ? "/profile" : "/login"}
-						component={Link}
-					>
-						<PersonIcon />
-					</IconButton>
-				</Tooltip>
-			</MenuItem>
+			{loyaltyButton}
+			{ordersButton}
 
 			<MenuItem className="menu-item">
 				<I18nSelect />
