@@ -14,6 +14,7 @@ import MenuPage1 from "./pages/client/menu/MenuPage1";
 import MenuPage2 from "./pages/client/menu/MenuPage2";
 import MenuLayout from "./layout/MenuLayout";
 import MenuImageLayout from "./layout/MenuImageLayout";
+import Orders from "./pages/client/order/Orders";
 
 function Router(props) {
     let authClient   = useSelector(state => state.AuthReducer.authClient);
@@ -47,6 +48,13 @@ function clientRoutes(authClient) {
         <Route key="client-route-profile" exact path="/profile" >
             {clientIsAuthenticated ?
                 <Layout><Profile /></Layout> :
+                <Redirect to="/login" />
+            }
+        </Route>,
+
+        <Route key="client-route-order" exact path="/order" >
+            {clientIsAuthenticated ?
+                <Layout><Orders /></Layout> :
                 <Redirect to="/login" />
             }
         </Route>,

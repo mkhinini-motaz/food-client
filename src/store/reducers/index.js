@@ -7,6 +7,7 @@ import CartReducer from './CartReducer';
 import ConfirmDialogReducer from './ConfirmDialogReducer';
 import AuthReducer from './AuthReducer';
 import I18nReducer from './I18nReducer';
+import OrderReducer from './OrderReducer';
 import SnackbarReducer from './SnackbarReducer';
 import SideDrawerReducer from './SideDrawerReducer';
 import LoyaltyReducer from './LoyaltyReducer';
@@ -16,6 +17,7 @@ export default combineReducers({
     CategoryReducer,
     ProductReducer,
     ProductDialogReducer,
+    OrderReducer,
     CartReducer,
     ConfirmDialogReducer,
     AuthReducer,

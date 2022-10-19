@@ -86,7 +86,7 @@ export function submitOrder(cartReducerData) {
             .then(response => {
                 dispatch(emptyCart());
                 dispatch(showSnackbar({ message: 'cart:order:submit:success' }));
-//                history.push('/orders'); // todO: implement page and uncomment
+                history.push('/order');
             })
             .catch(error => {
                 dispatch(showSnackbar({ message: 'cart:order:submit:error', severity: 'error' })); // TODO: make more specific
