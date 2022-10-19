@@ -47,8 +47,8 @@ export default function LoyaltyPoints(props) {
                 <span className={inviteUrlMarginX}>
                     {inviteUrl}
                 </span>
-                <Chip icon={<FileCopyIcon />}
-                      label={<Translate value="common:copy" />}
+                <Chip icon={<FileCopyIcon style={{ color: 'white' }} />}
+                      label={<span style={{ color: 'white', fontWeight: 'bold' }}><Translate value="common:copy" /></span>}
                       clickable
                       color="primary"
                       onClick={copyInviteCodeToClipboard}

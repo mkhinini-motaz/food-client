@@ -52,7 +52,7 @@ export default function PromoCodeItem(props) {
             </div>
             <div className={'col-6 col-md-3 ' + textAlign} >
                 <div>
-                    <Typography variant="span" component="span" color="secondary" >
+                    <Typography variant="body1" component="span" color="secondary" >
                         {code}
                     </Typography>
                 </div>

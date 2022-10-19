@@ -256,4 +256,39 @@ export const subtractYears = (numOfYears, date = new Date()) => {
     dateCopy.setFullYear(dateCopy.getFullYear() - numOfYears);
 
     return dateCopy;
-}
+};
+
+/**
+ *
+ * @param phone {string}
+ *
+ * @returns {string}
+ */
+export const formatLocalPhoneNumber = (phone) => {
+    phone = phone.replace(' ', '');
+    const match = phone.match(/(\+216)([0-9]{2})([0-9]{3})([0-9]{3})/)
+    if (! match) {
+        return phone;
+    }
+
+    return match[2] + ' ' + match[3] + ' ' + match[4];
+};
+
+
+/**
+ * @param product {object}
+ *
+ * @returns {number}
+ */
+export const productPriceForDialog = (product) => {
+    let price = product.price;
+    if (product.type === PRODUCT.TYPE_WITH_OPTIONS) {
+        for (let option of product.options) {
+            if (option.price) {
+                price += option.price;
+            }
+        }
+    }
+
+    return price * product.product_count;
+};

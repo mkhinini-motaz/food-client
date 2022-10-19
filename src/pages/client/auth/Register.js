@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Collapse, Slide, Typography } from '@material-ui/core';
 import {
     BOX_SHADOW_CSS_RULE, CLIENT,
@@ -10,8 +10,8 @@ import { useDispatch, useSelector} from "react-redux";
 import Translate from "../../../components/common/Translate";
 import { COLOR_PRIMARY, FORM_FIELD_TYPE_PASSWORD, FORM_FIELD_TYPE_PHONE, FORM_FIELD_TYPE_SUBMIT } from "../../../constants";
 import Form from "../../../components/common/form/Form";
-import { clientRegister, requestOtp, showSnackbar } from "../../../store/actions";
-import { formatDate, queryParams, subtractYears, useEffectSetTimeout } from "../../../utils";
+import { clientRegister, requestOtp } from "../../../store/actions";
+import { formatDate, queryParams, useEffectSetTimeout } from "../../../utils";
 
 export default function Register(props) {
     const dispatch = useDispatch();
@@ -20,7 +20,7 @@ export default function Register(props) {
     const invite_code = queryParams().get('inviteCode');
     const [ mainFormIsShown, setMainFormIsShown ] = React.useState(false);
     const [ phoneConfirmationIsShown, setPhoneConfirmationIsShown ] = React.useState(false);
-    const [ registrationFormData, setRegistrationFormData] = React.useState({ phone, invite_code });
+    const [ registrationFormData, setRegistrationFormData] = React.useState({ phone, invite_code, birth_date: null });
 
     const clientRegisterIsLoading = useSelector(state => state.AuthReducer.clientRegisterIsLoading);
     const selectedLang = useSelector(state => state.I18nReducer.selectedLang);

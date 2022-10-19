@@ -13,7 +13,7 @@ export default function DateField(props) {
     return (
         <FormControl error={props.error} className={'w-100 my-2'} >
             <MuiPickersUtilsProvider utils={DateFnsUtils}>
-                <FormLabel component="legend" required={isRequired} >
+                <FormLabel component="legend" required={isRequired} className={"text-" + selectedLangWriteFrom} >
                     {props.label}
                 </FormLabel>
                 <KeyboardDatePicker

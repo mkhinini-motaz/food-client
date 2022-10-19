@@ -17,10 +17,6 @@ export default function PromoCodeShopItem(props) {
     const money  = props.money;
     const points = props.points;
 
-    const flexRowClassName = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
-    const pointsMarginRule = selectedLangWriteFrom === 'right' ? ' ml-2 ' : ' mr-2 ';
-    const directionClassName = selectedLangWriteFrom === 'right' ? ' direction_rtl ' : '';
-
     const onClick = () => {
         if (points > authClient.loyalty_points_count) {
             dispatch(showSnackbar({ message: 'promo_code:create:points:max', severity: 'error' }));
@@ -51,7 +47,7 @@ export default function PromoCodeShopItem(props) {
                 </div>
                 <div className={'d-flex justify-content-center my-2'} >
                     <Button className={"bg_gold color_white"} variant="contained" onClick={onClick} >
-                        <Typography variant="h6" component="h6" style={{ color: 'white' }} >
+                        <Typography variant="h6" component="h6" style={{ color: 'black' }} >
                             {' ' + points + ' '}
                             <Translate value="loyalty:points" textOnly/>
                         </Typography>
