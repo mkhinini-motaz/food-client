@@ -17,7 +17,7 @@ export default function RadioField(props) {
             <FormLabel component="legend" required={isRequired} className={"text-" + selectedLangWriteFrom}>
                 {props.label}
             </FormLabel>
-            <RadioGroup className={flexRowClassName} name={props.name} value={props.value} onChange={props.onChange ? props.onChange : () => {}}>
+            <RadioGroup className={flexRowClassName} name={props.name} value={''+props.value} onChange={props.onChange ? props.onChange : () => {}}>
                 {props.options.map(option =>
                     <FormControlLabel key={'radio_option_' + option.value}
                                       control={<Radio color={"primary"} />}

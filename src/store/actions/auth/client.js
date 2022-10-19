@@ -110,9 +110,9 @@ export function fetchClientProfile(forMenu = false)  {
     }
 }
 
-export function updateClientProfile({ first_name, last_name, email, phone, otp = null })  {
+export function updateClientProfile({ first_name, last_name, birth_date, gender, phone, otp = null })  {
     return function(dispatch) {
-        let data = { first_name, last_name, email, phone };
+        let data = { first_name, last_name, birth_date, gender, phone };
         if (otp) {
             data.otp = otp;
         }
