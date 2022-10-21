@@ -325,6 +325,11 @@
     line-height: 0.9 !important;
 }
 
+.crossed {
+    text-decoration: line-through;
+    text-decoration-thickness: 1.2px;
+}
+
 .font_edu_qld_beginner,
 .menu_layout_container span.translated_fr,
 .menu_layout_container span.translated_en,

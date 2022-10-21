@@ -5,13 +5,14 @@ import PhoneInTalkIcon from '@material-ui/icons/PhoneInTalk';
 
 import OrderStatus from "./OrderStatus";
 import ProductList from "./ProductList";
-import PromoCode from "../cart/PromoCode";
+import Total from "./Total";
 import Translate from "../common/Translate";
 import { BOX_SHADOW_CSS_RULE, COLOR_PRIMARY, SOURCES, STATUS_NEW, TYPES, } from "../../constants";
 import { formatLocalPhoneNumber, formatDateTime } from "../../utils";
+import MoneyFormatter from "../common/MoneyFormatter";
 
 export default function Order(props) {
-    const { order, showTotal = false, showPromoCode = false, showProductPhotos = false } = props;
+    const { order, showTotal = false, showProductPhotos = false } = props;
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
 
     const products = order?.choices.map(choice => ({ ...choice.product, options: choice.options, options_str: choice.options_str, product_count: choice.product_count }));
@@ -100,14 +101,13 @@ export default function Order(props) {
                 }
 
                 <ProductList products={products}
-                             showPromoCode={showPromoCode}
-                             showTotal={showTotal}
                              showProductPhotos={showProductPhotos}
                              orderType={order.type}
                              deliveryFee={order.delivery_fee}
                              detailedView />
 
-                {showPromoCode === false ? '' : <PromoCode promoCode={order.promo_code} />}
+                <Total order={order} />
+
             </div>
         </div>
     );

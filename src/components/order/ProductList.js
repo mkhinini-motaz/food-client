@@ -4,14 +4,12 @@ import { List } from '@material-ui/core';
 
 import Product from './Product';
 import MoneyFormatter from '../common/MoneyFormatter';
-import Total from "./Total";
 import { BASE_BACKEND_URL, COMPONENT_SHOW_DELAY, PRODUCT } from '../../constants';
 import { productPriceForDialog } from "../../utils";
 
 export default function ProductList(props) {
     let productCartItemComponents = [];
     let showDelay = 0;
-    let totalPrice = 0;
     const products = props.products;
     const lastProductInCartIndex = products.length - 1;
     let product;
@@ -24,7 +22,6 @@ export default function ProductList(props) {
             product={productInfoForOrderDisplay(product)}
             hideDivider={parseInt(index) === lastProductInCartIndex}
         />);
-        totalPrice += productPriceForDialog(product);
         showDelay += COMPONENT_SHOW_DELAY;
     }
 
@@ -33,7 +30,6 @@ export default function ProductList(props) {
             <List className="bg-white border_radius_15" >
                 {productCartItemComponents}
             </List>
-            {props.showTotal === false ? '' : <Total value={totalPrice} deliveryFee={props.deliveryFee} />}
         </div>
     );
 }

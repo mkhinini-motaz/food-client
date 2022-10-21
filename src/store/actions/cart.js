@@ -100,10 +100,17 @@ export function submitOrder(cartReducerData) {
                 if (error.response.status === 422) {
                     const errors = error.response.data.errors;
                     const locationErrors = (errors.delivery_latitude || errors.delivery_longitude);
-                    const locationIsNotInServiceArea = locationErrors[0] === 'delivery_latitude.location_not_served' ||
-                        locationErrors[0] === 'delivery_longitude.location_not_served';
-                    if (locationIsNotInServiceArea) {
-                        dispatch(showSnackbar({ message: 'cart:location:not_served', severity: 'error' }));
+                    if (locationErrors) {
+                        const locationIsNotInServiceArea = locationErrors[0] === 'delivery_latitude.location_not_served' ||
+                            locationErrors[0] === 'delivery_longitude.location_not_served';
+                        if (locationIsNotInServiceArea) {
+                            dispatch(showSnackbar({ message: 'cart:location:not_served', severity: 'error' }));
+                        }
+
+                    }
+                    const promoCodeErrors = errors.promo_code_id;
+                    if (promoCodeErrors) {
+                        dispatch(showSnackbar({ message: 'promo_code:code:used:error', severity: 'error' }));
                     }
                 }
             })

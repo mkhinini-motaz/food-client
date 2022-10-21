@@ -45,6 +45,7 @@
     "form:password_confirmation:label": "تأكيد كلمة السر",
     "form:otp:label": "رمز تأكيد الهاتف",
     "form:total:label": "المجموع",
+    "form:total_to_pay:label": "المجموع الكامل",
     "form:invite_code:label": "كود الدعوة",
     "form:gender:label": "الصفة",
     "form:birth_date:label": "تاريخ الولادة",

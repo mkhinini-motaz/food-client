@@ -45,6 +45,7 @@
     "form:password_confirmation:label": "Confirmation mot de passe",
     "form:otp:label": "Code confirmation telifoun",
     "form:total:label": "Total",
+    "form:total_to_pay:label": "Total à payer",
     "form:invite_code:label": "Code d'invite",
     "form:gender:label": "Genre",
     "form:birth_date:label": "Date de naissance",
