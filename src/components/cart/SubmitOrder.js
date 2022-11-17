@@ -16,7 +16,8 @@ export default function SubmitOrder(props) {
     const orderSubmitIsLoading = cartReducerData.orderSubmitIsLoading;
 
     useEffect(() => {
-        setTimeout(() => { setIsShown(() => true); }, 500 + props.showDelay);
+        const timeoutId = setTimeout(() => { setIsShown(() => true); }, 500 + props.showDelay);
+        return () => clearTimeout(timeoutId);
     }, []);
 
     const onEmptyCartClick = () => {

@@ -22,7 +22,8 @@ export default function AdditionalNote(props) {
     } ];
 
     useEffect(() => {
-        setTimeout(() => { setIsShown(() => true); }, 500 + props.showDelay);
+        const timeoutId = setTimeout(() => { setIsShown(() => true); }, 500 + props.showDelay);
+        return () => clearTimeout(timeoutId);
     }, []);
 
     const onChange = (newValue) => {

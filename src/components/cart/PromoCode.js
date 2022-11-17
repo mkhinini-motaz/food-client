@@ -33,7 +33,8 @@ export default function PromoCode(props) {
     } ];
 
     useEffect(() => {
-        setTimeout(() => { setIsShown(() => true); }, 500 + props.showDelay);
+        const timeoutId = setTimeout(() => { setIsShown(() => true); }, 500 + props.showDelay);
+        return () => clearTimeout(timeoutId);
     }, []);
 
     const onChange = (newValue) => {
@@ -51,20 +52,6 @@ export default function PromoCode(props) {
             <div className={props.className + ' ' + flexRowClassName + ' row mx-0 bg-white my-2 py-2 px-1 text-left border_radius_15'}
                  style={{ boxShadow: BOX_SHADOW_CSS_RULE }}
             >
-                <div className="col-12" >
-                    <div className="mx-3 my-2 p-2 border_radius_30 " style={{ backgroundColor: "rgb(22, 158, 31, 0.8)" }} >
-                        <div className="text-center">
-                            <Typography variant="body1" color="textSecondary" component="span" className="text-center">
-                                <Translate value="cart:promo_code:free_delivery" />
-                            </Typography>
-                        </div>
-                        <div className="text-center" style={iconStyle}>
-                            <Typography variant="h6" component="h4" color="primary">
-                                ghostchef
-                            </Typography>
-                        </div>
-                    </div>
-                </div>
                 <div className={loyaltyIconClassName}>
                     <LoyaltyIcon color={! promoCode || promoCodeIsLoading ? 'secondary' : 'primary'} fontSize="large" style={{ transition: 'color 3s' }}/>
                 </div>

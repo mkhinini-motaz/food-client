@@ -13,7 +13,8 @@ export default function Map(props) {
     const serviceArea = useSelector(state => state.ShopReducer.shop.service_area);
 
     useEffect(() => {
-        setTimeout(() => { setIsShown(() => true); }, 500 + props.showDelay);
+        const timeoutId = setTimeout(() => { setIsShown(() => true); }, 500 + props.showDelay);
+        return () => clearTimeout(timeoutId);
     }, []);
 
     const onChange = address => { dispatch(setCartAddress(address)); };
