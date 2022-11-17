@@ -93,9 +93,9 @@
     "order:status:21": "Canceled",
     "order:status:22": "Client not found",
 
-    "order:type:on_site": "On site",
-    "order:type:take_away":"Take away",
-    "order:type:delivery": "Delivery",
+    "order:type:1": "On site",
+    "order:type:2":"Take away",
+    "order:type:3": "Delivery",
 
     "order:source:online": "Online",
     "order:source:on_site": "Counter",

@@ -93,9 +93,9 @@
     "order:status:21": "ملغى",
     "order:status:22": "العميل غير موجود",
 
-    "order:type:on_site": "في طبق",
-    "order:type:take_away": "هزان",
-    "order:type:delivery": "توصيل",
+    "order:type:1": "في طبق",
+    "order:type:2": "هزان",
+    "order:type:3": "توصيل",
 
     "order:source:online": "عبر الانترنت",
     "order:source:on_site": "المطعم",

@@ -93,9 +93,9 @@
     "order:status:21": "Annulé",
     "order:status:22": "Client non trouvé",
 
-    "order:type:on_site": "Sur place",
-    "order:type:take_away":"Emporté",
-    "order:type:delivery": "Livraison",
+    "order:type:1": "Sur place",
+    "order:type:2":"Emporté",
+    "order:type:3": "Livraison",
 
     "order:source:online": "Online",
     "order:source:on_site": "Caisse",

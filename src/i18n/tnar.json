@@ -93,9 +93,9 @@
     "order:status:21": "ملغى",
     "order:status:22": "العميل موش موجود",
 
-    "order:type:on_site": "هني",
-    "order:type:take_away":"هزان",
-    "order:type:delivery": "ليفرزون",
+    "order:type:1": "في طبق",
+    "order:type:2":"هزان",
+    "order:type:3": "ليفرزون",
 
     "order:source:online": "بالانترنت",
     "order:source:on_site": "كاسة",

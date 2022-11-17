@@ -93,9 +93,9 @@
     "order:status:21": "Annulé",
     "order:status:22": "Client mouch mawjoud",
 
-    "order:type:on_site": "Hni",
-    "order:type:take_away":"Hazzen",
-    "order:type:delivery": "Livraison",
+    "order:type:1": "Sur place",
+    "order:type:2":"Hazzen",
+    "order:type:3": "Livraison",
 
     "order:source:online": "Online",
     "order:source:on_site": "Caissa",
