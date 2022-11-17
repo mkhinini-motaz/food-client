@@ -103,7 +103,7 @@ export const formatDateTime = (timestamp) => {
  *
  * @returns {{ delivery_latitude: float, delivery_longitude: float }}
  */
-export const cartReducerDataToOrderSubmitData = ({products, address, promoCode, additionalNote}) => {
+export const cartReducerDataToOrderSubmitData = ({products, address, promoCode, additionalNote, type}) => {
     const data = {
         delivery_latitude: address.lat,
         delivery_longitude: address.lng,
@@ -114,6 +114,9 @@ export const cartReducerDataToOrderSubmitData = ({products, address, promoCode, 
     }
     if (promoCode) {
         data.promo_code_id = promoCode.id;
+    }
+    if (type) {
+        data.type = type;
     }
 
     const productsToSubmit = [];

@@ -60,9 +60,9 @@ export const STATUS_CAN_GO_TO = {
 };
 
 export const TYPES = {
-    [TYPE_ON_SITE]: 'order:type:on_site',
-    [TYPE_TAKE_AWAY]: 'order:type:take_away',
-    [TYPE_DELIVERY]: 'order:type:delivery',
+    [TYPE_ON_SITE]: 'order:type:1',
+    [TYPE_TAKE_AWAY]: 'order:type:2',
+    [TYPE_DELIVERY]: 'order:type:3',
 };
 
 export const SOURCES = {

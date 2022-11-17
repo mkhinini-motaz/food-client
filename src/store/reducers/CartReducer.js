@@ -1,9 +1,11 @@
-import { SET_CART_PRODUCT_TYPE_FIXED, SET_CART_PRODUCTS, SET_CART_ADDRESS, PERSIST_REHYDRATE, CREATE_CART_PRODUCT_WITH_OPTIONS, DELETE_CART_PRODUCT_WITH_OPTIONS, SET_CART_PROMO_CODE, SET_CART_PROMO_CODE_IS_LOADING, SET_ADDITIONAL_NOTE, SET_ORDER_IN_PROGRESS, EMPTY_CART, UPDATE_COUNT_CART_PRODUCT_WITH_OPTIONS } from '../actions';
+import { SET_CART_PRODUCT_TYPE_FIXED, SET_CART_PRODUCTS, SET_CART_ADDRESS, PERSIST_REHYDRATE, CREATE_CART_PRODUCT_WITH_OPTIONS, DELETE_CART_PRODUCT_WITH_OPTIONS, SET_CART_PROMO_CODE, SET_CART_PROMO_CODE_IS_LOADING, SET_ADDITIONAL_NOTE, SET_ORDER_IN_PROGRESS, EMPTY_CART, UPDATE_COUNT_CART_PRODUCT_WITH_OPTIONS, SET_TYPE } from '../actions';
+import { TYPE_DELIVERY } from "../../constants";
 
 export const initialCartReducerState = {
     products: [ ],
     address: {},
     promoCode: null,
+    type: TYPE_DELIVERY,
     promoCodeIsLoading: false,
     orderSubmitIsLoading: false,
     additionalNote: '',
@@ -67,6 +69,10 @@ export default (state = initialCartReducerState, action) => {
 
     if (action.type === SET_CART_PROMO_CODE_IS_LOADING) {
         return { ...state, promoCodeIsLoading: action.payload};
+    }
+
+    if (action.type === SET_TYPE) {
+        return { ...state, type: action.payload};
     }
 
     if (action.type === SET_ADDITIONAL_NOTE) {

@@ -1,7 +1,21 @@
 import axios from "axios";
 
 import {BASE_CLIENT_API_URL, SHOP_ID} from "../../constants";
-import { SET_CART_PRODUCT_TYPE_FIXED, CREATE_CART_PRODUCT_WITH_OPTIONS, SET_CART_PRODUCTS, SET_CART_ADDRESS, SET_CART_PROMO_CODE, SET_CART_PROMO_CODE_IS_LOADING, DELETE_CART_PRODUCT_WITH_OPTIONS, SET_ADDITIONAL_NOTE, SET_ORDER_SUBMIT_IS_LOADING, SET_ORDER_IN_PROGRESS, EMPTY_CART, UPDATE_COUNT_CART_PRODUCT_WITH_OPTIONS } from './types';
+import {
+    SET_CART_PRODUCT_TYPE_FIXED,
+    CREATE_CART_PRODUCT_WITH_OPTIONS,
+    SET_CART_PRODUCTS,
+    SET_CART_ADDRESS,
+    SET_CART_PROMO_CODE,
+    SET_CART_PROMO_CODE_IS_LOADING,
+    DELETE_CART_PRODUCT_WITH_OPTIONS,
+    SET_ADDITIONAL_NOTE,
+    SET_ORDER_SUBMIT_IS_LOADING,
+    SET_ORDER_IN_PROGRESS,
+    EMPTY_CART,
+    UPDATE_COUNT_CART_PRODUCT_WITH_OPTIONS,
+    SET_TYPE
+} from './types';
 import { attemptClientLogout } from "./auth/client";
 import { showSnackbar } from "./snackbar";
 import { cartReducerDataToOrderSubmitData } from "../../utils";
@@ -36,6 +50,10 @@ export function setCartPromoCode(promoCode) {
 
 export function setCartPromoCodeIsLoading(status) {
     return { type: SET_CART_PROMO_CODE_IS_LOADING, payload: status };
+}
+
+export function setOrderType(type) {
+    return { type: SET_TYPE, payload: type };
 }
 
 export function setOrderSubmitIsLoading(status) {

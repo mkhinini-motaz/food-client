@@ -4,14 +4,15 @@ import { Collapse, Typography } from '@material-ui/core';
 
 import Translate from "../common/Translate";
 import MoneyFormatter from "../common/MoneyFormatter";
-import { BOX_SHADOW_CSS_RULE, COLOR_PRIMARY } from "../../constants";
+import { BOX_SHADOW_CSS_RULE, COLOR_PRIMARY, TYPE_DELIVERY } from "../../constants";
 import { productPrice } from "../../utils";
 
 export default function Total(props) {
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
     const promoCode = useSelector(state => state.CartReducer.promoCode);
+    const type = useSelector(state => state.CartReducer.type);
     const [ isShown, setIsShown ] = React.useState(false);
-    const deliveryFee = 2000;// TODO: implement
+    const deliveryFee = type !== (''+TYPE_DELIVERY) ? 0 : 2000;
 
     let product;
     let totalProducts = 0;
@@ -40,25 +41,31 @@ export default function Total(props) {
     return (
         <Collapse in={isShown}>
             <div className={props.className + ' bg-white my-2 p-3 border_radius_15'} style={{ boxShadow: BOX_SHADOW_CSS_RULE }}>
-                <Typography
-                    component="span"
-                    variant="body1"
-                    color="textPrimary"
-                    className={'d-flex align-items-center  ' + flexRowClassName}
-                >
-                    <MoneyFormatter value={totalProducts} />
-                </Typography>
+                {! deliveryFee && ! promoCode ? '' :
+                    <Typography
+                        component="span"
+                        variant="body1"
+                        color="textPrimary"
+                        className={'d-flex align-items-center  ' + flexRowClassName}
+                    >
+                        <MoneyFormatter value={totalProducts} />
+                        <span className="mx-2"></span>
+                        <Translate value="form:total:label" />
+                    </Typography>
+                }
 
-                <Typography
-                    component="span"
-                    variant="body1"
-                    color="textPrimary"
-                    className={'d-flex align-items-center ' + flexRowClassName}
-                >
-                    <MoneyFormatter value={deliveryFee} />
-                    <span className="mx-2"></span>
-                    <Translate value="cart:delivery:label" />
-                </Typography>
+                {! deliveryFee ? '' :
+                    <Typography
+                        component="span"
+                        variant="body1"
+                        color="textPrimary"
+                        className={'d-flex align-items-center ' + flexRowClassName}
+                    >
+                        <MoneyFormatter value={deliveryFee} />
+                        <span className="mx-2"></span>
+                        <Translate value="cart:delivery:label" />
+                    </Typography>
+                }
 
                 {! promoCode ? '' :
                     <Typography
@@ -83,7 +90,7 @@ export default function Total(props) {
                 >
                     <MoneyFormatter value={total} />
                     <span className="mx-2"></span>
-                    <Translate value="form:total:label" />
+                    <Translate value="form:total_to_pay:label" />
                 </Typography>
             </div>
         </Collapse>
