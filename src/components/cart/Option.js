@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 
 import { makeStyles } from "@material-ui/core/styles";
 import { useSelector } from "react-redux";
@@ -80,7 +80,10 @@ export default function Option(props) {
     })();
 
     const [ isShown, setIsShown ] = React.useState(false);
-    setTimeout(() => { setIsShown((previousIsShown) => true); }, 500 + props.showDelay);
+    useEffect(() => {
+        const timeoutId = setTimeout(() => { setIsShown(() => true); }, 500 + props.showDelay);
+        return () => clearTimeout(timeoutId);
+    }, []);
 
     const writeFromCssRule = selectedLangWriteFrom === 'right' ? 'flex-row-reverse' : '';
 

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { makeStyles } from '@material-ui/core/styles';
 import { Card as MuiCard, CardActionArea, CardActions, CardContent, Typography } from '@material-ui/core';
 import Grow from '@material-ui/core/Grow';
@@ -43,7 +43,10 @@ export default function CardWithImage(props) {
     })();
     const [ isShown, setIsShown ] = React.useState(false);
 
-    setTimeout(() => { setIsShown((previousIsShown) => true); }, 500 + props.showDelay);
+    useEffect(() => {
+        const timeoutId = setTimeout(() => { setIsShown(() => true); }, 500 + props.showDelay);
+        return () => clearTimeout(timeoutId);
+    }, []);
 
     return (
         <Grow in={isShown}>
