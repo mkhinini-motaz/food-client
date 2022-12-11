@@ -15,7 +15,8 @@ export default function ProductList(props) {
         }
 
         let productKey = 'product-cart-item-' + product.id + (product.type === PRODUCT.TYPE_WITH_OPTIONS ? '-' + productCartInfo.id_in_cart : '');
-        productCartItemComponents.push(<Product key={productKey} showDelay={showDelay}
+        productCartItemComponents.push(<Product key={productKey}
+                                                showDelay={showDelay}
                                                 product={product}
                                                 productCartInfo={productCartInfo}
                                                 hideDivider={index === lastProductInCartIndex}

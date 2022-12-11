@@ -26,7 +26,7 @@ export default function ProductMenuItem(props) {
                     </div>
                 }
                 <div className="d-inline">
-                    <Typography variant="h2" component="span" color="primary" className={"font_edu_qld_beginner font-weight-bold white_space_no_wrap line_height_1"} >
+                    <Typography variant="h2" component="span" className={"font_edu_qld_beginner font-weight-bold color_white white_space_no_wrap line_height_1"} >
                         <MoneyFormatter value={product.price} hideCurrency />
                     </Typography>
                 </div>

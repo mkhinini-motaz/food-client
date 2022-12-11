@@ -17,7 +17,7 @@ export default function CartContents(props) {
     let i = 1;
     useEffect(() => {
         setIsShown(true);
-    });
+    }, []);
 
 // TODO: show how many points will be won by current order
     return (

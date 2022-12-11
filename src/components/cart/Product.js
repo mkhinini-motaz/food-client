@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux'
 import { Avatar, Collapse, Divider, ListItem, ListItemText, ListItemAvatar, Typography, } from '@material-ui/core';
 
@@ -19,7 +19,10 @@ export default function Product(props) {
     const selectedLang          = useSelector(state => state.I18nReducer.selectedLang);
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
 
-    setTimeout(() => { setIsShown(() => true); }, 500 + props.showDelay);
+    useEffect(() => {
+        const timeoutId = setTimeout(() => { setIsShown(() => true); }, 500 + props.showDelay);
+        return () => clearTimeout(timeoutId);
+    }, [dispatch]);
 
     const flexRowClassName = ' flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse ' : '');
     const quantityActionButtonFlexRowClassName = selectedLangWriteFrom === 'right' ? ' d-flex flex-row-reverse justify-content-end ' : '';

@@ -51,7 +51,7 @@ export default function ProductDeleteDialog(props) {
                     <div className={'text-center my-3 mx-auto w-md-75 w-sm-100'}>
                         <Loader />
                     </div> :
-                    <ProductList products={products} productsInfo={productsInfo} />
+                    <ProductList products={products} productsInfo={productsInfo} key={"product_list_in_delete_dialog"} />
                 }
             </DialogContent>
 
