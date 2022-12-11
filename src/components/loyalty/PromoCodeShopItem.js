@@ -33,7 +33,7 @@ export default function PromoCodeShopItem(props) {
     };
 
     return (
-        <div className={"col-4 p-2 "}>
+        <div className={"col-6 col-sm-4 p-2 "}>
             <div className={'p-2 border_radius_15 '}
                  style={{ boxShadow: (selectedLangWriteFrom === 'right' ? '-' : '') + BOX_SHADOW_SIDE_DOWN_CSS_RULE }}
                  key={'promo_code_shop_item_' + points + '-' + money}
