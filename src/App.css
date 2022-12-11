@@ -263,6 +263,10 @@
     background-color: #333333;
 }
 
+.side_drawer {
+    max-width: 93vw;
+}
+
 .side_drawer .MuiTypography-root {
     margin-right: 3px;
 }
