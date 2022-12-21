@@ -20,7 +20,7 @@ export default function Home(props) {
     const categories = useSelector(state => state.CategoryReducer.categories.data);
 
     const flexRowClassName   = 'flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
-    const paragraphClassName = 'color_white my-3 d-flex ' + flexRowClassName;
+    const paragraphClassName = 'color_white justify-content-center my-3 d-flex ' + flexRowClassName;
 
     let render;
     if (categoriesAreLoading) {
@@ -41,7 +41,7 @@ render = "no data"; // TODO: implement
                 </Slide>
                 <Slide direction="right" in={true} timeout={TRANSITION_DURATION} mountOnEnter unmountOnExit>
                     <Typography component="p" variant="body1" color="textSecondary" className={paragraphClassName} >
-                        <Translate value="home:welcome:text" />
+                        <Translate value="about:page_content:welcome" />
                     </Typography>
                 </Slide>
                 <Slide direction="left" in={true} timeout={TRANSITION_DURATION} mountOnEnter unmountOnExit>
