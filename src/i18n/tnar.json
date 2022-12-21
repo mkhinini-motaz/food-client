@@ -23,6 +23,7 @@
     "common:created_at": "تصنع في",
     "common:male": "راجل",
     "common:female": "مرا",
+    "common:orders": "كماندات",
 
     "otp:validation:title": "تثبيت نمرو تليفون",
     "otp:validation:description": "بش يجيك sms فيه كود confirmation",
@@ -80,6 +81,7 @@
     "cart:empty:action:content": "متأكد تحب تفرغ عربة التسوق ؟",
     "cart:order:submit:content": "ما تنجمش تبدل في الكماندا بعد التاكيد",
 
+    "order:empty": "مازال ما فما حتى كماندا",
     "order:source": "المصدر",
     "order:type": "النوع",
     "order:status:1": "جديد",

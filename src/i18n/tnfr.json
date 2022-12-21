@@ -23,6 +23,7 @@
     "common:created_at": "Tesna3 le",
     "common:male": "Rajel",
     "common:female": "Mra",
+    "common:orders": "Kmandet",
 
     "otp:validation:title": "Validation numéro téléphone",
     "otp:validation:description": "Bech ijik sms fih code de confirmation",
@@ -80,6 +81,7 @@
     "option:min:count": "Lazmek te5ter au moins ${optionCount} ${optionGroupName}",
     "option:max:count": "Ma tnajamch te5ter akthar men ${optionCount} ${optionGroupName}",
 
+    "order:empty": "Mezel ma fama 7ata kmanda",
     "order:source": "Source",
     "order:type": "Type",
     "order:status:1": "Jdid",

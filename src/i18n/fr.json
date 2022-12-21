@@ -23,6 +23,7 @@
     "common:created_at": "Créé le",
     "common:male": "Homme",
     "common:female": "Femme",
+    "common:orders": "Commandes",
 
     "otp:validation:title": "Validation numéro téléphone",
     "otp:validation:description": "Vous allez recevoir un sms contenant votre code de confirmation",
@@ -80,6 +81,7 @@
     "cart:empty:action:content": "Voulez-vous vraiment vider le panier ?",
     "cart:order:submit:content": "Vous ne serez plus capable de modifier votre commande après la validation",
 
+    "order:empty": "Aucune commande effectué",
     "order:source": "Source",
     "order:type": "Type",
     "order:status:1": "Nouveau",

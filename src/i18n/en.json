@@ -23,6 +23,7 @@
     "common:created_at": "Created at",
     "common:male": "Man",
     "common:female": "Woman",
+    "common:orders": "Orders",
 
     "otp:validation:title": "Phone number validation",
     "otp:validation:description": "You will receive and sms containing your validation code",
@@ -80,6 +81,7 @@
     "cart:empty:action:content": "Are you sure you want to empty the shopping cart ?",
     "cart:order:submit:content": "You will no longer be able to modify your order after validation",
 
+    "order:empty": "No orders yet",
     "order:source": "Source",
     "order:type": "Type",
     "order:status:1": "New",

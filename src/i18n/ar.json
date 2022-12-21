@@ -23,6 +23,7 @@
     "common:created_at": "صنع في",
     "common:male": "رجل",
     "common:female": "إمرأة",
+    "common:orders": "طلبات",
 
     "otp:validation:title": "التحقق من صحة رقم الهاتف",
     "otp:validation:description": "ستتلقى رسالة نصية قصيرة تحتوي على رمز التأكيد الخاص بك",
@@ -80,6 +81,7 @@
     "cart:empty:action:content": "هل أنت متأكد أنك تريد إفراغ عربة التسوق ؟",
     "cart:order:submit:content": "لن تتمكن من تعديل طلبك بعد تأكيده",
 
+    "order:empty": "لا توجد طلبات حتى الآن",
     "order:source": "المصدر",
     "order:type": "النوع",
     "order:status:1": "جديد",
