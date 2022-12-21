@@ -131,6 +131,10 @@ export function submitOrder(cartReducerData) {
                         dispatch(showSnackbar({ message: 'promo_code:code:used:error', severity: 'error' }));
                     }
                 }
+
+                if (error.response.status === 423) {
+                    dispatch(showSnackbar({ message: 'shop:closed', severity: 'error' }));
+                }
             })
             .finally(() => {
                 dispatch(setOrderSubmitIsLoading(false));

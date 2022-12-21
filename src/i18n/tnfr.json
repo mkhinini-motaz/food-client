@@ -25,6 +25,8 @@
     "common:female": "Mra",
     "common:orders": "Kmandet",
 
+    "shop:closed": "Ne5dmou men nhar lethni li nhar sebt men noss nhar li noss lil",
+
     "otp:validation:title": "Validation numéro téléphone",
     "otp:validation:description": "Bech ijik sms fih code de confirmation",
     "otp:request:error:title": "Erreur envoi code confirmation sms",

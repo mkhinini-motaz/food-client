@@ -25,6 +25,8 @@
     "common:female": "إمرأة",
     "common:orders": "طلبات",
 
+    "shop:closed": "أوقات العمل من الاثنين إلى السبت من الساعة 12 ظهرًا حتى منتصف الليل",
+
     "otp:validation:title": "التحقق من صحة رقم الهاتف",
     "otp:validation:description": "ستتلقى رسالة نصية قصيرة تحتوي على رمز التأكيد الخاص بك",
     "otp:request:error:title": "خطأ في إرسال رمز تأكيد",

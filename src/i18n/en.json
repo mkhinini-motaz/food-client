@@ -25,6 +25,8 @@
     "common:female": "Woman",
     "common:orders": "Orders",
 
+    "shop:closed": "We are open from monday to saturday from 12am to 12pm",
+
     "otp:validation:title": "Phone number validation",
     "otp:validation:description": "You will receive and sms containing your validation code",
     "otp:request:error:title": "Sms confirmation code sending error",
