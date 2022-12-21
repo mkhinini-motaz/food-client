@@ -10,6 +10,7 @@ export default function GoogleMapField(props) {
         width: props.width || '100%'
     };
 
+    const [positionClicked, setPositionClicked] = useState(false);
     const [center, setCenter] = useState({ lat: 35.729, lng: 10.579, });
     const [position, setPosition] = useState({ lat:0, lng: 0 });
     const [zoom, setZoom] = useState(props.zoom || 13);
@@ -18,9 +19,15 @@ export default function GoogleMapField(props) {
         const location = { lat: event.latLng.lat(), lng: event.latLng.lng() };
         props.onChange(location);
         setPosition(location);
+        if (! positionClicked) {
+            setPositionClicked(true);
+        }
     };
 
     navigator.geolocation.getCurrentPosition((position) => {
+        if (positionClicked) {
+            return;
+        }
         const currentPosition = { lat: position.coords.latitude, lng: position.coords.longitude };
         props.onChange(currentPosition);
         setPosition(currentPosition);

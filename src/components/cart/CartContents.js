@@ -26,7 +26,7 @@ export default function CartContents(props) {
             <PromoCode showDelay={showDelay + COMPONENT_SHOW_DELAY * (i++)} />
             <Total products={props.products} productsInfo={props.productsInfo} showDelay={showDelay + COMPONENT_SHOW_DELAY * (i++)} />
             <Type showDelay={showDelay + COMPONENT_SHOW_DELAY * (i++)} />
-            {type !== (''+TYPE_DELIVERY) ? '' :
+            {(''+type) !== (''+TYPE_DELIVERY) ? '' :
                 <Map showDelay={isShown ? -400 : showDelay + COMPONENT_SHOW_DELAY * (i++)} />
             }
             <AdditionalNote showDelay={showDelay + COMPONENT_SHOW_DELAY * (i++)} />
