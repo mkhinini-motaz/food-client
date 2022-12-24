@@ -13,6 +13,7 @@ import {
 } from '../../../constants';
 import Form from '../../../components/common/form/Form';
 import Translate from "../../../components/common/Translate";
+import ForgetPassword from "../../../components/auth/ForgetPassword";
 
 class Login extends React.Component {
     formFieldDescriptions() {
@@ -51,9 +52,7 @@ class Login extends React.Component {
             />
 
             <div className="pt-2 pb-0">
-                <Typography color="textSecondary" variant="body2" component="span">
-                    <Translate value="common:forgot-password?" />
-                </Typography>
+                <ForgetPassword />
             </div>
         </div>;
     };

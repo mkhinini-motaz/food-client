@@ -150,9 +150,9 @@ export function updateClientPassword({ current_password, password, password_conf
     }
 }
 
-export function resetClientPassword({ otp, password, password_confirmation })  {
+export function resetClientPassword({ phone, otp, password, password_confirmation })  {
     return function(dispatch) {
-        let data = { otp, password, password_confirmation };
+        let data = { phone, otp, password, password_confirmation };
 
         dispatch(setClientPasswordResetIsLoading(true));
         axios.post(BASE_CLIENT_API_URL + '/password/reset', data)
