@@ -40,7 +40,6 @@ export default function Option(props) {
             justifyContent: 'center',
             position: 'absolute',
             bottom: '5%',
-            left: '5%',
         },
         sliderBackground: {
             width: '60%',
