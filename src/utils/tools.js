@@ -1,6 +1,7 @@
 import React from 'react';
 import { LOCAL, LOCAL_CURRENCY, PRODUCT } from '../constants';
 import { defaultLang, translate, translateFromObject } from '../i18n';
+import { deg2rad } from "./location";
 
 /**
  * @param amount                {number}
@@ -295,3 +296,41 @@ export const productPriceForDialog = (product) => {
 
     return price * product.product_count;
 };
+
+/**
+ *
+ * @param lat2
+ * @param lng2
+ * @returns {number}
+ */
+export function distanceFromGhostChefInKm(lat2, lng2) {
+    const lat1 = 35.7312178;
+    const lng1 = 10.5801707;
+    const R = 6371; // Radius of the earth in km
+    const dLat = deg2rad(lat2-lat1);  // deg2rad below
+    const dLon = deg2rad(lng2-lng1);
+    const a =
+        Math.sin(dLat/2) * Math.sin(dLat/2) +
+        Math.cos(deg2rad(lat1)) * Math.cos(deg2rad(lat2)) *
+        Math.sin(dLon/2) * Math.sin(dLon/2)
+    ;
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+    const d = R * c; // Distance in km
+    return d;
+}
+
+/**
+ *
+ * @param lat
+ * @param lng
+ * @returns {number}
+ */
+export function deliveryFeeForPosition(lat, lng) {
+    const messadineLimitLat = 35.7342041;
+    const messadineLimitLng = 10.5880765;
+    if (distanceFromGhostChefInKm(lat, lng) > 2.5 && lat >  messadineLimitLat && lng > messadineLimitLng) {
+        return 3000;
+    }
+
+    return 2000;
+}

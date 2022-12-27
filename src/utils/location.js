@@ -91,3 +91,12 @@ export function pointNotInPolygon(point, polygon, start, end) {
 export function arrayPolygonToObjects(polygon) {
     return polygon.map(coordinates => ({ lat: coordinates[0], lng: coordinates[1] }));
 }
+
+/**
+ *
+ * @param deg
+ * @returns {number}
+ */
+export function deg2rad(deg) {
+    return deg * (Math.PI / 180)
+}

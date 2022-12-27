@@ -5,14 +5,16 @@ import { Collapse, Typography } from '@material-ui/core';
 import Translate from "../common/Translate";
 import MoneyFormatter from "../common/MoneyFormatter";
 import { BOX_SHADOW_CSS_RULE, COLOR_PRIMARY, TYPE_DELIVERY } from "../../constants";
-import { productPrice } from "../../utils";
+import { deliveryFeeForPosition, distanceFromGhostChefInKm, productPrice } from "../../utils";
 
 export default function Total(props) {
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
     const promoCode = useSelector(state => state.CartReducer.promoCode);
+    const address = useSelector(state => state.CartReducer.address);
     const type = useSelector(state => state.CartReducer.type);
     const [ isShown, setIsShown ] = React.useState(false);
-    const deliveryFee = type !== (''+TYPE_DELIVERY) ? 0 : 2000;
+    const distance = distanceFromGhostChefInKm(address.lat, address.lng)
+    const deliveryFee = type !== (''+TYPE_DELIVERY) ? 0 : deliveryFeeForPosition(address.lat, address.lng);
 
     let product;
     let totalProducts = 0;
