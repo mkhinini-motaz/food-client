@@ -23,6 +23,7 @@
     "common:created_at": "Created at",
     "common:male": "Man",
     "common:female": "Woman",
+    "common:order": "Order",
     "common:orders": "Orders",
 
     "shop:closed": "We are open from monday to saturday from 12am to 12pm",

@@ -48,9 +48,11 @@ export default function Order(props) {
                  style={{ boxShadow: BOX_SHADOW_CSS_RULE }}
                  key={'order_details_' + order.id}
             >
-                <div className={classes.orderNumber}>
-                    <Typography variant="h5" component="h5" className={'my-2'}>
-                        {String(order.id).slice(-2).padStart(2, '0')}
+                <div className={'px-2'} >
+                    <Typography variant="h5" component="h5" className={'my-2'} align={selectedLangWriteFrom}>
+                        <Translate value={"common:order"} />
+                        <span className={"mx-2"}>:</span>
+                        <span>{String(order.id).slice(-2).padStart(2, '0')}</span>
                     </Typography>
                 </div>
 
@@ -60,10 +62,8 @@ export default function Order(props) {
                      }
                 </div>
 
-                <div className={'px-2 d-flex align-items-center justify-content-between ' + flexRowClassName}
-                     style={{ width: '91%' }}
-                >
-                    <Typography variant="h5" component="h5" className={'my-2'}>
+                <div className={'px-2'} >
+                    <Typography variant="h5" component="h5" className={'my-2'} align={selectedLangWriteFrom}>
                         {formatDateTime(order.created_at)}
                     </Typography>
                 </div>
@@ -84,10 +84,12 @@ export default function Order(props) {
                     <Translate value={TYPES[order.type]}/>
                 </div>
 
-                <div className={"px-2"}>
+                <div>
                     {! order.additional_note ? '' : <>
                         <Divider className={"my-2"} />
-                        <Typography component={'h4'} >{order.additional_note}</Typography>
+                        <div className={"px-2"}>
+                            <Typography component={'h4'} >{order.additional_note}</Typography>
+                        </div>
                     </>}
                 </div>
 

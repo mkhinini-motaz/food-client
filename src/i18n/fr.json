@@ -23,6 +23,7 @@
     "common:created_at": "Créé le",
     "common:male": "Homme",
     "common:female": "Femme",
+    "common:order": "Commande",
     "common:orders": "Commandes",
 
     "shop:closed": "Nous sommes ouvert du lundi au samedi de 12h jusqu'à minuit",
