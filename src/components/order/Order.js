@@ -84,6 +84,13 @@ export default function Order(props) {
                     <Translate value={TYPES[order.type]}/>
                 </div>
 
+                <div className={"px-2"}>
+                    {! order.additional_note ? '' : <>
+                        <Divider className={"my-2"} />
+                        <Typography component={'h4'} >{order.additional_note}</Typography>
+                    </>}
+                </div>
+
                 <Divider className={"my-2"} />
 
                 {! order.associated_phone ? '' :
