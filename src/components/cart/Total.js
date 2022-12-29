@@ -13,8 +13,7 @@ export default function Total(props) {
     const address = useSelector(state => state.CartReducer.address);
     const type = useSelector(state => state.CartReducer.type);
     const [ isShown, setIsShown ] = React.useState(false);
-    const distance = distanceFromGhostChefInKm(address.lat, address.lng)
-    const deliveryFee = type !== (''+TYPE_DELIVERY) ? 0 : deliveryFeeForPosition(address.lat, address.lng);
+    const deliveryFee = ''+type !== (''+TYPE_DELIVERY) ? 0 : deliveryFeeForPosition(address.lat, address.lng);
 
     let product;
     let totalProducts = 0;
