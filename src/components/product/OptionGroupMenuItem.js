@@ -17,7 +17,6 @@ export default function OptionGroupMenuItem(props) {
             <div className={"px-2"}>
                 {optionGroup.name.fr === 'Sauce fromagère' ? '' :
                     optionGroup.options.map((option, index) => {
-console.log({option});
                         if (option.name.fr === 'Sauce fromagère' || option.name.fr === 'Salade grillé') {
                             return '';
                         }

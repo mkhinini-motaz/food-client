@@ -26,7 +26,6 @@ export default function Type(props) {
     }, []);
 
     const styleLabel = (value) => {
-        console.log({type, value})
         return <span className={"font-weight-bold"} style={{ color: type === (''+value) ? COLOR_PRIMARY : '', transition: 'color 1.2s ease 0s' }}>
             <Translate value={TYPES[value]}/>
         </span>
