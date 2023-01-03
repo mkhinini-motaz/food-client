@@ -1,6 +1,7 @@
 import React from 'react';
 import { connect } from  'react-redux'
-import { Typography } from '@material-ui/core';
+import { Button } from '@material-ui/core';
+import { withRouter } from "react-router-dom";
 
 import { attemptClientLogin } from '../../../store/actions'
 import {
@@ -51,6 +52,12 @@ class Login extends React.Component {
                 onSubmit={(formData) => this.props.attemptClientLogin(formData)}
             />
 
+            <div className={"my-2"}>
+                <Button className={"w-50"} variant="outlined" color={"primary"} onClick={() => this.props.history.push('/register')} >
+                    <Translate value={"common:register"} />
+                </Button>
+            </div>
+
             <div className="pt-2 pb-0">
                 <ForgetPassword />
             </div>
@@ -82,4 +89,4 @@ const mapDispatchToProps = dispatch => {
     };
 };
 
-export default connect(mapStateToProps, mapDispatchToProps)(Login);
+export default connect(mapStateToProps, mapDispatchToProps)(withRouter(Login));
