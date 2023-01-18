@@ -16,7 +16,7 @@ export default function SubmitButton(props) {
     const className = (props.className ? props.className : '') + (props.fullWidth ? ' w-100' : '');
 
     const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
-    const flexRowClassName = 'w-100 my-2 d-flex flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
+    const flexRowClassName = 'w-100 my-2 d-flex justify-content-center flex-row' + (selectedLangWriteFrom === 'right' ? '-reverse' : '');
 
     return (
         <div key="form-submit-button" className={flexRowClassName}>
