@@ -126,9 +126,15 @@ export function submitOrder(cartReducerData) {
                         }
 
                     }
+
                     const promoCodeErrors = errors.promo_code_id;
                     if (promoCodeErrors) {
                         dispatch(showSnackbar({ message: 'promo_code:code:used:error', severity: 'error' }));
+                    }
+
+                    const shopErrors = errors.shop;
+                    if (shopErrors) {
+                        dispatch(showSnackbar({ message: 'shop:closed', severity: 'error' }));
                     }
                 }
 

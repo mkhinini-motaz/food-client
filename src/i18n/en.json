@@ -26,7 +26,7 @@
     "common:order": "Order",
     "common:orders": "Orders",
 
-    "shop:closed": "We are open from monday to saturday from 12am to 12pm",
+    "shop:closed": "This shop is closed",
 
     "otp:validation:title": "Phone number validation",
     "otp:validation:description": "You will receive and sms containing your validation code",
