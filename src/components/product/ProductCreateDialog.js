@@ -18,7 +18,7 @@ export default function ProductCreateDialog(props) {
     const [ productCount, setProductCount ]   = React.useState(1);
     const [ optionChoices, setOptionChoices ] = React.useState([]);
 
-    const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
+    const { selectedLang, selectedLangWriteFrom } = useSelector(state => state.I18nReducer);
     const productChoicesPrice   = productPrice(product, { options: optionChoices, product_count: productCount });
 
     const textAlign         = selectedLangWriteFrom === 'right' ? ' text-right ' : '';
@@ -74,6 +74,7 @@ export default function ProductCreateDialog(props) {
                                           minimumCount={1}
                                           onClick={productCountOnChange}
                                           style={{ flexGrow: 1 }}
+                                          lang={selectedLang}
                     />
                 </div>
             </DialogTitle>

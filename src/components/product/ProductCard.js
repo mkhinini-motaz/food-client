@@ -11,7 +11,7 @@ import { showProductCreateDialog, showProductDeleteDialog } from "../../store/ac
 import TranslateField from "../common/TranslateField";
 
 export default function ProductCard(props) {
-    const selectedLangWriteFrom = useSelector(state => state.I18nReducer.selectedLangWriteFrom);
+    const { selectedLang, selectedLangWriteFrom } = useSelector(state => state.I18nReducer);
     const classes = makeStyles({
         loyaltyPoints: {
             backgroundColor: COLOR_PRIMARY,
@@ -33,7 +33,7 @@ export default function ProductCard(props) {
     const dispatch = useDispatch();
     const { product } = props;
     const { productCount, hasDifferentOptions = false } = useSelector(state => {
-        if (product.type === PRODUCT.TYPE_FIXED) {
+        if (product.type === PRODUCT.TYPE_FIXED || product.type === PRODUCT.TYPE_WEIGHTABLE) {
             const fixedProduct = state.CartReducer.products
                 .find(productInfo => productInfo.product_id === product.id) ||
                 { product_count: 0 };
@@ -64,7 +64,7 @@ export default function ProductCard(props) {
     const cardActionsClassName  = selectedLangWriteFrom === 'right' ? 'flex-row-reverse mr_12px' : '';
 
     const quantityButtonOnClick = (newValue, addedValue) => {
-        if (product.type === PRODUCT.TYPE_FIXED) {
+        if (product.type === PRODUCT.TYPE_FIXED || product.type === PRODUCT.TYPE_WEIGHTABLE) {
             return dispatch(setCartProductTypeFixed({ product_id: product.id, product_count: newValue }));
         }
 
@@ -87,6 +87,8 @@ export default function ProductCard(props) {
             classes={{ root: flexRowClassName }}
             textAlign={selectedLangWriteFrom === 'right' ? 'left' : 'right' }
             onClick={quantityButtonOnClick}
+            lang={selectedLang}
+            forWeight={product.type === PRODUCT.TYPE_WEIGHTABLE}
         />
     ];
     return (
