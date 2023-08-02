@@ -25,6 +25,8 @@
     "common:female": "Woman",
     "common:order": "Order",
     "common:orders": "Orders",
+    "common:kg": "Kg",
+    "common:g": "g",
 
     "shop:closed": "This shop is closed",
 
