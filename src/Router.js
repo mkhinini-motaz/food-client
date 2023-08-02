@@ -13,7 +13,6 @@ import About from "./pages/client/About";
 import MenuPage1 from "./pages/client/menu/MenuPage1";
 import MenuPage2 from "./pages/client/menu/MenuPage2";
 import MenuLayout from "./layout/MenuLayout";
-import MenuImageLayout from "./layout/MenuImageLayout";
 import ResetPasswordPage from "./pages/client/auth/ResetPasswordPage";
 import Orders from "./pages/client/order/Orders";
 
