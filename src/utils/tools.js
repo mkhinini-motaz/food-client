@@ -154,8 +154,14 @@ export const productPrice = (product, productCartInfo) => {
     let price = product.price;
     if (product.type === PRODUCT.TYPE_WITH_OPTIONS) {
         for (let option of productCartInfo.options) {
-            price += option.price;
+            if (option.price) {
+                price += option.price;
+            }
         }
+    }
+
+    if (product.type === PRODUCT.TYPE_WEIGHTABLE) {
+        return (price / 1000) * productCartInfo.product_count;
     }
 
     return price * productCartInfo.product_count;
