@@ -166,6 +166,12 @@
     text-align: right;
 }
 
+.main_layout_container_ar .lang_aware,
+.main_layout_container_tnar .lang_aware {
+    display: flex;
+    flex-direction: row-reverse;
+}
+
 .confirm_dialg .MuiDialogActions-root {
     padding: 24px;
 }
