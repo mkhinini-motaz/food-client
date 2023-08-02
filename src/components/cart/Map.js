@@ -10,7 +10,7 @@ import { arrayPolygonToObjects } from "../../utils";
 export default function Map(props) {
     const dispatch = useDispatch();
     const [ isShown, setIsShown ] = React.useState(false);
-    const serviceArea = useSelector(state => state.ShopReducer.shop.service_area);
+    const serviceArea = useSelector(state => state.AuthReducer.authClient?.serviceArea?.area || []);
 
     useEffect(() => {
         const timeoutId = setTimeout(() => { setIsShown(() => true); }, 500 + props.showDelay);
