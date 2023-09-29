@@ -9,7 +9,6 @@ import Total from "./Total";
 import Translate from "../common/Translate";
 import { BOX_SHADOW_CSS_RULE, COLOR_PRIMARY, SOURCES, STATUS_NEW, TYPES, } from "../../constants";
 import { formatLocalPhoneNumber, formatDateTime } from "../../utils";
-import MoneyFormatter from "../common/MoneyFormatter";
 
 export default function Order(props) {
     const { order, showTotal = false, showProductPhotos = false } = props;

@@ -101,10 +101,6 @@ export default function ProductCard(props) {
             classes={{ cardActions : cardActionsClassName }}
             disabled
             style={{backgroundColor: "#f5952f"}}
-        >
-            {! product.added_loyalty_points ? '' :
-                <div className={classes.loyaltyPoints}><span>+ {product.added_loyalty_points}</span></div>
-            }
-        </CardWithImage>
+        />
     );
 }
