@@ -136,8 +136,9 @@
     "loyalty_action:type1": "تسجيل",
     "loyalty_action:type2": "مكافأة الولاء",
     "loyalty_action:type3": "دعوة صديق",
-    "loyalty_action:type10": "شراء برومو كود",
-    "loyalty_action:type11": "مكافأة الطلب",
+    "loyalty_action:type4": "مكافأة الطلب",
+    "loyalty_action:type5": "شراء برومو كود",
+    "loyalty_action:type6": "هدية عيد ميلاد",
 
     "promo_code:expires_at": "تنتهي صلاحيته في",
     "promo_code:create": "شراء برومو كود",

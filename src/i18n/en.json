@@ -135,8 +135,9 @@
     "loyalty_action:type1": "Registration",
     "loyalty_action:type2": "Loyalty bonus",
     "loyalty_action:type3": "Friend invitation",
-    "loyalty_action:type10": "Promo code purchase",
-    "loyalty_action:type11": "Order reward",
+    "loyalty_action:type4": "Order reward",
+    "loyalty_action:type5": "Promo code purchase",
+    "loyalty_action:type6": "Birthday gift",
 
     "promo_code:expires_at": "Expires at",
     "promo_code:create": "Promo code purchase",

@@ -135,8 +135,9 @@
     "loyalty_action:type1": "Inscription",
     "loyalty_action:type2": "Bonus fidélité",
     "loyalty_action:type3": "Invitation ami",
-    "loyalty_action:type10": "Charyen code promo",
-    "loyalty_action:type11": "Poinet kmanda",
+    "loyalty_action:type4": "Poinet kmanda",
+    "loyalty_action:type5": "Charyen code promo",
+    "loyalty_action:type6": "Cadeau d'anniversaire",
 
     "promo_code:expires_at": "Yexpiri fi",
     "promo_code:create": "Charyen code promo",
