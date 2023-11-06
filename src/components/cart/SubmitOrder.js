@@ -38,6 +38,9 @@ export default function SubmitOrder(props) {
             return;
         }
 
+dispatch(showSnackbar({ message: 'shop:closed', severity: 'error' }));
+return; // TODO: remove
+
         dispatch(showConfirmDialog({
             title: <Translate value="cart:order:submit"/>,
             content: <Translate value="cart:order:submit:content"/>,
