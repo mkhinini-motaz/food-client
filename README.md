@@ -1,68 +1,69 @@
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# food-client: the GhostChef customer web app
 
-## Available Scripts
+food-client is the customer web app of [GhostChef](https://github.com/mkhinini-motaz/ghostchef), a food-ordering platform I started in 2019. It was written between 2019 and 2023 (389 commits). I wrote almost all of it by hand, before I used coding agents; the first 7 commits are by another developer. A restaurant I co-founded took its orders through GhostChef from December 2021 to October 2023.
 
-In the project directory, you can run:
+The other parts of the system:
 
-### `npm start`
+- [Food](https://github.com/mkhinini-motaz/Food): the Laravel API this app calls
+- [food-shop](https://github.com/mkhinini-motaz/food-shop): shop back office
+- [food-ws](https://github.com/mkhinini-motaz/food-ws): realtime server
+- [deliveryapp](https://github.com/mkhinini-motaz/deliveryapp): delivery (rider) app
+- [ghostclient](https://github.com/mkhinini-motaz/ghostclient): customer phone app
 
-Runs the app in the development mode.<br>
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## What it does
 
-The page will reload if you make edits.<br>
-You will also see any lint errors in the console.
+Routes are in `src/Router.js`.
 
-### `npm test`
+- **Browse**
+  - Home page with the list of categories, and a page per shop (`/shop/:shopId`) with its menu.
+  - Product cards with option groups and options.
+  - Two menu pages (`/menu/1`, `/menu/2`) that update live when the shop changes its menu or its menu language, through a Socket.IO connection to food-ws.
+  - An about page.
+- **Cart and checkout**
+  - Add products with options, change quantities, add a note to the order.
+  - Choose delivery, take away or on site.
+  - Pick the delivery address on a Google map and get the delivery cost from the API.
+  - Apply a promo code, see the total and submit the order.
+- **Account**
+  - Register (with an optional invite code in the URL), log in, reset the password with a one-time code sent by SMS, update the profile and password.
+  - Order history with a coloured status for each order.
+- **Loyalty**: loyalty points, loyalty actions, available promo codes and a copyable invite link.
+- **Languages**: French, English, Arabic and two Tunisian variants (Arabic and French); right-to-left layout for the Arabic ones (`src/i18n`).
+- **Other**: an install prompt for the PWA, Google Analytics, a sitemap script, and a shop-user login page at `/shop/login`.
 
-Launches the test runner in the interactive watch mode.<br>
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Stack
 
-### `npm run build`
+- React 17 (Create React App, `react-scripts` 3.4.1), JavaScript
+- Redux 4 with `react-redux` 7, `redux-thunk` and `redux-persist` 6
+- Material UI 4 (`@material-ui/core`, icons, lab, pickers), Bootstrap 4
+- `react-router` 5, `axios` 0.19, `socket.io-client` 4
+- `@react-google-maps/api` 2, `react-otp-input`, `react-input-mask`, `react-ga`
 
-Builds the app for production to the `build` folder.<br>
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Layout
 
-The build is minified and the filenames include the hashes.<br>
-Your app is ready to be deployed!
+```
+src/pages/        client pages: home, cart, auth, orders, menus, loyalty
+src/components/   auth, cart, category, product, order, loyalty, shop, common
+src/store/        Redux actions and reducers
+src/layout/       app bar, side drawer, footer, page layouts
+src/i18n/         translations (fr, en, ar, tnar, tnfr)
+src/constants/    order statuses, types, shop settings
+src/middleware/   axios setup
+public/           HTML, manifest, service worker, sitemap
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Running it
 
-### `npm run eject`
+```
+npm install
+npm start          # development server
+npm run build      # production build
+npm run sitemap    # rebuild the sitemap
+npm test
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+The app expects the API from [Food](https://github.com/mkhinini-motaz/Food) and the realtime server from [food-ws](https://github.com/mkhinini-motaz/food-ws). The code is archived and not maintained, and it may need an older Node to build.
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Status
 
-Instead, it will copy all the configuration files and the transitive dependencies (Webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/code-splitting
-
-### Analyzing the Bundle Size
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size
-
-### Making a Progressive Web App
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app
-
-### Advanced Configuration
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/advanced-configuration
-
-### Deployment
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/deployment
-
-### `npm run build` fails to minify
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify
+Archived. The restaurant closed in October 2023. Since September 2026 I am rebuilding GhostChef as a delivery platform with Claude Code; that code is private. The [case study](https://github.com/mkhinini-motaz/ghostchef) tells the full story.
