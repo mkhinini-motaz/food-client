@@ -62,8 +62,8 @@ npm run sitemap    # rebuild the sitemap
 npm test
 ```
 
-The app expects the API from [Food](https://github.com/mkhinini-motaz/Food) and the realtime server from [food-ws](https://github.com/mkhinini-motaz/food-ws). The code is archived and not maintained, and it may need an older Node to build.
+The app expects the API from [Food](https://github.com/mkhinini-motaz/Food) and the realtime server from [food-ws](https://github.com/mkhinini-motaz/food-ws). The code is not maintained, and it may need an older Node to build.
 
 ## Status
 
-Archived. The restaurant closed in October 2023. Since September 2026 I am rebuilding GhostChef as a delivery platform with Claude Code; that code is private. The [case study](https://github.com/mkhinini-motaz/ghostchef) tells the full story.
+Not maintained. The restaurant closed in October 2023. Since September 2026 I am rebuilding GhostChef as a delivery platform with Claude Code; that code is private. The [case study](https://github.com/mkhinini-motaz/ghostchef) tells the full story. Claude Code wrote this README; the commits before it, which hold the code, have no Claude co-author line.
